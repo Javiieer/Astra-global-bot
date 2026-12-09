@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "Configuración única de puertos para el entorno de laboratorio aislado de astra-rook-lab. Modificar únicamente este archivo para cambiar puertos; .env.example refleja los mismos valores. Nunca valores de producción.",
+  "services": {
+    "mariadb": 3307,
+    "tfs": 7171,
+    "astra_client": 7172,
+    "myaac_optional": 8080,
+    "panel_react_ts": 5173,
+    "mcp_historical_860": 8090
+  },
+  "constraints": {
+    "isolated_loopback_only": true,
+    "no_production_ports": true,
+    "document_any_change_in_docs": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "catalog": "rookgaard",
+  "version": 1,
+  "status": "propuesto",
+  "area": "rookgaard",
+  "client_version": "8.60",
+  "quests": [],
+  "notas": "Catálogo versionado de Rookgaard. Vacío por diseño hasta validar la línea de base en docs/BASELINE.md."
+}

@@ -1,0 +1,39 @@
+# Entorno local (sin secretos en Git)
+.env
+.env.local
+*.env
+
+# Carpetas de herramientas
+node_modules/
+dist/
+build/
+.idea/
+.vscode/
+__pycache__/
+*.DS_Store
+.eggs/
+*.egg-info/
+
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+
+# Binarios y paquetes (nunca en Git)
+*.otbm
+*.zip
+*.tar.gz
+*.exe
+*.dll
+*.pdb
+*.iso
+
+# Exportes generados (nunca se instalan automáticamente)
+exports/tfs/*.lua
+exports/tfs/*.tar
+exports/tfs/*.zip
+
+# Backups fuera de Git
+backups/
+*.dump
+*.sql
