@@ -93,8 +93,8 @@ local function restockCheckpoint(reserve,rook)
       if hungry then shoppingStop("Norma",labNorma,"welcome",{{3600,3,3}},reserve) end
       if #need>0 then shoppingStop("Lily",labLily,"welcome",need,reserve) end
     else
-      if hungry then shoppingStop("Frodo",labFrodo,"welcome to frodo",{{3577,3,5}},reserve) end
       if #need>0 then shoppingStop("Xodet",labXodet,"please come in",need,reserve) end
+      if hungry then shoppingStop("Frodo",labFrodo,"welcome to frodo",{{3577,3,5}},reserve) end
     end
     fieldTravel("return to quest after purchases",origin)
     for j=#resume,1,-1 do qaSteps[#qaSteps+1]=resume[j] end
