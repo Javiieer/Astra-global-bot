@@ -37,6 +37,7 @@ end
 local function fieldTravel(label,target,npc,radius,clearRats)
   local path,goal,avoid,tries,replans,waiting,opened=nil,nil,{},0,0,0,{}
   local combatTicks=0
+  local doorWalkAttempts={}
   local function log(mode,here,via)
     local objects,creatures={},{}
     local observed=via and g_map.getTile(fieldPos(via))
@@ -135,8 +136,16 @@ local function fieldTravel(label,target,npc,radius,clearRats)
         end
         if doorId then
           if labDoorOpen[doorId] then
-            emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
-              item=doorId,status="OPEN_SPRITE_MOVEMENT_BLOCKED"})
+            local count=doorWalkAttempts[edge.via] or 0
+            if count<4 then
+              doorWalkAttempts[edge.via]=count+1
+              emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
+                item=doorId,attempt=count+1,action="autowalk_through_open_door"})
+              g_game.autoWalk({edge.dir},{x=0,y=0,z=0})
+              tries=0
+              return false
+            end
+            log("open_door_blocked",here,edge.via)
           elseif not opened[edge.via] then
             opened[edge.via]=true
             emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
