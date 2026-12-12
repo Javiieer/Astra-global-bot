@@ -1,9 +1,11 @@
 param([switch]$RunPilot,[switch]$UseReducedHeadroom,[switch]$ResumeAtVerifiedCheckpoint,[switch]$ResumeWithDetours,[switch]$ResumeAfterPartialDetour,
-      [ValidatePattern('^\d{5},\d{5},[5-9]$')][string]$FromPosition,[switch]$LightProfile,[switch]$CheckChest,[switch]$ResumeJournalOne,[switch]$VerifyChestPersistence,[switch]$ResumeWeapon,[switch]$ResumeCellar,[switch]$ResumeHunt,[switch]$RecoverDiary,[switch]$RestartDiaryGreeting,[switch]$VisibleClient,[switch]$AcceptRecoveredCommission,[switch]$ObserveScout,[switch]$ScoutZirella,[switch]$FreshCampaign,[switch]$FreshSantiagoStart,[switch]$FreshAtCheckpoint,[switch]$FreshAfterChest,[switch]$FreshToBridge,[switch]$FullTutorialToBridge,[switch]$BloodCrystal,[switch]$NewScout,[ValidatePattern('^[a-f0-9]{32}$')][string]$ResumePile,[switch]$BridgeAfterCart,[switch]$FreshVillage,[switch]$VillageRatResume,[switch]$VillageFromTemple,[switch]$CaveRotation,[switch]$VillageRegeneration,[switch]$LabLowRam500,[switch]$VillageRescue,[switch]$VillageCipfried,[switch]$VillageMarket,[switch]$AcademyMission,[switch]$BerrySupplies,[switch]$SuppliesReturn,[switch]$ContinuousScout,[switch]$ReconnectContinuousScout,[ValidatePattern('^[A-Za-z][A-Za-z0-9 ]{1,24}$')][string]$ScoutCharacter)
+      [ValidatePattern('^\d{5},\d{5},[5-9]$')][string]$FromPosition,[switch]$LightProfile,[switch]$CheckChest,[switch]$ResumeJournalOne,[switch]$VerifyChestPersistence,[switch]$ResumeWeapon,[switch]$ResumeCellar,[switch]$ResumeHunt,[switch]$RecoverDiary,[switch]$RestartDiaryGreeting,[switch]$VisibleClient,[switch]$AcceptRecoveredCommission,[switch]$ObserveScout,[switch]$ScoutZirella,[switch]$FreshCampaign,[switch]$FreshSantiagoStart,[switch]$FreshAtCheckpoint,[switch]$FreshAfterChest,[switch]$FreshToBridge,[switch]$FullTutorialToBridge,[switch]$BlackBert,[switch]$BloodCrystal,[switch]$NewScout,[ValidatePattern('^[a-f0-9]{32}$')][string]$ResumePile,[switch]$BridgeAfterCart,[switch]$FreshVillage,[switch]$VillageRatResume,[switch]$VillageFromTemple,[switch]$CaveRotation,[switch]$VillageRegeneration,[switch]$LabLowRam500,[switch]$VillageRescue,[switch]$VillageCipfried,[switch]$VillageMarket,[switch]$AcademyMission,[switch]$BerrySupplies,[switch]$SuppliesReturn,[switch]$ContinuousScout,[switch]$ReconnectContinuousScout,[ValidatePattern('^[A-Za-z][A-Za-z0-9 ]{1,24}$')][string]$ScoutCharacter)
 $ErrorActionPreference='Stop'
+if ($BlackBert -and $BloodCrystal) {throw 'Select one crystal suite'}
+$BloodCrystal=$BloodCrystal -or $BlackBert
 if ($BloodCrystal) {
   foreach ($argName in $PSBoundParameters.Keys) {
-    if ($argName -notin 'BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated crystal suite only'}
+    if ($argName -notin 'BlackBert','BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated crystal suite only'}
   }
   $LightProfile=$LabLowRam500=$true
 }
@@ -93,12 +95,14 @@ RequireHash (Join-Path $world 'world\OTMap-ClientID.otbm') 'E28ACA8065B44D8910C9
 RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD667257CBA5C7166F9E9547E69FA0A35CC8B735893'
   Push-Location $repo
   try {
-    $fixture=& python -B -m bot.blood_crystal $world | ConvertFrom-Json
+    $modeArgs=@()
+    if ($BlackBert) {$modeArgs+='--merchant'}
+    $fixture=& python -B -m bot.blood_crystal $world @modeArgs | ConvertFrom-Json
     if ($LASTEXITCODE -or !$fixture.mission) {throw 'Missing QA fixtures'}
   } finally {Pop-Location}
   $scoutName='Lab Soul '+[guid]::NewGuid().ToString('N').Substring(0,10)
   $lua=@('local labBatch="'+$scoutName+'"')
-  $routePath='Blood Brothers Mission05'
+  $routePath=if ($BlackBert) {'Black Bert'} else {'Blood Brothers Mission05'}
 } elseif ($FromPosition) {
   $xyz=@($FromPosition.Split(',') | ForEach-Object {[int]$_})
   $beachStart=!$ResumePile -and $FreshCampaign -and !$FreshToBridge -and !$FreshVillage -and !$FreshAtCheckpoint -and !$FreshSantiagoStart
@@ -269,7 +273,8 @@ if ($VisibleClient) {
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'santiago-mateuz-guard.ps1') -Destination (Join-Path $stage 'mateuz.ps1')
 if ($BloodCrystal) {
-  Copy-Item (Join-Path $PSScriptRoot 'blood-crystal.lua') (Join-Path $stage 'santiago-pilot.lua')
+  $pilot=if ($BlackBert) {'black-bert.lua'} else {'blood-crystal.lua'}
+  Copy-Item (Join-Path $PSScriptRoot $pilot) (Join-Path $stage 'santiago-pilot.lua')
 } elseif ($FreshToBridge -or $FullTutorialToBridge) {
   $beginningPath=Join-Path $original 'the-beginning.lua'
   $beginningRoutes=Join-Path $original 'the-beginning-routes.json'
@@ -498,7 +503,7 @@ $stopAt = if ($LabLowRam500) { 500 } else { 1024 }
 if ($ram -lt $minStartup) { $blockers += "RAM $ram MiB; requiere $minStartup MiB antes de lanzar Astra" }
 $cred=Join-Path $parent 'rook-tutorial-scout.password.local'
 if (!(Test-Path -LiteralPath $cred -PathType Leaf)) { $blockers += 'Falta el perfil local QA limpio Rook Tutorial Scout' }
-[pscustomobject]@{staging=$stage;cases=$(if ($BloodCrystal) {6} else {1});steps=$(if ($FullTutorialToBridge) { @($bridgeLua -match '^    [{]"walk"').Count } else { $edges.Count });detours=@($p.detours.PSObject.Properties | Where-Object {$_}).Count;route=$routePath;syntax='PASS';light_profile=[bool]$LightProfile;free_ram_mib=$ram;stop_ram_mib=$stopAt;ready=($blockers.Count -eq 0);blockers=$blockers;live='NOT_RUN'} | ConvertTo-Json
+[pscustomobject]@{staging=$stage;cases=$(if ($BlackBert) {3} elseif ($BloodCrystal) {6} else {1});steps=$(if ($FullTutorialToBridge) { @($bridgeLua -match '^    [{]"walk"').Count } else { $edges.Count });detours=@($p.detours.PSObject.Properties | Where-Object {$_}).Count;route=$routePath;syntax='PASS';light_profile=[bool]$LightProfile;free_ram_mib=$ram;stop_ram_mib=$stopAt;ready=($blockers.Count -eq 0);blockers=$blockers;live='NOT_RUN'} | ConvertTo-Json
 if (!$RunPilot) { return }
 if ($blockers.Count) { throw 'Preflight blocked; nothing launched' }
 # The monitor and runner are coupled, including when launched from a new shell.
@@ -557,7 +562,7 @@ try {
       $sql="INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName',id,1,1,0,0,150,150,0,0,22,31976,32277,7,400 FROM accounts WHERE name='astra-santiago-qa'; SELECT ROW_COUNT();"
       if ($BloodCrystal) {
         . (Join-Path $PSScriptRoot 'crystal-fixture.ps1')
-        $sql=New-CrystalSql $fixture $scoutName
+        $sql=New-CrystalSql $fixture $scoutName -Merchant:$BlackBert
       }
       $previousPassword=$env:MYSQL_PWD
       try {
@@ -573,7 +578,7 @@ try {
     if ($BloodCrystal) {
       try {
         $env:MYSQL_PWD=$key.Groups[1].Value
-        $query=Get-CrystalQuery $fixture $scoutName
+        $query=Get-CrystalQuery $fixture $scoutName -Merchant:$BlackBert
         $saved=@(& $db --no-defaults --batch --skip-column-names --protocol tcp --host 127.0.0.1 --port 3307 --user lab_user astra_lab --execute $query)
         $saved | Set-Content (Join-Path $stage 'saved.tsv')
         $saved | Out-Host
@@ -587,7 +592,7 @@ try {
     [IO.Directory]::Delete($target,$false)
   }
   if ($BloodCrystal) {
-    & python -B (Join-Path $repo 'bot\crystal_report.py') $stage | Out-Host
+    & python -B (Join-Path $repo 'bot\crystal_report.py') $stage @modeArgs | Out-Host
     if ($LASTEXITCODE -ne 0 -and $result.Status -eq 'PASS') {throw 'Incomplete crystal evidence'}
   }
   if ($FullTutorialToBridge) {

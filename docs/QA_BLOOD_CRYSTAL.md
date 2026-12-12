@@ -35,3 +35,15 @@ Los intentos previos registraron daño de monstruos, parada por salud y rechazo 
 En `b6632b885f71471096c7a4c9ac4f52e7` Julius se despidió antes de la aceptación final. Cinco casos pasaron en el cliente y el lote quedó sin verificar. Se redujo la distancia de saludo a una casilla y se añadió un reintento limitado tras despedida explícita, volviendo a preguntar por la misión.
 
 La corrida final `090619646a8c44baa9f208bb658c6ccd` aprobó los seis casos y los seis estados persistidos. Pico del cliente de 655 MiB, mínimo libre de 1067 MiB. No se activó el reintento en esta corrida. El perfil ligero ya no llama al analizador ausente al salir. Astra sigue avisando de preferencias locales sin escritura y una textura ausente. Se verificaron las diez huellas del perfil y el archivo de inicio de sesión después de cerrar.
+
+## Black Bert en Astra
+
+La corrida `bfe5705eaa1f45c49984f4db7247b387` aprobó tres casos y leyó los inventarios persistidos después de cada salida.
+
+| Scout | Storage de Thieves Guild | Resultado | Estado guardado | Inventario final |
+|---|---:|---|---:|---|
+| 1 | 8 | Rechazó el comercio y conservó el dinero | 8 | 5 Crystal Coins, 0 Blood Crystal |
+| 2 | 9 | Mostró Blood Crystal sin cargar a 50.000 gp y lo compró | 9 | 0 Crystal Coins, 1 Blood Crystal |
+| 3 | 9 | Compró con cambio desde 6 Crystal Coins | 9 | 1 Crystal Coin, 1 Blood Crystal |
+
+El cliente reportó un pico de 633 MiB y 1.100 MiB libres como mínimo. Se corrigió el catálogo para resolver explícitamente el ID de servidor `8453`, porque los estados cargado y sin cargar comparten el nombre visible `blood crystal`. La tienda sigue protegida por `TheThievesGuildQuest.Questline >= 9`.

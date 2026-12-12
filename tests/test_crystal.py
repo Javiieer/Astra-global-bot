@@ -1,7 +1,7 @@
 import unittest
 
 from bot.blood_crystal import storage
-from bot.crystal_report import CASES, evaluate
+from bot.crystal_report import CASES, MERCHANT, evaluate
 
 
 class CrystalTests(unittest.TestCase):
@@ -40,3 +40,16 @@ class CrystalTests(unittest.TestCase):
     def test_partial_login(self):
         self.report["Cases"].pop()
         self.assertEqual(self.status(), "UNVERIFIED")
+
+    def test_black_bert_complete(self):
+        report = dict(Status="PASS", Expected=3, Cases=[])
+        steps, saved = [], []
+        states = ["8:5:0:0", "9:0:1:0", "9:1:1:0"]
+        for i, (task, _, labels) in enumerate(MERCHANT, 1):
+            name = f"Lab Soul aabbcc1122 {i}"
+            report["Cases"].append(dict(name=name, index=i, task=task, status="PASS"))
+            saved.append(f"{i}:{states[i - 1]}")
+            for j, label in enumerate(labels + ["wait for safe logout"], 1):
+                steps.append(dict(character=name, case=i, task=task, step=j,
+                                  label=label, status="PASS"))
+        self.assertEqual(evaluate(report, steps, saved, MERCHANT)["status"], "PASS")

@@ -5,18 +5,19 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from bot.terrain_lab import read_items, read_region, classify
 
-def storage(name):
+def storage(name, root="Storage.Quest.U8_4.BloodBrothers."):
     value = 500000000
-    for byte in ("Storage.Quest.U8_4.BloodBrothers." + name).encode():
+    for byte in (root + name).encode():
         value = (value * 131 + byte) % 1000000000
     return 500000000 + value
 
-def main(data):
+def main(data, merchant=False):
     spawns = ET.parse(data / "world/OTMap-spawn.xml")
     catalog = read_items(data / "items/items.otb", data / "items/items.xml")
-    tiles = read_region(data / "world/OTMap-ClientID.otbm", (32823,31269,32917,31496), [7])
+    bounds, levels = ((32335,32201,32345,32211), [6]) if merchant else ((32823,31269,32917,31496), [7])
+    tiles = read_region(data / "world/OTMap-ClientID.otbm", bounds, levels)
     positions = {}
-    for name in ("Julius", "A Wandering Soul"):
+    for name in (("Black Bert",) if merchant else ("Julius", "A Wandering Soul")):
         (center,) = [tuple(int(sp.get("center"+k)) + (int(n.get(k)) if k!="z" else 0)
                            for k in "xyz") for sp in spawns.findall("spawn")
                      for n in sp.findall("npc") if n.get("name")==name]
@@ -30,7 +31,7 @@ def main(data):
                     break
         else:
             raise ValueError("No safe adjacent tile for "+name)
-    print(json.dumps(dict(positions=positions, quest=storage("QuestLine"), mission=storage("Mission05"))))
+    print(json.dumps(dict(positions=positions, guild=storage("Questline", "Storage.Quest.U8_2.TheThievesGuildQuest."), quest=storage("QuestLine"), mission=storage("Mission05"))))
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), "--merchant" in sys.argv[2:])

@@ -15,10 +15,17 @@ CASES = [
 ]
 
 
-def evaluate(report, steps, saved):
+MERCHANT = [
+    ("locked", "8:5:0:0", ["trade refused", "money unchanged"]),
+    ("exact", "9:0:1:0", ["offer 50000", "buy 8453"]),
+    ("change", "9:1:1:0", ["offer 50000", "buy 8453"]),
+]
+
+
+def evaluate(report, steps, saved, scenarios=CASES):
     cases = report.get("Cases") or []
     rows = []
-    for i, (task, expected, labels) in enumerate(CASES, 1):
+    for i, (task, expected, labels) in enumerate(scenarios, 1):
         matches = [c for c in cases if c.get("index") == i]
         case = matches[0] if len(matches) == 1 else {}
         events = [s for s in steps if s.get("case") == i]
@@ -35,14 +42,14 @@ def evaluate(report, steps, saved):
         rows.append(dict(task=task, status="PASS" if complete else "UNVERIFIED",
                          reason=case.get("reason"), position=case.get("position"),
                          steps=len(events), last=seen[-1] if seen else None))
-    ok = (report.get("Status") == "PASS" and report.get("Expected") == 6
-          and len(cases) == len(saved) == 6 and len({c["name"][:-2] for c in cases if c.get("name")}) == 1
+    ok = (report.get("Status") == "PASS" and report.get("Expected") == len(scenarios)
+          and len(cases) == len(saved) == len(scenarios) and len({c["name"][:-2] for c in cases if c.get("name")}) == 1
           and all(row["status"] == "PASS" for row in rows))
     return dict(run=report.get("Run"), status="PASS" if ok else "UNVERIFIED",
                 reason=report.get("Reason"), cases=rows)
 
 
-def summarize(stage):
+def summarize(stage, merchant=False):
     paths = list((stage / "reports").glob("*.json"))
     report, steps = {}, []
     if len(paths) == 1:
@@ -53,7 +60,8 @@ def summarize(stage):
             with log.open(encoding="utf-8-sig") as stream:
                 steps = [json.loads(line.split(marker, 1)[1]) for line in stream if marker in line]
     saved = stage / "saved.tsv"
-    result = evaluate(report, steps, saved.read_text("utf-8-sig").splitlines() if saved.exists() else [])
+    result = evaluate(report, steps, saved.read_text("utf-8-sig").splitlines() if saved.exists() else [],
+                      MERCHANT if merchant else CASES)
     if (stage / "ram-stop.json").exists():
         result.update(status="UNVERIFIED", reason="ram_stop")
     trace = stage / "ram-samples.csv"
@@ -69,4 +77,4 @@ def summarize(stage):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if summarize(Path(sys.argv[1])) else 1)
+    sys.exit(0 if summarize(Path(sys.argv[1]), "--merchant" in sys.argv[2:]) else 1)
