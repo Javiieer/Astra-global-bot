@@ -372,7 +372,7 @@ if ($BloodCrystal) {
       '      qaLog("FOOD_HEAL_BASELINE HP "..foodHealBefore.." FOOD "..foodHealCount)',
       '    end,function()',
       '      local count=itemCount(3578)',
-      '      if count<foodHealCount then qaHealBelow=0 end',
+      '      if count<foodHealCount then qaHealBelow=130; qaHealItem=7876; qaHealFood=0 end',
       '      if count<foodHealCount and qaPlayer:getHealth()>foodHealBefore then',
       '        qaLog("FOOD_HEAL_CONFIRMED "..foodHealBefore.." -> "..qaPlayer:getHealth())',
       '        return true',
@@ -435,12 +435,12 @@ if ($VillageRegeneration -or $VillageCipfried) {
   if ([regex]::Matches($rt,[regex]::Escape($autoHeal)).Count -ne 1) { throw 'Unexpected auto-heal shape' }
   $rt=$rt.Replace($autoHeal,'local qaHealBelow = 0')
 }
-if (($FreshToBridge -or $FullTutorialToBridge -or $FreshVillage) -and !$VillageRescue -and !$VillageCipfried) {
+if (($FreshToBridge -or $FreshVillage) -and !$FullTutorialToBridge -and !$VillageRescue -and !$VillageCipfried) {
   $healthGuard='          if qaPlayer:getHealth()<qaHealBelow'
   if ([regex]::Matches($rt,[regex]::Escape($healthGuard)).Count -ne 1) { throw 'Unexpected runtime tick shape' }
   $rt=$rt.Replace($healthGuard,'          assert(qaPlayer:getHealth()>=100,"stopped at health floor")'+[Environment]::NewLine+$healthGuard)
 }
-if ($FreshToBridge -or $FullTutorialToBridge) {
+if ($FreshToBridge -and !$FullTutorialToBridge) {
   $foodVariable='local qaHealItem = 7876'
   $healthGuard='          if qaPlayer:getHealth()<qaHealBelow and itemCount(qaHealItem)>0 and g_clock.millis()-lastHeal>1350 then'
   if ([regex]::Matches($rt,[regex]::Escape($foodVariable)).Count -ne 1 -or
@@ -476,7 +476,6 @@ if ($FullTutorialToBridge -or $BloodCrystal) {
   $rt=$rt.Replace('local completedIndex=qaIndex','if reason=="operator_stop" or reason=="health_floor" or reason=="unexpected_session" then return finishRun(reason) end; local completedIndex=qaIndex')
   $rt=$rt.Replace('local qaTelemetry = false','local qaTelemetry = true')
   if ($BloodCrystal) {
-    $rt=$rt.Replace('local qaHealBelow = 130','local qaHealBelow = 2650').Replace('local qaHealItem = 7876','local qaHealItem = 7643')
     $rt=$rt.Replace('math.abs(position.y-current.y))<=2 then','math.abs(position.y-current.y))<=1 then')
     $selector='  if selected and selected~="" then'
     if (!$rt.Contains($selector)) {throw 'Unexpected case selector'}
@@ -484,6 +483,28 @@ if ($FullTutorialToBridge -or $BloodCrystal) {
     # Only the six generated names may enter this run.
     $rt=$rt.Replace('if job.name==selected then','if job.name:match("^"..labBatch.." [1-6]$") then')
   }
+  # Replace the inherited HP-only loop in the staged copy, after session/stop checks.
+  $supplies=[IO.File]::ReadAllText((Join-Path $moduleDir 'supplies.lua'))
+  $oldHeal=@'
+          if qaPlayer:getHealth()<qaHealBelow and itemCount(qaHealItem)>0 and g_clock.millis()-lastHeal>1350 then
+            lastHeal=g_clock.millis()
+            g_game.useInventoryItemWith(qaHealItem,qaPlayer,0)
+          end
+'@
+  $oldHeal=$oldHeal.Replace("`r`n","`n")
+  $rt=$rt.Replace("`r`n","`n")
+  $endCheck='        if not current then return complete("PASS") end'
+  foreach ($marker in @($oldHeal,$endCheck,'local lastHeal=0','-- @ROUTES@')) {
+    if ([regex]::Matches($rt,[regex]::Escape($marker)).Count -ne 1) {throw 'Unknown supply tick shape'}
+  }
+  $supplyTick=@'
+        local okSupply,defer=pcall(supplyTick,current~=nil and current.label~="open backpack")
+        if not okSupply then return complete("FAIL","supply_error",current and current.label,tostring(defer)) end
+        if defer then scheduleEvent(tick,240); return end
+'@
+  $rt=$rt.Replace('-- @ROUTES@',"local qaHealFood=0`n"+$supplies+"`n-- @ROUTES@")
+  $rt=$rt.Replace('local lastHeal=0','local supplyTick=newSupplyTick('+([string][bool]$BloodCrystal).ToLowerInvariant()+')')
+  $rt=$rt.Replace($oldHeal,'').Replace($endCheck,$supplyTick+"`n"+$endCheck)
   $rt='G.astraLabStart=function(beforeStep)'+[Environment]::NewLine+$rt+[Environment]::NewLine+'end'
 }
 $routes=Join-Path $stage 'routes.lua'

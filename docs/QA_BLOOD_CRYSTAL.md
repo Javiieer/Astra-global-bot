@@ -1,5 +1,21 @@
 # QA del cristal de sangre
 
+## Consumibles en Astra
+
+El 12 de diciembre de 2026, la ejecución `cd214d23a7e14bbc8f3e64d15e17b681` de Black Bert aprobó los tres casos de comercio y sus estados guardados. El primer knight de nivel 200 empezó junto al NPC en `32339,32206,6` con los recursos reducidos deliberadamente. El bot actuó al abrir su mochila.
+
+| Objeto | Client ID | Cantidad | Efecto observado |
+| --- | ---: | ---: | --- |
+| Ultimate Health Potion | 7643 | 30 → 29 | 2365 → 3065 HP |
+| Mana Potion | 268 | 10 → 9 | 245 → 369 MP |
+| Fish | 3578 | 2 → 1 | Consumo confirmado. No se midió regeneración en este caso. |
+
+La consulta posterior a la salida del primer scout confirmó 3065 HP, 369 MP y los tres saldos en `astra_lab`. El cliente alcanzó 638 MiB y quedaron como mínimo 990 MiB libres. Dos intentos previos quedaron sin verificar por memoria libre de 487 y 482 MiB. Antes del tercero se pidió a Windows reducir el conjunto de trabajo del proceso TFS del laboratorio. Se mantuvo el límite de 500 MiB.
+
+El lanzador incorpora `client/bridge/astra_lab_tester/supplies.lua` al runtime temporal de los modos modulares. Los knights priorizan vida por debajo de 2650 HP. En tutorial el umbral es 130 HP y se reserva el pescado para la indicación de Santiago. Se usa maná por debajo del 30 % cuando el máximo es positivo. El intervalo compartido entre consumos es de 1650 ms. El pescado de los knights se espacia al menos 144 s. Solo se consideran objetos equipados o en contenedores abiertos.
+
+Cada evento `SUPPLY` indica el personaje y los valores observados. `REQUESTED` registra el intento, `RECOVERED` exige una unidad menos y aumento del recurso, y `CONSUMED` solo acredita gasto de comida. `UNAVAILABLE` indica falta de existencias visibles y `UNVERIFIED` indica observación incompleta. El resultado comercial se evalúa por separado. Quedan por comprobar el consumo bajo daño continuo, las pociones 7876 y 266 con esta versión y el tutorial tras el cambio. No hay reposición automática en tienda.
+
 Desde la raíz del bot con Astra Lab y su servidor local iniciados, ejecutar el comando del README. Omitir `-RunPilot` para calcular posiciones y validar sintaxis sin crear scouts. Solo funciona con las copias locales y las huellas fijadas por el runner.
 
 La prueba usa una transacción para crear seis scouts nuevos en astra_lab. Conserva los anteriores para auditar resultados. Usa un cliente a 10 FPS y rota personajes. El anillo de invisibilidad evita parte del daño. La defensa solo selecciona Haunted Treelings adyacentes al cerrar el diálogo. El umbral de poción es 2650 HP. El lote se interrumpe por debajo de 100 HP, al detectar una sesión distinta o con Ctrl+Shift+F12. El monitor externo exige 500 MiB libres.

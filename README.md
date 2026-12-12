@@ -14,6 +14,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./services/lab/santiago-
 
 La variante de Black Bert crea tres scouts y comprueba el bloqueo de The Thieves Guild, el precio de 50.000 gp y la compra del Blood Crystal sin cargar.
 
+El primer scout de Black Bert empieza herido y con maná bajo. El módulo revisa vida, maná y provisiones durante el plan. Los eventos `SUPPLY` se guardan en el log y en `crystal-summary.json`. Consulta la [evidencia de consumo en Astra](docs/QA_BLOOD_CRYSTAL.md#consumibles-en-astra). Cada escenario sigue necesitando su propio recorrido y objetivos.
+
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./services/lab/santiago-runner.ps1 -BlackBert -RunPilot -VisibleClient
 ```

@@ -52,16 +52,23 @@ def evaluate(report, steps, saved, scenarios=CASES):
 def summarize(stage, merchant=False):
     paths = list((stage / "reports").glob("*.json"))
     report, steps = {}, []
+    supplies = []
     if len(paths) == 1:
         report = json.loads(paths[0].read_text("utf-8-sig"))
         log = paths[0].with_suffix(".log")
-        marker = f"QUESTQA run {report['Run']} STEP "
+        marker = f"QUESTQA run {report['Run']} "
         if log.exists():
             with log.open(encoding="utf-8-sig") as stream:
-                steps = [json.loads(line.split(marker, 1)[1]) for line in stream if marker in line]
+                for line in stream:
+                    if marker not in line:
+                        continue
+                    kind, _, payload = line.split(marker, 1)[1].partition(" ")
+                    if kind in ("STEP", "SUPPLY"):
+                        (steps if kind == "STEP" else supplies).append(json.loads(payload))
     saved = stage / "saved.tsv"
     result = evaluate(report, steps, saved.read_text("utf-8-sig").splitlines() if saved.exists() else [],
                       MERCHANT if merchant else CASES)
+    result["supplies"] = supplies
     if (stage / "ram-stop.json").exists():
         result.update(status="UNVERIFIED", reason="ram_stop")
     trace = stage / "ram-samples.csv"
