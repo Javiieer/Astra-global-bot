@@ -21,6 +21,10 @@ Ollama puede ayudar a redactar planes JSON de misiones. Esos planes deben valida
 - En la revisión de esta fecha, Astra mostró error de conexión 2. Los servicios del laboratorio respondieron por loopback, pero esa conectividad no acredita una identidad de personaje ni una sesión de juego.
 - Resultado LIVE de misiones y combate: `NOT_RUN`.
 
+El runner de Astra es un canal distinto al `LiveAdapter`. `services/lab/santiago-runner.ps1` instala temporalmente `astra_lab_tester` en la copia aislada del cliente, genera un plan Lua determinista y espera eventos de diálogo, inventario, combate, salud y logout. En la corrida `090619646a8c44baa9f208bb658c6ccd` ejecutó seis scouts de Blood Brothers y en `bfe5705eaa1f45c49984f4db7247b387` tres de Black Bert. Es evidencia del tester autónomo del laboratorio, no una autorización para controlar servidores externos.
+
+La siguiente capa pendiente es unir el `LiveAdapter` con esos mismos eventos de misión. Hasta que exista ese puente, el motor Python conserva el comportamiento de fallo cerrado y el runner Lua sigue siendo el ejecutor autónomo validado.
+
 ## Verificación local
 
 - `python -B -m unittest discover -s tests -v`: 49 pruebas pasaron.
