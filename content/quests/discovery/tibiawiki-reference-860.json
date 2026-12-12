@@ -1,0 +1,3670 @@
+{
+  "schema_version": 1,
+  "target": "8.60",
+  "mode": "DISCOVERY_ONLY",
+  "index_generated_at": "2026-12-08T18:36:55.595591+00:00",
+  "cutoff": {
+    "version": "8.60",
+    "release_date": "2010-06-30",
+    "source_url": "https://tibia.fandom.com/wiki/Updates%2F8.60"
+  },
+  "stats": {
+    "total": 372,
+    "historical_reference": 5,
+    "unknown_history": 344,
+    "excluded_post_860": 23,
+    "lab_cross_references": 10,
+    "rookgaard_filter": 26,
+    "detail_pages_checked": 10
+  },
+  "interpretation": {
+    "historical_reference": "Wiki release notes name the quest at or before 8.60; the current walkthrough and lab behavior remain unverified.",
+    "unknown_history": "The snapshot has no verified date of introduction for this record. A modern location, a live status, and a same-name datapack match are not historical proof.",
+    "excluded_post_860": "Later content. Audit trail only; never import into active mission batches.",
+    "lab_candidates": "Text references in the local lab inventory, not a test pass or executable contract.",
+    "coverage": "All indexed Wiki quest rows, including inactive; no guarantee of historical completeness. No walkthrough scraped or actions generated."
+  },
+  "entries": [
+    {
+      "article_id": 104199,
+      "title": "20 Years a Cook Quest",
+      "wiki_location": "Venore, Kazordoon, Ghostlands, Edron, Gray Beach, Plains of Havoc, Ankrahmun, Meriana, Muggy Plains",
+      "source_url": "https://tibia.fandom.com/wiki/20_Years_a_Cook_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/13.30.14423",
+        "article_id": 103868,
+        "release_date": "2023-12-04",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F13.30.14423",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 95773,
+      "title": "25 Years of Tibia Quest",
+      "wiki_location": "Thais, Time Travel Dungeon",
+      "source_url": "https://tibia.fandom.com/wiki/25_Years_of_Tibia_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/12.85.11485",
+        "article_id": 95771,
+        "release_date": "2022-01-07",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F12.85.11485",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 46483,
+      "title": "A Father's Burden Quest",
+      "wiki_location": "Edron, Zao Wailing Widow Cave, Isle of the Kings, Barbarian Settlements, Dwarf Mines, Thais Dragon Lair, Banuta, Ankrahmun Tombs",
+      "source_url": "https://tibia.fandom.com/wiki/A_Father's_Burden_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50850,
+      "title": "A Piece of Cake",
+      "wiki_location": "Carlin, Thais, Edron, Darashia or Liberty Bay during the first stage. Cake Keep Isle south of Cormaya on the second stage.",
+      "source_url": "https://tibia.fandom.com/wiki/A_Piece_of_Cake",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50861,
+      "title": "A Pirate's Death to Me",
+      "wiki_location": "Thais Lighthouse, cave below Calcanea and Ghost Ship.",
+      "source_url": "https://tibia.fandom.com/wiki/A_Pirate's_Death_to_Me",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 92766,
+      "title": "A Pirate's Tail Quest",
+      "wiki_location": "Venore, Rascacoon, The Wreckoning",
+      "source_url": "https://tibia.fandom.com/wiki/A_Pirate's_Tail_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3798,
+      "title": "Adorned UH Rune Quest",
+      "wiki_location": "Edron Hero Cave.",
+      "source_url": "https://tibia.fandom.com/wiki/Adorned_UH_Rune_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 94718,
+      "title": "Adventures of Galthen Quest",
+      "wiki_location": "Bounac, Edron, Port Hope Surroundings, Iksupan",
+      "source_url": "https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54472,
+      "title": "Afflicted Outfits Quest",
+      "wiki_location": "Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Afflicted_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20036,
+      "title": "Against the Spider Cult Quest",
+      "wiki_location": "Edron Orc Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Against_the_Spider_Cult_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "against-the-spider-cult"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": false,
+        "level_required": 42,
+        "is_premium": true,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 3281,
+      "title": "Alawar's Vault Quest",
+      "wiki_location": "Senja/Folda",
+      "source_url": "https://tibia.fandom.com/wiki/Alawar's_Vault_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 46758,
+      "title": "An Interest In Botany Quest",
+      "wiki_location": "Farmine, Zao Wailing Widow Cave",
+      "source_url": "https://tibia.fandom.com/wiki/An_Interest_In_Botany_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 41956,
+      "title": "An Uneasy Alliance Quest",
+      "wiki_location": "Zao.",
+      "source_url": "https://tibia.fandom.com/wiki/An_Uneasy_Alliance_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 101462,
+      "title": "Ancient Aucar Outfits Quest",
+      "wiki_location": "Tiquanda, Iksupan",
+      "source_url": "https://tibia.fandom.com/wiki/Ancient_Aucar_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50853,
+      "title": "Annual Autumn Vintage",
+      "wiki_location": "Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Annual_Autumn_Vintage",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20494,
+      "title": "Arito's Task Quest",
+      "wiki_location": "Ankrahmun and Kha'Zeel",
+      "source_url": "https://tibia.fandom.com/wiki/Arito's_Task_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8583,
+      "title": "Assassin Outfits Quest",
+      "wiki_location": "Samir (Plague Spike)",
+      "source_url": "https://tibia.fandom.com/wiki/Assassin_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 75335,
+      "title": "Asura Palace Quest",
+      "wiki_location": "Asura Palace.",
+      "source_url": "https://tibia.fandom.com/wiki/Asura_Palace_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54563,
+      "title": "Awash World Change",
+      "wiki_location": "Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/Awash_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76142,
+      "title": "Bank Robbery Mini World Change",
+      "wiki_location": "Ab'Dendriel (Dwarf Mines), Carlin (Ghostlands), Thais (Ancient Temple) or Venore (Shadowthorn).",
+      "source_url": "https://tibia.fandom.com/wiki/Bank_Robbery_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 111592,
+      "title": "Banner's Return Quest",
+      "wiki_location": null,
+      "source_url": "https://tibia.fandom.com/wiki/Banner's_Return_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17003,
+      "title": "Barbarian Arena Quest",
+      "wiki_location": "Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Barbarian_Arena_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3784,
+      "title": "Barbarian Axe Quest",
+      "wiki_location": "Edron Orc Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Barbarian_Axe_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8573,
+      "title": "Barbarian Outfits Quest",
+      "wiki_location": "Bron (Northport)",
+      "source_url": "https://tibia.fandom.com/wiki/Barbarian_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 16981,
+      "title": "Barbarian Test Quest",
+      "wiki_location": "Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Barbarian_Test_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2830,
+      "title": "Battle Axe Quest",
+      "wiki_location": "Thais sewers",
+      "source_url": "https://tibia.fandom.com/wiki/Battle_Axe_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 85574,
+      "title": "Battle Mage Outfits Quest",
+      "wiki_location": "Several locations.",
+      "source_url": "https://tibia.fandom.com/wiki/Battle_Mage_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3158,
+      "title": "Bear Room Quest",
+      "wiki_location": "Rookgaard main cave.",
+      "source_url": "https://tibia.fandom.com/wiki/Bear_Room_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 8559,
+      "title": "Beggar Outfits Quest",
+      "wiki_location": "Hugo (Venore), Simon the Beggar (Fibula)",
+      "source_url": "https://tibia.fandom.com/wiki/Beggar_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3785,
+      "title": "Behemoth Quest",
+      "wiki_location": "Edron (Cyclopolis)",
+      "source_url": "https://tibia.fandom.com/wiki/Behemoth_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17205,
+      "title": "Berserk Potion Quest",
+      "wiki_location": "Helheim, near Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Berserk_Potion_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3786,
+      "title": "Berserker Treasure Quest",
+      "wiki_location": "Edron Orc Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Berserker_Treasure_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 108520,
+      "title": "Between the Lines Quest",
+      "wiki_location": "Carlin, Edron, Kazordoon (if you're a Sorcerer), Blue Valley (if you are a Monk), and Book World",
+      "source_url": "https://tibia.fandom.com/wiki/Between_the_Lines_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/15.10.46b862",
+        "article_id": 108460,
+        "release_date": "2025-07-21",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.10.46b862",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 50849,
+      "title": "Bewitched",
+      "wiki_location": "Green Claw Swamp.",
+      "source_url": "https://tibia.fandom.com/wiki/Bewitched",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 59903,
+      "title": "Bigfoot's Burden Quest",
+      "wiki_location": "Gnomegate and Gnomebase Alpha",
+      "source_url": "https://tibia.fandom.com/wiki/Bigfoot's_Burden_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3760,
+      "title": "Black Knight Quest",
+      "wiki_location": "Villa Scapula, north of Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Black_Knight_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 30623,
+      "title": "Blood Brothers Quest",
+      "wiki_location": "Yalahar, Vengoth.",
+      "source_url": "https://tibia.fandom.com/wiki/Blood_Brothers_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2730,
+      "title": "Blood Herb Quest",
+      "wiki_location": "Greenclaw Swamp, Near Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Blood_Herb_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "blood-herb"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": null,
+        "level_required": 0,
+        "is_premium": false,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 108481,
+      "title": "Bloody Tusks Quest",
+      "wiki_location": "Vengoth",
+      "source_url": "https://tibia.fandom.com/wiki/Bloody_Tusks_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/15.10.46b862",
+        "article_id": 108460,
+        "release_date": "2025-07-21",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.10.46b862",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 76210,
+      "title": "Bored Mini World Change",
+      "wiki_location": "Green Claw Swamp",
+      "source_url": "https://tibia.fandom.com/wiki/Bored_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 38388,
+      "title": "Braindeath Quest",
+      "wiki_location": "Fenrock, near Beregar.",
+      "source_url": "https://tibia.fandom.com/wiki/Braindeath_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 19797,
+      "title": "Brotherhood Outfits Quest",
+      "wiki_location": "Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/Brotherhood_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3215,
+      "title": "Captain Iglues Treasure Quest",
+      "wiki_location": "Below the Rookgaard Poison Spider tower.",
+      "source_url": "https://tibia.fandom.com/wiki/Captain_Iglues_Treasure_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 75150,
+      "title": "Cartography 101 Quest",
+      "wiki_location": "Begin at Adventurers' Guild, then all over the Tibian lands.",
+      "source_url": "https://tibia.fandom.com/wiki/Cartography_101_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 65476,
+      "title": "Cave Explorer Outfits Quest",
+      "wiki_location": "The Spike.",
+      "source_url": "https://tibia.fandom.com/wiki/Cave_Explorer_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76212,
+      "title": "Chakoya Iceberg Mini World Change",
+      "wiki_location": "Northern Tiquanda",
+      "source_url": "https://tibia.fandom.com/wiki/Chakoya_Iceberg_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 67082,
+      "title": "Child of Destiny Quest",
+      "wiki_location": "Festival of Initiates",
+      "source_url": "https://tibia.fandom.com/wiki/Child_of_Destiny_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 41842,
+      "title": "Children of the Revolution Quest",
+      "wiki_location": "Zao, Muggy Plains",
+      "source_url": "https://tibia.fandom.com/wiki/Children_of_the_Revolution_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76214,
+      "title": "Chyllfroest Mini World Change",
+      "wiki_location": "Chyllfroest",
+      "source_url": "https://tibia.fandom.com/wiki/Chyllfroest_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3269,
+      "title": "Circle Room Quest",
+      "wiki_location": "Kazordoon, Western Mines",
+      "source_url": "https://tibia.fandom.com/wiki/Circle_Room_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 95000,
+      "title": "Citizen of Issavi Outfits Quest",
+      "wiki_location": "Kilmaresh",
+      "source_url": "https://tibia.fandom.com/wiki/Citizen_of_Issavi_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8591,
+      "title": "Citizen Outfits Quest",
+      "wiki_location": "Hanna (Thais), Lubo (south of Mount Sternum)",
+      "source_url": "https://tibia.fandom.com/wiki/Citizen_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 9741,
+      "title": "Citizen Outfits Quest on Rook",
+      "wiki_location": "Norma (Hat) and Amber (Backpack)",
+      "source_url": "https://tibia.fandom.com/wiki/Citizen_Outfits_Quest_on_Rook",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 3178,
+      "title": "Combat Knife Quest",
+      "wiki_location": "Rookgaard",
+      "source_url": "https://tibia.fandom.com/wiki/Combat_Knife_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 3396,
+      "title": "Crusader Helmet Quest",
+      "wiki_location": "Dwarf Mines west of Kazordoon or north of Thais, 126.170.",
+      "source_url": "https://tibia.fandom.com/wiki/Crusader_Helmet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3764,
+      "title": "Crystal Wand Quest",
+      "wiki_location": "Demona Warlock area.",
+      "source_url": "https://tibia.fandom.com/wiki/Crystal_Wand_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 60684,
+      "title": "Crystal Warlord Outfits Quest",
+      "wiki_location": "Gnomegate",
+      "source_url": "https://tibia.fandom.com/wiki/Crystal_Warlord_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 81510,
+      "title": "Cults of Tibia Quest",
+      "wiki_location": "Outlaw Camp, Ab'Dendriel, Edron Orc Cave, Mintwallin, Carlin Graveyard, Dark Pyramid, Thais and Feyrist.",
+      "source_url": "https://tibia.fandom.com/wiki/Cults_of_Tibia_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/11.40.5409",
+        "article_id": 80911,
+        "release_date": "2017-07-25",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F11.40.5409",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 83368,
+      "title": "Dangerous Depths Quest",
+      "wiki_location": "The Gnome Deep Hub.",
+      "source_url": "https://tibia.fandom.com/wiki/Dangerous_Depths_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 38458,
+      "title": "Darashia Dragon Quest",
+      "wiki_location": "Darashia Dragon Lair",
+      "source_url": "https://tibia.fandom.com/wiki/Darashia_Dragon_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3789,
+      "title": "Dark Armor Quest",
+      "wiki_location": "Edron Orc Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Dark_Armor_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 67961,
+      "title": "Dark Trails Quest",
+      "wiki_location": "Oramond",
+      "source_url": "https://tibia.fandom.com/wiki/Dark_Trails_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 68640,
+      "title": "Dawnport Quest",
+      "wiki_location": "Dawnport",
+      "source_url": "https://tibia.fandom.com/wiki/Dawnport_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true,
+      "evidence": {
+        "update_title": "Updates/10.55",
+        "article_id": 68788,
+        "release_date": "2014-09-15",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F10.55",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 2732,
+      "title": "Dead Archer Quest",
+      "wiki_location": "Thais Troll Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Dead_Archer_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 103191,
+      "title": "Decaying Defender Outfits Quest",
+      "wiki_location": "All the locations of the Rotten Blood Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Decaying_Defender_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3762,
+      "title": "Deeper Fibula Quest",
+      "wiki_location": "Fibula",
+      "source_url": "https://tibia.fandom.com/wiki/Deeper_Fibula_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 56899,
+      "title": "Deeplings World Change",
+      "wiki_location": "Quirefang",
+      "source_url": "https://tibia.fandom.com/wiki/Deeplings_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3790,
+      "title": "Demon Helmet Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Demon_Helmet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 62985,
+      "title": "Demon Outfits Quest",
+      "wiki_location": "Edron, Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/Demon_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54562,
+      "title": "Demon Wars World Change",
+      "wiki_location": "Edron (Hero Cave)",
+      "source_url": "https://tibia.fandom.com/wiki/Demon_Wars_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50852,
+      "title": "Demon's Lullaby",
+      "wiki_location": "Starts in Jakundaf Desert. Random: Ab'Dendriel, Draconia, Kazordoon, Venore, Vega, any Wheat Field and more.",
+      "source_url": "https://tibia.fandom.com/wiki/Demon's_Lullaby",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 77627,
+      "title": "Demona Ring Quest",
+      "wiki_location": "Demona.",
+      "source_url": "https://tibia.fandom.com/wiki/Demona_Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3763,
+      "title": "Devil Helmet Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Devil_Helmet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76216,
+      "title": "Devovorga's Essence Mini World Change",
+      "wiki_location": "Vengoth",
+      "source_url": "https://tibia.fandom.com/wiki/Devovorga's_Essence_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3834,
+      "title": "Double Hero Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Double_Hero_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3553,
+      "title": "Doublet Quest",
+      "wiki_location": "Tom's Stable on Rookgaard",
+      "source_url": "https://tibia.fandom.com/wiki/Doublet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 76218,
+      "title": "Down the Drain Mini World Change",
+      "wiki_location": "Outlaw Camp/Water Elemental Dungeon (Outlaw Camp)",
+      "source_url": "https://tibia.fandom.com/wiki/Down_the_Drain_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 104206,
+      "title": "Draccoon Herald Outfits Quest",
+      "wiki_location": "All the locations of the 20 Years a Cook Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Draccoon_Herald_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3286,
+      "title": "Draconia Quest",
+      "wiki_location": "Draconia, through Hellgate, near Ab'Dendriel",
+      "source_url": "https://tibia.fandom.com/wiki/Draconia_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2481,
+      "title": "Dragon Corpse Quest",
+      "wiki_location": "Deep in Rookgaard wilderness.",
+      "source_url": "https://tibia.fandom.com/wiki/Dragon_Corpse_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 103992,
+      "title": "Dragon Slayer Outfits Quest",
+      "wiki_location": "Nimmersatt's Lair",
+      "source_url": "https://tibia.fandom.com/wiki/Dragon_Slayer_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3765,
+      "title": "Dragon Tower Quest",
+      "wiki_location": "Shadowthorn, Near Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Dragon_Tower_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 66771,
+      "title": "Dream Warden Outfits Quest",
+      "wiki_location": "Roshamuul",
+      "source_url": "https://tibia.fandom.com/wiki/Dream_Warden_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 87004,
+      "title": "Dream Warrior Outfits Quest",
+      "wiki_location": null,
+      "source_url": "https://tibia.fandom.com/wiki/Dream_Warrior_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 12354,
+      "title": "Dreamer's Challenge Quest",
+      "wiki_location": "Abandoned Monastery and under Plains of Havoc in Dream Realm",
+      "source_url": "https://tibia.fandom.com/wiki/Dreamer's_Challenge_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8780,
+      "title": "Druid Outfits Quest",
+      "wiki_location": "Ceiron (Ab'Dendriel), Ustan (Port Hope), A Majestic Warwolf (Cormaya)",
+      "source_url": "https://tibia.fandom.com/wiki/Druid_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 9744,
+      "title": "Druid Outfits Quest on Rook",
+      "wiki_location": "Tom",
+      "source_url": "https://tibia.fandom.com/wiki/Druid_Outfits_Quest_on_Rook",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 2360,
+      "title": "Edron Goblin Quest",
+      "wiki_location": "Edron Goblin Cave, west of town",
+      "source_url": "https://tibia.fandom.com/wiki/Edron_Goblin_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25542,
+      "title": "Elemental Spheres Quest",
+      "wiki_location": "Edron, Elemental Spheres.",
+      "source_url": "https://tibia.fandom.com/wiki/Elemental_Spheres_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "elemental-spheres"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": true,
+        "level_required": 80,
+        "is_premium": true,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 54199,
+      "title": "Elementalist Outfits Quest",
+      "wiki_location": "Edron, Farmine and Zao",
+      "source_url": "https://tibia.fandom.com/wiki/Elementalist_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3832,
+      "title": "Elephant Tusk Quest",
+      "wiki_location": "East of Port Hope in Tiquanda",
+      "source_url": "https://tibia.fandom.com/wiki/Elephant_Tusk_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2733,
+      "title": "Elvenbane Quest",
+      "wiki_location": "Elvenbane Castle, near Ab'Dendriel",
+      "source_url": "https://tibia.fandom.com/wiki/Elvenbane_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3160,
+      "title": "Emperor's Cookies Quest",
+      "wiki_location": "Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/Emperor's_Cookies_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 9667,
+      "title": "Exchange Quests",
+      "wiki_location": "Various",
+      "source_url": "https://tibia.fandom.com/wiki/Exchange_Quests",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 5040,
+      "title": "Explorer Brooch Quest",
+      "wiki_location": "North side of The Jolly Axeman Tavern in Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/Explorer_Brooch_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 96699,
+      "title": "Falconer Outfits Quest",
+      "wiki_location": "Several locations.",
+      "source_url": "https://tibia.fandom.com/wiki/Falconer_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2854,
+      "title": "Fanfare Quest",
+      "wiki_location": "Carlin Graveyard",
+      "source_url": "https://tibia.fandom.com/wiki/Fanfare_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 89656,
+      "title": "Feaster of Souls Quest",
+      "wiki_location": "Brain Grounds, Netherworld, Barren Drift and Zarganash",
+      "source_url": "https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/12.30.9287",
+        "article_id": 89647,
+        "release_date": "2019-12-02",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F12.30.9287",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 110524,
+      "title": "Feral Trappers Quest",
+      "wiki_location": "Several locations.",
+      "source_url": "https://tibia.fandom.com/wiki/Feral_Trappers_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76901,
+      "title": "Ferumbras' Ascension Quest",
+      "wiki_location": "Darashia, the Dungeons of The Ruthless Seven Minions.",
+      "source_url": "https://tibia.fandom.com/wiki/Ferumbras'_Ascension_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 83163,
+      "title": "Festive Outfits Quest",
+      "wiki_location": "Muriel (Thais)",
+      "source_url": "https://tibia.fandom.com/wiki/Festive_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 107656,
+      "title": "Fiend Slayer Outfits Quest",
+      "wiki_location": "Edron, Azzilon",
+      "source_url": "https://tibia.fandom.com/wiki/Fiend_Slayer_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3791,
+      "title": "Fire Axe Quest",
+      "wiki_location": "Edron Dragon Lair",
+      "source_url": "https://tibia.fandom.com/wiki/Fire_Axe_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76220,
+      "title": "Fire from the Earth Mini World Change",
+      "wiki_location": "Goroma",
+      "source_url": "https://tibia.fandom.com/wiki/Fire_from_the_Earth_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 98824,
+      "title": "Fire-Fighter Outfits Quest",
+      "wiki_location": "Gnomprona",
+      "source_url": "https://tibia.fandom.com/wiki/Fire-Fighter_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17081,
+      "title": "Fishing Box Quest",
+      "wiki_location": "Krimhorn (near center)",
+      "source_url": "https://tibia.fandom.com/wiki/Fishing_Box_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 79436,
+      "title": "Forgotten Knowledge Quest",
+      "wiki_location": "Halls of Hope and six other areas in Tibia.",
+      "source_url": "https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 96197,
+      "title": "Formal Dress Outfits Quest",
+      "wiki_location": "All the locations of the 25 Years of Tibia Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Formal_Dress_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 19679,
+      "title": "Formorgar Mines Hoist Quest",
+      "wiki_location": "Formorgar Mines, Near Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Formorgar_Mines_Hoist_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17388,
+      "title": "Formorgar Mines Quest",
+      "wiki_location": "Formorgar Mines, Near Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Formorgar_Mines_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17086,
+      "title": "Frost Dragon Quest",
+      "wiki_location": "Okolnir, near Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Frost_Dragon_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76237,
+      "title": "Fury Gates Mini World Change",
+      "wiki_location": "Fury Dungeon",
+      "source_url": "https://tibia.fandom.com/wiki/Fury_Gates_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3767,
+      "title": "Geomancer Quest",
+      "wiki_location": "Mount Sternum Undead Cave, vicinity of Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Geomancer_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3768,
+      "title": "Ghoul Room Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Ghoul_Room_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3476,
+      "title": "Giant Smithhammer Quest",
+      "wiki_location": "Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/Giant_Smithhammer_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 67748,
+      "title": "Glooth Engineer Outfits Quest",
+      "wiki_location": "Oramond",
+      "source_url": "https://tibia.fandom.com/wiki/Glooth_Engineer_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 61804,
+      "title": "Goblin Merchant Quest",
+      "wiki_location": "Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Goblin_Merchant_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3574,
+      "title": "Goblin Temple Quest",
+      "wiki_location": "Rookgaard Goblin Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Goblin_Temple_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 88407,
+      "title": "Golden Outfits Quest",
+      "wiki_location": "King Tibianus (Thais) or Queen Eloise (Carlin) or Emperor Kruzak (Kazordoon).",
+      "source_url": "https://tibia.fandom.com/wiki/Golden_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 88736,
+      "title": "Grave Danger Quest",
+      "wiki_location": "Thais, Kilmaresh, Cobra Bastion and more.",
+      "source_url": "https://tibia.fandom.com/wiki/Grave_Danger_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/12.20.8834",
+        "article_id": 88368,
+        "release_date": "2019-07-29",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F12.20.8834",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 3769,
+      "title": "Griffin Shield Quest",
+      "wiki_location": "Gates of Demona, deep inside the Maze of Lost Souls, Near Carlin and Ab'Dendriel",
+      "source_url": "https://tibia.fandom.com/wiki/Griffin_Shield_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76238,
+      "title": "Grimvale Mini World Change",
+      "wiki_location": "Grimvale",
+      "source_url": "https://tibia.fandom.com/wiki/Grimvale_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 75169,
+      "title": "Grimvale Quest",
+      "wiki_location": "Grimvale, Edron, Venore Corym Cave, Cormaya, Darashia, Hyaena Lairs, Lion Sanctum, Ankrahmun and Oskayaat.",
+      "source_url": "https://tibia.fandom.com/wiki/Grimvale_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 89178,
+      "title": "Hand of the Inquisition Outfits Quest",
+      "wiki_location": "All the locations of the Grave Danger Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Hand_of_the_Inquisition_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 78242,
+      "title": "Heart of Destruction Quest",
+      "wiki_location": "The Otherworld as reached through the vortices in Zao Steppe, Ankrahmun and Svargrond.",
+      "source_url": "https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 67099,
+      "title": "Heaven Blossom Quest",
+      "wiki_location": "Shadowthorn, near Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Heaven_Blossom_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 69694,
+      "title": "Hero of Rathleton Quest",
+      "wiki_location": "Jaccus Maxxen's Dungeon in Oramond.",
+      "source_url": "https://tibia.fandom.com/wiki/Hero_of_Rathleton_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/10.70",
+        "article_id": 69174,
+        "release_date": "2014-12-10",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F10.70",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 83384,
+      "title": "Hidden Threats Quest",
+      "wiki_location": "Corym Mines.",
+      "source_url": "https://tibia.fandom.com/wiki/Hidden_Threats_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 56901,
+      "title": "Hive Born World Change",
+      "wiki_location": "Quirefang.",
+      "source_url": "https://tibia.fandom.com/wiki/Hive_Born_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76240,
+      "title": "Hive Outpost Mini World Change",
+      "wiki_location": "Hive Outpost (Vandura)",
+      "source_url": "https://tibia.fandom.com/wiki/Hive_Outpost_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54701,
+      "title": "Horse Station World Change",
+      "wiki_location": "East of Thais, West of Venore.",
+      "source_url": "https://tibia.fandom.com/wiki/Horse_Station_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 36952,
+      "title": "Hot Cuisine Quest",
+      "wiki_location": "West of the Blue Djinn Fortress, Near Ankrahmun",
+      "source_url": "https://tibia.fandom.com/wiki/Hot_Cuisine_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8571,
+      "title": "Hunter Outfits Quest",
+      "wiki_location": "Elane (Thais)",
+      "source_url": "https://tibia.fandom.com/wiki/Hunter_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 64417,
+      "title": "Hunting for Tokens Quest",
+      "wiki_location": "All over the Tibian lands.",
+      "source_url": "https://tibia.fandom.com/wiki/Hunting_for_Tokens_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 4964,
+      "title": "Hydra Egg Quest",
+      "wiki_location": "Port Hope",
+      "source_url": "https://tibia.fandom.com/wiki/Hydra_Egg_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 111140,
+      "title": "Illuminated Warrior Outfits Quest",
+      "wiki_location": "Thalassara",
+      "source_url": "https://tibia.fandom.com/wiki/Illuminated_Warrior_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 109146,
+      "title": "Illuminator Outfits Quest",
+      "wiki_location": "Edron, Book World",
+      "source_url": "https://tibia.fandom.com/wiki/Illuminator_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 30601,
+      "title": "In Service of Yalahar Quest",
+      "wiki_location": "Edron, Liberty Bay, Yalahar.",
+      "source_url": "https://tibia.fandom.com/wiki/In_Service_of_Yalahar_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54570,
+      "title": "Insectoid Invasion World Change",
+      "wiki_location": "Greenshore",
+      "source_url": "https://tibia.fandom.com/wiki/Insectoid_Invasion_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 57000,
+      "title": "Insectoid Outfits Quest",
+      "wiki_location": "Gray Beach, Quirefang",
+      "source_url": "https://tibia.fandom.com/wiki/Insectoid_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20027,
+      "title": "Into The Bone Pit Quest",
+      "wiki_location": "Thais, Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Into_The_Bone_Pit_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17223,
+      "title": "Inukaya Quest",
+      "wiki_location": "Inukaya, the Chakoyas encampment near Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Inukaya_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3770,
+      "title": "Iron Hammer Quest",
+      "wiki_location": "Minotaur caves near Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/Iron_Hammer_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3771,
+      "title": "Iron Helmet Quest",
+      "wiki_location": "Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/Iron_Helmet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 55906,
+      "title": "Iron Ore Quest",
+      "wiki_location": "Dwarf Mines",
+      "source_url": "https://tibia.fandom.com/wiki/Iron_Ore_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 7991,
+      "title": "Isle of the Mists Quest",
+      "wiki_location": "Isle of the Mists, Near Kazordoon and Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Isle_of_the_Mists_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50739,
+      "title": "Jack to the Future Quest",
+      "wiki_location": "Edron",
+      "source_url": "https://tibia.fandom.com/wiki/Jack_to_the_Future_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76242,
+      "title": "Jungle Camp Mini World Change",
+      "wiki_location": "Hunter Camp / Dworc Camp (Tiquanda)",
+      "source_url": "https://tibia.fandom.com/wiki/Jungle_Camp_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3179,
+      "title": "Katana Quest",
+      "wiki_location": "Rookgaard, Rotworm Dungeon under graves 125.151",
+      "source_url": "https://tibia.fandom.com/wiki/Katana_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 36695,
+      "title": "Killing in the Name of... Quest",
+      "wiki_location": "various",
+      "source_url": "https://tibia.fandom.com/wiki/Killing_in_the_Name_of..._Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 88779,
+      "title": "Kilmaresh Quest",
+      "wiki_location": "All the island of Kilmaresh.",
+      "source_url": "https://tibia.fandom.com/wiki/Kilmaresh_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 56856,
+      "title": "Kingdom of Kormarak Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Kingdom_of_Kormarak_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76244,
+      "title": "Kingsday Mini World Change",
+      "wiki_location": "Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Kingsday_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20354,
+      "title": "Kissing a Pig Quest",
+      "wiki_location": "All Free Account Cities, Femor Hills, Ghostlands/Isle of the Kings",
+      "source_url": "https://tibia.fandom.com/wiki/Kissing_a_Pig_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8569,
+      "title": "Knight Outfits Quest",
+      "wiki_location": "Sabrehaven (NPC Morgan) and Thais (NPC Gregor).",
+      "source_url": "https://tibia.fandom.com/wiki/Knight_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20496,
+      "title": "Koshei the Deathless Quest",
+      "wiki_location": "Darashia",
+      "source_url": "https://tibia.fandom.com/wiki/Koshei_the_Deathless_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 77018,
+      "title": "Krailos Quest",
+      "wiki_location": "Krailos.",
+      "source_url": "https://tibia.fandom.com/wiki/Krailos_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50862,
+      "title": "Last Creep Standing",
+      "wiki_location": "Darashia (north of town, 129.238).",
+      "source_url": "https://tibia.fandom.com/wiki/Last_Creep_Standing",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2606,
+      "title": "Life Ring Quest",
+      "wiki_location": "Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Life_Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17387,
+      "title": "Lion Trophy Quest",
+      "wiki_location": "Formorgar Mines",
+      "source_url": "https://tibia.fandom.com/wiki/Lion_Trophy_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 69459,
+      "title": "Lion's Rock Quest",
+      "wiki_location": "Lion's Rock near Darashia.",
+      "source_url": "https://tibia.fandom.com/wiki/Lion's_Rock_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 56912,
+      "title": "Liquid Black Quest",
+      "wiki_location": "Gray Beach, Fiehonja, Edron.",
+      "source_url": "https://tibia.fandom.com/wiki/Liquid_Black_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 52501,
+      "title": "Lone Medusa Quest",
+      "wiki_location": "Vandura Mountain",
+      "source_url": "https://tibia.fandom.com/wiki/Lone_Medusa_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3478,
+      "title": "Longsword Quest",
+      "wiki_location": "Dusalk's Troll Clan Cave, near Dwarf Bridge",
+      "source_url": "https://tibia.fandom.com/wiki/Longsword_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54680,
+      "title": "Loose Ends Quest",
+      "wiki_location": "Ankrahmun, Edron, Outlaw Camp, Thais and Venore.",
+      "source_url": "https://tibia.fandom.com/wiki/Loose_Ends_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76246,
+      "title": "Lumberjack Mini World Change",
+      "wiki_location": "Fields of Glory",
+      "source_url": "https://tibia.fandom.com/wiki/Lumberjack_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25543,
+      "title": "Machinery of War Quest",
+      "wiki_location": "Thais, Orc Fortress",
+      "source_url": "https://tibia.fandom.com/wiki/Machinery_of_War_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3772,
+      "title": "Mad Mage Room Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Mad_Mage_Room_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8593,
+      "title": "Mage Outfits Quest",
+      "wiki_location": "Dark Cathedral, Edron",
+      "source_url": "https://tibia.fandom.com/wiki/Mage_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 95154,
+      "title": "Magic Sword Quest",
+      "wiki_location": "Mintwallin",
+      "source_url": "https://tibia.fandom.com/wiki/Magic_Sword_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 110962,
+      "title": "Make Believe Quest",
+      "wiki_location": "Venore, Thalassara",
+      "source_url": "https://tibia.fandom.com/wiki/Make_Believe_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/15.30.a30dad",
+        "article_id": 110535,
+        "release_date": "2026-07-13",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.30.a30dad",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 83854,
+      "title": "Makeshift Warrior Outfits Quest",
+      "wiki_location": "Gnome Deep Hub.",
+      "source_url": "https://tibia.fandom.com/wiki/Makeshift_Warrior_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 21716,
+      "title": "Marlin Trophy Quest",
+      "wiki_location": "Goroma",
+      "source_url": "https://tibia.fandom.com/wiki/Marlin_Trophy_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17060,
+      "title": "Mastermind Potion Quest",
+      "wiki_location": "Formorgar Mines.",
+      "source_url": "https://tibia.fandom.com/wiki/Mastermind_Potion_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 85619,
+      "title": "Measuring Tibia Quest",
+      "wiki_location": "All over Tibia.",
+      "source_url": "https://tibia.fandom.com/wiki/Measuring_Tibia_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3793,
+      "title": "Medusa Shield Quest",
+      "wiki_location": "Drefia west of Darashia",
+      "source_url": "https://tibia.fandom.com/wiki/Medusa_Shield_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3212,
+      "title": "Minotaur Hell Quest",
+      "wiki_location": "Rookgaard",
+      "source_url": "https://tibia.fandom.com/wiki/Minotaur_Hell_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 55520,
+      "title": "Minotaur Leather Quest",
+      "wiki_location": "South of Thais.",
+      "source_url": "https://tibia.fandom.com/wiki/Minotaur_Leather_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3773,
+      "title": "Mintwallin Cyclops Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Mintwallin_Cyclops_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 107854,
+      "title": "Mystery of the Valley Quest",
+      "wiki_location": "- First piece: Nibelor - Inukaya\n- Second piece: Zao - Muggy Plains\n- Third piece: Kilmaresh - Kha'zeel",
+      "source_url": "https://tibia.fandom.com/wiki/Mystery_of_the_Valley_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/14.12.969405",
+        "article_id": 107853,
+        "release_date": "2025-02-04",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F14.12.969405",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 3775,
+      "title": "Naginata Quest",
+      "wiki_location": "Thais Dragon Lair",
+      "source_url": "https://tibia.fandom.com/wiki/Naginata_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 111269,
+      "title": "Newhaven Legion Helmet Quest",
+      "wiki_location": "Newhaven",
+      "source_url": "https://tibia.fandom.com/wiki/Newhaven_Legion_Helmet_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true,
+      "evidence": {
+        "update_title": "Updates/15.12.c7d92c",
+        "article_id": 109279,
+        "release_date": "2025-10-21",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.12.c7d92c",
+        "kind": "REQUIRES_POST_860_AREA"
+      }
+    },
+    {
+      "article_id": 111293,
+      "title": "Newhaven Quest",
+      "wiki_location": "Newhaven",
+      "source_url": "https://tibia.fandom.com/wiki/Newhaven_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true,
+      "evidence": {
+        "update_title": "Updates/15.12.c7d92c",
+        "article_id": 109279,
+        "release_date": "2025-10-21",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.12.c7d92c",
+        "kind": "REQUIRES_POST_860_AREA"
+      }
+    },
+    {
+      "article_id": 76248,
+      "title": "Nightmare Isles Mini World Change",
+      "wiki_location": "Nightmare Isles (via Kha'labal or Devourer)",
+      "source_url": "https://tibia.fandom.com/wiki/Nightmare_Isles_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 19796,
+      "title": "Nightmare Outfits Quest",
+      "wiki_location": "Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/Nightmare_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 75515,
+      "title": "Nightmare Teddy Quest",
+      "wiki_location": "Nightmare Isles.",
+      "source_url": "https://tibia.fandom.com/wiki/Nightmare_Teddy_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 103960,
+      "title": "Nimmersatt's Lair",
+      "wiki_location": "Northwest of Carlin, 125.252. The Tibia Observer location is Ice Islands (Carlin).",
+      "source_url": "https://tibia.fandom.com/wiki/Nimmersatt's_Lair",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 107633,
+      "title": "No Rest for the Wicked Quest",
+      "wiki_location": "Edron, Azzilon Castle",
+      "source_url": "https://tibia.fandom.com/wiki/No_Rest_for_the_Wicked_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3283,
+      "title": "Noble Armor Quest",
+      "wiki_location": "Deep in a hidden cave below Mt. Sternum.",
+      "source_url": "https://tibia.fandom.com/wiki/Noble_Armor_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8768,
+      "title": "Nobleman Outfits Quest",
+      "wiki_location": "Irmana (Venore)",
+      "source_url": "https://tibia.fandom.com/wiki/Nobleman_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20026,
+      "title": "Nomads Land Quest",
+      "wiki_location": "Ankrahmun, Kha'labal",
+      "source_url": "https://tibia.fandom.com/wiki/Nomads_Land_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76251,
+      "title": "Nomads Mini World Change",
+      "wiki_location": "Kha'labal (north of Ankrahmun)",
+      "source_url": "https://tibia.fandom.com/wiki/Nomads_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76253,
+      "title": "Noodles is Gone Mini World Change",
+      "wiki_location": "Thais and its surroundings",
+      "source_url": "https://tibia.fandom.com/wiki/Noodles_is_Gone_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17073,
+      "title": "Norseman Outfits Quest",
+      "wiki_location": "Hjaern (Svargrond)",
+      "source_url": "https://tibia.fandom.com/wiki/Norseman_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 9098,
+      "title": "Obsidian Knife Quest",
+      "wiki_location": "Ab'Dendriel and Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/Obsidian_Knife_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 65056,
+      "title": "Opticording Sphere Quest",
+      "wiki_location": "Ab'Dendriel, Horestis Tomb, Venore, Fiehonja, Gnomebase Alpha, Dwarf Mines,\nOtherworld (Dwarf Bridge), Krailos, Replica Dungeon, Gnome Deep Hub and The Cube (Location).",
+      "source_url": "https://tibia.fandom.com/wiki/Opticording_Sphere_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 67964,
+      "title": "Oramond Quest",
+      "wiki_location": "Oramond, Rathleton",
+      "source_url": "https://tibia.fandom.com/wiki/Oramond_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3777,
+      "title": "Orc Fortress Quest",
+      "wiki_location": "Orc Fortress, near Ab'Dendriel",
+      "source_url": "https://tibia.fandom.com/wiki/Orc_Fortress_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3245,
+      "title": "Orc Shaman Quest",
+      "wiki_location": "Venore Orc Cave, east of Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Orc_Shaman_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 89535,
+      "title": "Orcsoberfest",
+      "wiki_location": "Orcsoberfest Island",
+      "source_url": "https://tibia.fandom.com/wiki/Orcsoberfest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8651,
+      "title": "Oriental Outfits Quest",
+      "wiki_location": "Razan, Habdel(male)/Ishina, Miraia(female), (Darashia)",
+      "source_url": "https://tibia.fandom.com/wiki/Oriental_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76255,
+      "title": "Oriental Trader Mini World Change",
+      "wiki_location": "Ankrahmun, Carlin or Liberty Bay",
+      "source_url": "https://tibia.fandom.com/wiki/Oriental_Trader_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3778,
+      "title": "Ornamented Shield Quest",
+      "wiki_location": "Plains of Havoc Dragon Lair",
+      "source_url": "https://tibia.fandom.com/wiki/Ornamented_Shield_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "ornamented-shield"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": null,
+        "level_required": 0,
+        "is_premium": false,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 54569,
+      "title": "Overhunting World Change",
+      "wiki_location": "Forests around Ab'Dendriel and near Carlin and the Orc Fortress",
+      "source_url": "https://tibia.fandom.com/wiki/Overhunting_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3779,
+      "title": "Panpipe Quest",
+      "wiki_location": "Jakundaf Desert",
+      "source_url": "https://tibia.fandom.com/wiki/Panpipe_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3794,
+      "title": "Parchment Room Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Parchment_Room_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "parchment-room"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": null,
+        "level_required": 0,
+        "is_premium": true,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 3180,
+      "title": "Pick Quest",
+      "wiki_location": "Rookgaard.",
+      "source_url": "https://tibia.fandom.com/wiki/Pick_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 37207,
+      "title": "Pilgrimage of Ashes Quest",
+      "wiki_location": "various locations in tibia, starts at any city guide.",
+      "source_url": "https://tibia.fandom.com/wiki/Pilgrimage_of_Ashes_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8585,
+      "title": "Pirate Outfits Quest",
+      "wiki_location": "Meriana",
+      "source_url": "https://tibia.fandom.com/wiki/Pirate_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3795,
+      "title": "Plate Armor Quest",
+      "wiki_location": "Ghostship",
+      "source_url": "https://tibia.fandom.com/wiki/Plate_Armor_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76257,
+      "title": "Poacher Caves Mini World Change",
+      "wiki_location": "Poacher Caves (Ferngrims Gate)",
+      "source_url": "https://tibia.fandom.com/wiki/Poacher_Caves_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 106902,
+      "title": "Podzilla Quest",
+      "wiki_location": "Edron, Podzilla",
+      "source_url": "https://tibia.fandom.com/wiki/Podzilla_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3796,
+      "title": "Poison Daggers Quest",
+      "wiki_location": "Edron Orc Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Poison_Daggers_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 89705,
+      "title": "Poltergeist Outfits Quest",
+      "wiki_location": "Locations of the Feaster of Souls Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Poltergeist_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3780,
+      "title": "Power Bolts Quest",
+      "wiki_location": "Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/Power_Bolts_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3282,
+      "title": "Power Ring Quest",
+      "wiki_location": "Femor Hills",
+      "source_url": "https://tibia.fandom.com/wiki/Power_Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3214,
+      "title": "Present Quest",
+      "wiki_location": "Near the Bear Room Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Present_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 98587,
+      "title": "Primal Ordeal Quest",
+      "wiki_location": "Gnomprona, Monster Graveyard, Crystal Enigma and Sparkling Pools.",
+      "source_url": "https://tibia.fandom.com/wiki/Primal_Ordeal_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 24696,
+      "title": "Purple Tome Quest",
+      "wiki_location": "Demona",
+      "source_url": "https://tibia.fandom.com/wiki/Purple_Tome_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3334,
+      "title": "Rapier Quest",
+      "wiki_location": "Rookgaard sewers",
+      "source_url": "https://tibia.fandom.com/wiki/Rapier_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 93016,
+      "title": "Rascoohan Outfits Quest",
+      "wiki_location": "Venore, Rascacoon, The Wreckoning",
+      "source_url": "https://tibia.fandom.com/wiki/Rascoohan_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 68050,
+      "title": "Rathleton Quest",
+      "wiki_location": "Rathleton",
+      "source_url": "https://tibia.fandom.com/wiki/Rathleton_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 107279,
+      "title": "Ravenous Madness Quest",
+      "wiki_location": "Rabid Wolf Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Ravenous_Madness_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 61230,
+      "title": "Realm of Dreams Quest",
+      "wiki_location": "Northern Ankrahmun Dragon Lair.",
+      "source_url": "https://tibia.fandom.com/wiki/Realm_of_Dreams_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50757,
+      "title": "Research and Development Quest",
+      "wiki_location": "Edron",
+      "source_url": "https://tibia.fandom.com/wiki/Research_and_Development_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20033,
+      "title": "Rest in Hallowed Ground Quest",
+      "wiki_location": "Edron",
+      "source_url": "https://tibia.fandom.com/wiki/Rest_in_Hallowed_Ground_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "rest-in-hallowed-ground"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": false,
+        "level_required": 0,
+        "is_premium": true,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 92416,
+      "title": "Revenant Outfits Quest",
+      "wiki_location": "All the locations of the Soul War Quest.",
+      "source_url": "https://tibia.fandom.com/wiki/Revenant_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 77049,
+      "title": "Rift Warrior Outfits Quest",
+      "wiki_location": "Dungeons of The Ruthless Seven Minions, Adventurer's Guild",
+      "source_url": "https://tibia.fandom.com/wiki/Rift_Warrior_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 21743,
+      "title": "Ring Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 48435,
+      "title": "Rise of Devovorga",
+      "wiki_location": "Vengoth",
+      "source_url": "https://tibia.fandom.com/wiki/Rise_of_Devovorga",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76259,
+      "title": "River Runs Deep Mini World Change",
+      "wiki_location": "Zao Steppe",
+      "source_url": "https://tibia.fandom.com/wiki/River_Runs_Deep_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 107080,
+      "title": "Rootwalker Outfits Quest",
+      "wiki_location": "Podzilla",
+      "source_url": "https://tibia.fandom.com/wiki/Rootwalker_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 66027,
+      "title": "Roshamuul Quest",
+      "wiki_location": "Roshamuul",
+      "source_url": "https://tibia.fandom.com/wiki/Roshamuul_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 102867,
+      "title": "Rotten Blood Quest",
+      "wiki_location": "Blood Vestibule, Jaded Roots, Putrefactory, Gloom Pillars, Darklight Core",
+      "source_url": "https://tibia.fandom.com/wiki/Rotten_Blood_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/13.20.13560",
+        "article_id": 102691,
+        "release_date": "2023-07-10",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F13.20.13560",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 50684,
+      "title": "Rottin Wood and the Married Men Quest",
+      "wiki_location": "Outlaw Camp",
+      "source_url": "https://tibia.fandom.com/wiki/Rottin_Wood_and_the_Married_Men_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 94850,
+      "title": "Royal Bounacean Advisor Outfits Quest",
+      "wiki_location": "Bounac, Bounacean Lion, Forest of Life",
+      "source_url": "https://tibia.fandom.com/wiki/Royal_Bounacean_Advisor_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 95554,
+      "title": "Royal Costume Outfits Quest",
+      "wiki_location": "Percybald (Carlin) or Alyxo (Issavi).",
+      "source_url": "https://tibia.fandom.com/wiki/Royal_Costume_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 5118,
+      "title": "Sam's Old Backpack Quest",
+      "wiki_location": "Ulderek's Rock, Dwarf Mines.",
+      "source_url": "https://tibia.fandom.com/wiki/Sam's_Old_Backpack_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 68839,
+      "title": "Sanctuary of the Lizard God Quest",
+      "wiki_location": "Dawnport wilderness",
+      "source_url": "https://tibia.fandom.com/wiki/Sanctuary_of_the_Lizard_God_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true,
+      "evidence": {
+        "update_title": "Updates/10.55",
+        "article_id": 68788,
+        "release_date": "2014-09-15",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F10.55",
+        "kind": "REQUIRES_POST_860_AREA"
+      }
+    },
+    {
+      "article_id": 2753,
+      "title": "Scale Armor Quest",
+      "wiki_location": "Near Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Scale_Armor_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 41820,
+      "title": "Sea of Light Quest",
+      "wiki_location": "Edron and Lost Mines (west of town), Vega",
+      "source_url": "https://tibia.fandom.com/wiki/Sea_of_Light_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20024,
+      "title": "Secret Service Quest",
+      "wiki_location": "Begin: Thais, Venore or Carlin. Includes travel through all of Tibia.",
+      "source_url": "https://tibia.fandom.com/wiki/Secret_Service_Quest",
+      "classification": "HISTORICAL_REFERENCE",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/8.10",
+        "article_id": 19281,
+        "release_date": "2007-12-11",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F8.10",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 11239,
+      "title": "Serpentine Tower Quest",
+      "wiki_location": "Serpentine Tower in Ankrahmun",
+      "source_url": "https://tibia.fandom.com/wiki/Serpentine_Tower_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 37117,
+      "title": "Shadows of Yalahar Quest",
+      "wiki_location": "Various, starts in Edron",
+      "source_url": "https://tibia.fandom.com/wiki/Shadows_of_Yalahar_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8587,
+      "title": "Shaman Outfits Quest",
+      "wiki_location": "Hairycles (Banuta), Chondur (Sabrehaven)",
+      "source_url": "https://tibia.fandom.com/wiki/Shaman_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3797,
+      "title": "Shaman Treasure Quest",
+      "wiki_location": "Edron Orc Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Shaman_Treasure_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 110935,
+      "title": "Shards of a Broken Moon Quest",
+      "wiki_location": "Marapur and Oskayaat",
+      "source_url": "https://tibia.fandom.com/wiki/Shards_of_a_Broken_Moon_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/15.30.a30dad",
+        "article_id": 110535,
+        "release_date": "2026-07-13",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.30.a30dad",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 2729,
+      "title": "Short Sword Quest",
+      "wiki_location": "Rookgaard.",
+      "source_url": "https://tibia.fandom.com/wiki/Short_Sword_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 56020,
+      "title": "Silver Amulet Quest",
+      "wiki_location": "Thais Troll Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Silver_Amulet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3781,
+      "title": "Silver Brooch Quest",
+      "wiki_location": "Greenclaw Swamp",
+      "source_url": "https://tibia.fandom.com/wiki/Silver_Brooch_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 67095,
+      "title": "Sinatuki Quest",
+      "wiki_location": "Nibelor, near Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Sinatuki_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 5572,
+      "title": "Six Rubies Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Six_Rubies_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 17016,
+      "title": "Skeleton Decoration Quest",
+      "wiki_location": "Tyrsung",
+      "source_url": "https://tibia.fandom.com/wiki/Skeleton_Decoration_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3782,
+      "title": "Skull of Ratha Quest",
+      "wiki_location": "Venore Amazon Camp.",
+      "source_url": "https://tibia.fandom.com/wiki/Skull_of_Ratha_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3154,
+      "title": "Small Health Potion Quest",
+      "wiki_location": "Premium side of Rookgaard.",
+      "source_url": "https://tibia.fandom.com/wiki/Small_Health_Potion_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 58565,
+      "title": "Small Ruby Quest",
+      "wiki_location": "Mintwallin",
+      "source_url": "https://tibia.fandom.com/wiki/Small_Ruby_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 77573,
+      "title": "Small Sapphire Quest",
+      "wiki_location": "Drefia.",
+      "source_url": "https://tibia.fandom.com/wiki/Small_Sapphire_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 60686,
+      "title": "Soil Guardian Outfits Quest",
+      "wiki_location": "Gnomegate",
+      "source_url": "https://tibia.fandom.com/wiki/Soil_Guardian_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 91798,
+      "title": "Soul War Quest",
+      "wiki_location": "Zarganash, Claustrophobic Inferno, Rotten Wasteland, Ebb and Flow, Furious Crater and Mirrored Nightmare",
+      "source_url": "https://tibia.fandom.com/wiki/Soul_War_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/12.40.9997",
+        "article_id": 91276,
+        "release_date": "2020-07-13",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F12.40.9997",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 76261,
+      "title": "Spider Nest Mini World Change",
+      "wiki_location": "At the Thaian-Venorean Road, close to Venore.",
+      "source_url": "https://tibia.fandom.com/wiki/Spider_Nest_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3157,
+      "title": "Spike Sword Quest",
+      "wiki_location": "A few steps north east of Triangle Tower",
+      "source_url": "https://tibia.fandom.com/wiki/Spike_Sword_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 65390,
+      "title": "Spike Tasks Quest",
+      "wiki_location": "The Spike and surroundings",
+      "source_url": "https://tibia.fandom.com/wiki/Spike_Tasks_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76263,
+      "title": "Spirit Grounds Mini World Change",
+      "wiki_location": "Spirit Grounds (via Darama, Ghostlands or Vengoth)",
+      "source_url": "https://tibia.fandom.com/wiki/Spirit_Grounds_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50764,
+      "title": "Spirithunters Quest",
+      "wiki_location": "Edron, Ghostlands, Drefia or Mount Sternum Undead Cave or Dark Cathedral, Vengoth Castle or Vandura Mountain or Yalahar Cemetary Quarter, Deeper Banuta or Zao.",
+      "source_url": "https://tibia.fandom.com/wiki/Spirithunters_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 58901,
+      "title": "Spring into Life",
+      "wiki_location": "Tibian cities and Dragon Lairs",
+      "source_url": "https://tibia.fandom.com/wiki/Spring_into_Life",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76265,
+      "title": "Stampede Mini World Change",
+      "wiki_location": "Tiquanda",
+      "source_url": "https://tibia.fandom.com/wiki/Stampede_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20034,
+      "title": "Steal From Thieves Quest",
+      "wiki_location": "Ankrahmun",
+      "source_url": "https://tibia.fandom.com/wiki/Steal_From_Thieves_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3230,
+      "title": "Stealth Ring Quest",
+      "wiki_location": "Minotaur Pyramid north-east of Darashia.",
+      "source_url": "https://tibia.fandom.com/wiki/Stealth_Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54705,
+      "title": "Steamship World Change",
+      "wiki_location": "Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Steamship_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 4647,
+      "title": "Steel Helmet Quest",
+      "wiki_location": "Minotaur Tower west of Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/Steel_Helmet_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 22477,
+      "title": "Strong Potions Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Strong_Potions_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3225,
+      "title": "Studded Legs Quest",
+      "wiki_location": "North-west side of Rookgaard.",
+      "source_url": "https://tibia.fandom.com/wiki/Studded_Legs_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 3213,
+      "title": "Studded Shield Quest",
+      "wiki_location": "North-east Rookgaard.",
+      "source_url": "https://tibia.fandom.com/wiki/Studded_Shield_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 8776,
+      "title": "Summoner Outfits Quest",
+      "wiki_location": "Myra (Port Hope), Sandra (Edron)",
+      "source_url": "https://tibia.fandom.com/wiki/Summoner_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54559,
+      "title": "Swamp Fever World Change",
+      "wiki_location": "Venore.",
+      "source_url": "https://tibia.fandom.com/wiki/Swamp_Fever_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 110219,
+      "title": "Targuna Quest",
+      "wiki_location": "Targuna, Aragonia, Crimson Court, Hidden Lizard Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Targuna_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3159,
+      "title": "Thais Lighthouse Quest",
+      "wiki_location": "Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Thais_Lighthouse_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76267,
+      "title": "Thawing Mini World Change",
+      "wiki_location": "Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/Thawing_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3792,
+      "title": "The Ancient Tombs Quest",
+      "wiki_location": "Ankrahmun Tombs",
+      "source_url": "https://tibia.fandom.com/wiki/The_Ancient_Tombs_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2520,
+      "title": "The Annihilator Quest",
+      "wiki_location": "Edron Hero Cave.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Annihilator_Quest",
+      "classification": "HISTORICAL_REFERENCE",
+      "lab_candidates": [
+        "annihilator"
+      ],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/7.24",
+        "article_id": 63363,
+        "release_date": "2004-03-15",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F7.24",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      },
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": false,
+        "level_required": 100,
+        "is_premium": true,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 5573,
+      "title": "The Ape City Quest",
+      "wiki_location": "Various; begins in Tiquanda",
+      "source_url": "https://tibia.fandom.com/wiki/The_Ape_City_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25540,
+      "title": "The Beginning Quest",
+      "wiki_location": "Tutorial Island.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Beginning_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "the-beginning"
+      ],
+      "wiki_rookgaard_filter": true,
+      "evidence": {
+        "update_title": "Updates/8.20",
+        "article_id": 24601,
+        "release_date": "2008-07-02",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F8.20",
+        "kind": "CONTEXT_ONLY_TUTORIAL_ISLAND"
+      },
+      "wiki_detail_snapshot": {
+        "status": "deprecated",
+        "quest_log": true,
+        "level_required": 1,
+        "is_premium": false,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 27471,
+      "title": "The Blessed Stake Quest",
+      "wiki_location": "Ab'Dendriel Carlin Kazordoon Thais Venore Darashia Ankrahmun Edron Port Hope Liberty Bay",
+      "source_url": "https://tibia.fandom.com/wiki/The_Blessed_Stake_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50851,
+      "title": "The Colours of Magic",
+      "wiki_location": "All over tibia",
+      "source_url": "https://tibia.fandom.com/wiki/The_Colours_of_Magic",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 101100,
+      "title": "The Cradle of Monsters Quest",
+      "wiki_location": "Cormaya, Ingol",
+      "source_url": "https://tibia.fandom.com/wiki/The_Cradle_of_Monsters_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/13.10.12852",
+        "article_id": 100800,
+        "release_date": "2022-11-28",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F13.10.12852",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 69489,
+      "title": "The Cursed Crystal Quest",
+      "wiki_location": "Crystal Gardens near Nargor.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Cursed_Crystal_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25988,
+      "title": "The Demon Oak Quest",
+      "wiki_location": "Plains of Havoc",
+      "source_url": "https://tibia.fandom.com/wiki/The_Demon_Oak_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2496,
+      "title": "The Desert Dungeon Quest",
+      "wiki_location": "Deep below the Jakundaf Desert.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Desert_Dungeon_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3788,
+      "title": "The Djinn War - Efreet Faction",
+      "wiki_location": "Mal'ouquah (Green Djinn Fortress)",
+      "source_url": "https://tibia.fandom.com/wiki/The_Djinn_War_-_Efreet_Faction",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3787,
+      "title": "The Djinn War - Marid Faction",
+      "wiki_location": "Ashta'daramai (Blue Djinn Fortress)",
+      "source_url": "https://tibia.fandom.com/wiki/The_Djinn_War_-_Marid_Faction",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 86673,
+      "title": "The Dream Courts Quest",
+      "wiki_location": "Edron, Feyrist, Tyrsung, Tiquanda, Outlaw Camp, Darama, Court of Summer, Court of Winter and the Dream Labyrinth.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Dream_Courts_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 4954,
+      "title": "The Explorer Society Quest",
+      "wiki_location": "Begins in Port Hope or Northport, but requires travel throughout Tibia.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Explorer_Society_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20028,
+      "title": "The Exterminator Quest",
+      "wiki_location": "Carlin sewers",
+      "source_url": "https://tibia.fandom.com/wiki/The_Exterminator_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 85784,
+      "title": "The Fire-Feathered Serpent World Change",
+      "wiki_location": "Seacrest Grounds",
+      "source_url": "https://tibia.fandom.com/wiki/The_Fire-Feathered_Serpent_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 80244,
+      "title": "The First Dragon Quest",
+      "wiki_location": "All over Tibia",
+      "source_url": "https://tibia.fandom.com/wiki/The_First_Dragon_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/11.03.4246",
+        "article_id": 80747,
+        "release_date": "2017-01-07",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F11.03.4246",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 64408,
+      "title": "The Gravedigger of Drefia Quest",
+      "wiki_location": "Drefia",
+      "source_url": "https://tibia.fandom.com/wiki/The_Gravedigger_of_Drefia_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 75167,
+      "title": "The Great Dragon Hunt Quest",
+      "wiki_location": "Kha'zeel Dragon Lairs.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Great_Dragon_Hunt_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 111211,
+      "title": "The Great Expedition",
+      "wiki_location": "Fibula, Great Expedition Wharf.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Great_Expedition",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 30690,
+      "title": "The Hidden City of Beregar Quest",
+      "wiki_location": "Beregar, Fenrock, Mistrock, Ab'dendriel, Yalahar, Venore, Kazordoon.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Hidden_City_of_Beregar_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25541,
+      "title": "The Hunt for the Sea Serpent Quest",
+      "wiki_location": "Sea Serpent Area, Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/The_Hunt_for_the_Sea_Serpent_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 16660,
+      "title": "The Ice Islands Quest",
+      "wiki_location": "Svargrond",
+      "source_url": "https://tibia.fandom.com/wiki/The_Ice_Islands_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25383,
+      "title": "The Inquisition Quest",
+      "wiki_location": "Various, starts in Thais",
+      "source_url": "https://tibia.fandom.com/wiki/The_Inquisition_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 36716,
+      "title": "The Isle of Evil Quest",
+      "wiki_location": "Kazordoon, Yalahar, Liberty Bay, Northport, Isle of Evil, Thais",
+      "source_url": "https://tibia.fandom.com/wiki/The_Isle_of_Evil_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 50847,
+      "title": "The Lightbearer",
+      "wiki_location": "Various - starts in Yalahar.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Lightbearer",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 75165,
+      "title": "The Lost Brother Quest",
+      "wiki_location": "Tiquanda, Asura Palace.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Lost_Brother_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54564,
+      "title": "The Mage's Tower World Change",
+      "wiki_location": "Zao Steppe, another dimension",
+      "source_url": "https://tibia.fandom.com/wiki/The_Mage's_Tower_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 27470,
+      "title": "The Mermaid Marina Quest",
+      "wiki_location": "Meriana.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Mermaid_Marina_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54567,
+      "title": "The Mummy's Curse World Change",
+      "wiki_location": "Horestis Tomb near Ankrahmun.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Mummy's_Curse_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 41754,
+      "title": "The New Frontier Quest",
+      "wiki_location": "Farmine, Zao, Kazordoon, Edron, Venore, Thais, Port Hope, Isle of Strife.",
+      "source_url": "https://tibia.fandom.com/wiki/The_New_Frontier_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 91781,
+      "title": "The Order of the Lion Quest",
+      "wiki_location": "Bounac",
+      "source_url": "https://tibia.fandom.com/wiki/The_Order_of_the_Lion_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/12.40.9997",
+        "article_id": 91276,
+        "release_date": "2020-07-13",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F12.40.9997",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 109438,
+      "title": "The Order of the Stag Quest",
+      "wiki_location": "Bounac, Isle of Ada",
+      "source_url": "https://tibia.fandom.com/wiki/The_Order_of_the_Stag_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/15.20.7a5cc9",
+        "article_id": 109302,
+        "release_date": "2025-11-24",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.20.7a5cc9",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 3557,
+      "title": "The Outlaw Camp Quest",
+      "wiki_location": "Outlaw Camp",
+      "source_url": "https://tibia.fandom.com/wiki/The_Outlaw_Camp_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3231,
+      "title": "The Paradox Tower Quest",
+      "wiki_location": "Paradox Tower near Kazordoon.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Paradox_Tower_Quest",
+      "classification": "HISTORICAL_REFERENCE",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/7.24",
+        "article_id": 63363,
+        "release_date": "2004-03-15",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F7.24",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 12220,
+      "title": "The Pits of Inferno Quest",
+      "wiki_location": "Pits of Inferno, under the Plains of Havoc; entrance near the Necromant House.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Pits_of_Inferno_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2861,
+      "title": "The Postman Missions Quest",
+      "wiki_location": "Begins in Kevin's office at the Tibia Postal Service Headquarters, but takes you all over Tibia.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Postman_Missions_Quest",
+      "classification": "HISTORICAL_REFERENCE",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/7.24",
+        "article_id": 63363,
+        "release_date": "2004-03-15",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F7.24",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 3216,
+      "title": "The Queen of the Banshees Quest",
+      "wiki_location": "Isle of the Kings underground and Ghostland",
+      "source_url": "https://tibia.fandom.com/wiki/The_Queen_of_the_Banshees_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "queen-of-the-banshees"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": true,
+        "level_required": 60,
+        "is_premium": false,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 64474,
+      "title": "The Repenters Quest",
+      "wiki_location": "Hellgate",
+      "source_url": "https://tibia.fandom.com/wiki/The_Repenters_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 53931,
+      "title": "The Rookie Guard Quest",
+      "wiki_location": "Rookgaard",
+      "source_url": "https://tibia.fandom.com/wiki/The_Rookie_Guard_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 109735,
+      "title": "The Roost of the Graveborn Quest",
+      "wiki_location": "Greenshore, Pits of Inferno, Okolnir, Kha'zeel, Draconia.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Roost_of_the_Graveborn_Quest",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/15.20.7a5cc9",
+        "article_id": 109302,
+        "release_date": "2025-11-24",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F15.20.7a5cc9",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 36950,
+      "title": "The Scatterbrained Sorcerer Quest",
+      "wiki_location": "Around Thais - Eclesius' house, Venore, Kazordoon, Ab'Dendriel, Carlin",
+      "source_url": "https://tibia.fandom.com/wiki/The_Scatterbrained_Sorcerer_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 85333,
+      "title": "The Secret Library Quest",
+      "wiki_location": "Cormaya, Asura Palace, Ancient Ancestorial Grounds, Falcon Bastion, Deep Desert, The Extension Site and the Secret Library.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Secret_Library_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8825,
+      "title": "The Shattered Isles Quest",
+      "wiki_location": "Liberty Bay, Meriana, Goroma, Nargor, Edron",
+      "source_url": "https://tibia.fandom.com/wiki/The_Shattered_Isles_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 46745,
+      "title": "The Spirit Will Get You Quest",
+      "wiki_location": "Souleater Mountains in Zao, near the Zao Rebel Camp.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Spirit_Will_Get_You_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 27469,
+      "title": "The Sweaty Cyclops Quest",
+      "wiki_location": "Ab'Dendriel.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Sweaty_Cyclops_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 75168,
+      "title": "The Tainted Souls Quest",
+      "wiki_location": "Tainted Caves in the Green Claw Swamp.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Tainted_Souls_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25436,
+      "title": "The Thieves Guild Quest",
+      "wiki_location": "Thais, Carlin, Outlaw Camp, Venore, Port Hope, Liberty Bay, Dark Cathedral",
+      "source_url": "https://tibia.fandom.com/wiki/The_Thieves_Guild_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20083,
+      "title": "The Travelling Trader Quest",
+      "wiki_location": "Svargrond, Liberty Bay, Port Hope, Ankrahmun, Darashia, Edron and Carlin. Missions also take you to Outlaw Camp, Kazordoon, Ab'Dendriel and the inner parts of Tiquanda.",
+      "source_url": "https://tibia.fandom.com/wiki/The_Travelling_Trader_Quest",
+      "classification": "HISTORICAL_REFERENCE",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false,
+      "evidence": {
+        "update_title": "Updates/8.10",
+        "article_id": 19281,
+        "release_date": "2007-12-11",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F8.10",
+        "kind": "WIKI_RELEASE_NOTE_NAMED_CONTENT"
+      }
+    },
+    {
+      "article_id": 20029,
+      "title": "The Ultimate Booze Quest",
+      "wiki_location": "Venore, Kazordoon",
+      "source_url": "https://tibia.fandom.com/wiki/The_Ultimate_Booze_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 108376,
+      "title": "The Way of the Monk Quest",
+      "wiki_location": "Blue Valley, Targuna, Thais, Tyrsung, Ab'dendriel, Maze of the Lost Souls, Port Hope, Pits of Inferno, Zao, Corruption Hole, Kilmaresh",
+      "source_url": "https://tibia.fandom.com/wiki/The_Way_of_the_Monk_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3766,
+      "title": "The White Raven Monastery Quest",
+      "wiki_location": "Near Carlin, (Ghostlands and the Isle of the Kings)",
+      "source_url": "https://tibia.fandom.com/wiki/The_White_Raven_Monastery_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [
+        "white-raven-monastery"
+      ],
+      "wiki_rookgaard_filter": false,
+      "wiki_detail_snapshot": {
+        "status": "active",
+        "quest_log": true,
+        "level_required": 0,
+        "is_premium": false,
+        "has_step_data": false
+      }
+    },
+    {
+      "article_id": 54568,
+      "title": "Their Master's Voice World Change",
+      "wiki_location": "Edrons - Mad Mage Dungeon, 130.33.",
+      "source_url": "https://tibia.fandom.com/wiki/Their_Master's_Voice_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54125,
+      "title": "Thornfire World Change",
+      "wiki_location": "Shadowthorn",
+      "source_url": "https://tibia.fandom.com/wiki/Thornfire_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 81362,
+      "title": "Threatened Dreams Quest",
+      "wiki_location": "Fields of Glory, Poacher Caves, Edron, Cormaya, Ulderek's Rock, Venore, Darashia, the Devourer, Feyrist, Candia, and more.",
+      "source_url": "https://tibia.fandom.com/wiki/Threatened_Dreams_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 4774,
+      "title": "Throwing Star Quest",
+      "wiki_location": "Thais Ancient Temple",
+      "source_url": "https://tibia.fandom.com/wiki/Throwing_Star_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 87455,
+      "title": "Tibia Anniversary",
+      "wiki_location": "Thais",
+      "source_url": "https://tibia.fandom.com/wiki/Tibia_Anniversary",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2731,
+      "title": "Time Ring Quest",
+      "wiki_location": "Venore, Shadowthorn",
+      "source_url": "https://tibia.fandom.com/wiki/Time_Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76271,
+      "title": "Tinder Box Quest",
+      "wiki_location": "Chyllfroest.",
+      "source_url": "https://tibia.fandom.com/wiki/Tinder_Box_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20030,
+      "title": "To Appease the Mighty Quest",
+      "wiki_location": "Darashia, Ashta'daramai, Mal'ouquah",
+      "source_url": "https://tibia.fandom.com/wiki/To_Appease_the_Mighty_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20031,
+      "title": "To Blind the Enemy Quest",
+      "wiki_location": "Ab'Dendriel, Elvenbane castle",
+      "source_url": "https://tibia.fandom.com/wiki/To_Blind_the_Enemy_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20032,
+      "title": "To Outfox a Fox Quest",
+      "wiki_location": "Dwarf Mines",
+      "source_url": "https://tibia.fandom.com/wiki/To_Outfox_a_Fox_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 42701,
+      "title": "Tomes of Knowledge Quest",
+      "wiki_location": "Zao, Chazorai, Dragonblaze Peaks, Farmine, Muggy Plains and Zzaion.",
+      "source_url": "https://tibia.fandom.com/wiki/Tomes_of_Knowledge_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 94741,
+      "title": "Too Hot to Handle Quest",
+      "wiki_location": "Kazordoon, Antrum of the Fallen, Grotto of the Lost, Dwelling of the Forgotten",
+      "source_url": "https://tibia.fandom.com/wiki/Too_Hot_to_Handle_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 30757,
+      "title": "Top of the City Quest",
+      "wiki_location": "Yalahar, Former Trade Quarter.",
+      "source_url": "https://tibia.fandom.com/wiki/Top_of_the_City_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3153,
+      "title": "Torch Quest",
+      "wiki_location": "Rookgaard Academy",
+      "source_url": "https://tibia.fandom.com/wiki/Torch_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true
+    },
+    {
+      "article_id": 20035,
+      "title": "Tower Defence Quest",
+      "wiki_location": "Carlin, Femor Hills",
+      "source_url": "https://tibia.fandom.com/wiki/Tower_Defence_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 37108,
+      "title": "Treasure Hunt Quest",
+      "wiki_location": "Liberty Bay, Edron, Tiquanda, Nargor and more.",
+      "source_url": "https://tibia.fandom.com/wiki/Treasure_Hunt_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 9265,
+      "title": "Treasure Island Quest",
+      "wiki_location": "Treasure Island",
+      "source_url": "https://tibia.fandom.com/wiki/Treasure_Island_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3170,
+      "title": "Triangle Tower Quest",
+      "wiki_location": "Triangle Tower",
+      "source_url": "https://tibia.fandom.com/wiki/Triangle_Tower_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 2847,
+      "title": "Troll Cave Quest",
+      "wiki_location": "Edron Troll Cave, west of town",
+      "source_url": "https://tibia.fandom.com/wiki/Troll_Cave_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 25544,
+      "title": "Troll Sabotage Quest",
+      "wiki_location": "Edron.",
+      "source_url": "https://tibia.fandom.com/wiki/Troll_Sabotage_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 66614,
+      "title": "Tutorial",
+      "wiki_location": "Beneath Dawnport.",
+      "source_url": "https://tibia.fandom.com/wiki/Tutorial",
+      "classification": "EXCLUDED_POST_860",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": true,
+      "evidence": {
+        "update_title": "Updates/10.55",
+        "article_id": 68788,
+        "release_date": "2014-09-15",
+        "source_url": "https://tibia.fandom.com/wiki/Updates%2F10.55",
+        "kind": "REQUIRES_POST_860_AREA"
+      }
+    },
+    {
+      "article_id": 69582,
+      "title": "Twenty Miles Beneath the Sea Quest",
+      "wiki_location": "Seacrest Grounds beneath Oramond.",
+      "source_url": "https://tibia.fandom.com/wiki/Twenty_Miles_Beneath_the_Sea_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 54198,
+      "title": "Twisted Waters World Change",
+      "wiki_location": "Lake Equivocolao in Tiquanda, north of Port Hope.",
+      "source_url": "https://tibia.fandom.com/wiki/Twisted_Waters_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 41846,
+      "title": "Unnatural Selection Quest",
+      "wiki_location": "Mostly Zao Mountain, but takes you all over Tibia.",
+      "source_url": "https://tibia.fandom.com/wiki/Unnatural_Selection_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 26840,
+      "title": "Vampire Hunter Quest",
+      "wiki_location": "Hellgate, Nargor, Drefia, Edron, Kazordoon.",
+      "source_url": "https://tibia.fandom.com/wiki/Vampire_Hunter_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 3799,
+      "title": "Vampire Shield Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Vampire_Shield_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 61789,
+      "title": "Venore Daily Tasks Quest",
+      "wiki_location": "Venore",
+      "source_url": "https://tibia.fandom.com/wiki/Venore_Daily_Tasks_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 5234,
+      "title": "Voodoo Doll Quest",
+      "wiki_location": "Green Claw Swamp.",
+      "source_url": "https://tibia.fandom.com/wiki/Voodoo_Doll_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 56915,
+      "title": "War Against the Hive Quest",
+      "wiki_location": "Gray Beach, Quirefang",
+      "source_url": "https://tibia.fandom.com/wiki/War_Against_the_Hive_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 42269,
+      "title": "Warmaster Outfits Quest",
+      "wiki_location": "Farmine/Zao",
+      "source_url": "https://tibia.fandom.com/wiki/Warmaster_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 76269,
+      "title": "Warpath Mini World Change",
+      "wiki_location": "Jakundaf Desert, Carlin or Femor Hills",
+      "source_url": "https://tibia.fandom.com/wiki/Warpath_Mini_World_Change",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8778,
+      "title": "Warrior Outfits Quest",
+      "wiki_location": "Carlin Knight Guild, Sabrehaven Blacksmith",
+      "source_url": "https://tibia.fandom.com/wiki/Warrior_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 20657,
+      "title": "Waterfall Quest",
+      "wiki_location": "Near Forbidden Lands in Tiquanda",
+      "source_url": "https://tibia.fandom.com/wiki/Waterfall_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 23403,
+      "title": "Waterskin of Mead Quest",
+      "wiki_location": "Formorgar Mines",
+      "source_url": "https://tibia.fandom.com/wiki/Waterskin_of_Mead_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 46398,
+      "title": "Wayfarer Outfits Quest",
+      "wiki_location": "Farmine/Zao",
+      "source_url": "https://tibia.fandom.com/wiki/Wayfarer_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 12743,
+      "title": "Wedding Ring Quest",
+      "wiki_location": "Edron Hero Cave",
+      "source_url": "https://tibia.fandom.com/wiki/Wedding_Ring_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 19799,
+      "title": "What a Foolish Quest",
+      "wiki_location": "In and around Thais, Edron, Cormaya, Kazordoon, Carlin, Venore, Port Hope, Liberty Bay, and several other locations",
+      "source_url": "https://tibia.fandom.com/wiki/What_a_Foolish_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 87276,
+      "title": "Winterlight Solstice",
+      "wiki_location": "Percht Island",
+      "source_url": "https://tibia.fandom.com/wiki/Winterlight_Solstice",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 98526,
+      "title": "Within the Tides Quest",
+      "wiki_location": "Asura Palace, Marapur",
+      "source_url": "https://tibia.fandom.com/wiki/Within_the_Tides_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 8579,
+      "title": "Wizard Outfits Quest",
+      "wiki_location": "Lugri (Thais), The Queen Of The Banshees (Ghostlands)",
+      "source_url": "https://tibia.fandom.com/wiki/Wizard_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 46607,
+      "title": "Wrath of the Emperor Quest",
+      "wiki_location": "Primarily Zao including the Zao Rebel Camp and Razachai, Banuta",
+      "source_url": "https://tibia.fandom.com/wiki/Wrath_of_the_Emperor_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    },
+    {
+      "article_id": 68910,
+      "title": "Yalaharian Outfits Quest",
+      "wiki_location": "Yalahar/Vengoth",
+      "source_url": "https://tibia.fandom.com/wiki/Yalaharian_Outfits_Quest",
+      "classification": "UNKNOWN_HISTORY",
+      "lab_candidates": [],
+      "wiki_rookgaard_filter": false
+    }
+  ]
+}

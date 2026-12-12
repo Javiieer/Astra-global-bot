@@ -1,0 +1,11 @@
+Module
+  name: astra_lab_scene
+  description: Read-only map surface of TestQA in the local 8.60 lab
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1201
+  dependencies: [ corelib, client_entergame ]
+  scripts: [ lab_port, scene ]
+  @onLoad: init()
+  @onUnload: terminate()
+

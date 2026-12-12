@@ -1,0 +1,10 @@
+.astra-viewer{margin-block:0 16px;overflow:hidden}
+.astra-viewer-stage{display:grid;place-items:center;min-height:clamp(140px,23vw,250px);background:#0d0f0c;color:#b7b9aa;text-align:center}
+.astra-viewer-stage p{padding:16px}
+.astra-viewer video{width:100%;max-height:64vh;display:block;object-fit:contain;background:#080a08}
+.astra-viewer video[hidden]{display:none}
+.astra-viewer-tools{display:flex;gap:8px;padding:12px 14px 0}
+.astra-viewer>.telemetry-note{margin:10px 14px 14px}
+@media(max-width:500px){.astra-viewer-tools{flex-wrap:wrap}.astra-viewer-tools button{flex-basis:100%}}
+
+.astra-scene-frame{display:block;max-width:100%;max-height:64vh;width:auto;height:auto;object-fit:contain;image-rendering:pixelated}

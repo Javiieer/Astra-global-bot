@@ -1,0 +1,130 @@
+{
+  "id": "rookgaard-to-main-860",
+  "version": "8.60",
+  "execution": "disabled_until_runtime_integration",
+  "title": "Del primer encargo al continente",
+  "story": "Empiezas sin vocación en Rookgaard. Gánate tu primer equipo ayudando a sus habitantes, aprende a volver al templo, llega al nivel 8 y elige dónde empezar tu vida en el continente.",
+  "stages": [
+    {
+      "id": "arrival",
+      "objective": "Reconocer el inicio real de un personaje nuevo y distinguir tutorial, muelle y templo.",
+      "proof": [
+        "posición y ciudad observadas al primer login",
+        "si hay barco, comprobar NPC y destino antes de viajar"
+      ],
+      "state": "pending",
+      "next": "santiago"
+    },
+    {
+      "id": "santiago",
+      "objective": "Ayudar a Santiago: aceptar el encargo, completar el tramo del abrigo y continuar su tutorial.",
+      "proof": [
+        "diario 0→1→2",
+        "cofre con personaje limpio: recompensa exacta y diario de regreso",
+        "encargo posterior según NPC"
+      ],
+      "state": "partial",
+      "next": "zirella"
+    },
+    {
+      "id": "zirella",
+      "objective": "Llegar a Zirella y verificar la entrega de leña cuando el tutorial la habilite.",
+      "proof": [
+        "NPC y cambio de piso observados",
+        "dialogo, inventario y diario antes/después"
+      ],
+      "state": "route_verified",
+      "next": "carlos_temple"
+    },
+    {
+      "id": "carlos_temple",
+      "objective": "Probar el intercambio de comida con Carlos, cruzar el puente y ubicar el templo de Rookgaard.",
+      "proof": [
+        "intercambio y oro observados",
+        "Cipfried y ruta al templo observados"
+      ],
+      "state": "pending",
+      "next": "rook8"
+    },
+    {
+      "id": "rook8",
+      "objective": "Mejorar equipo con misiones de Rookgaard y combinar caza segura y curación hasta nivel 8.",
+      "candidates": [
+        "Combat Knife Quest",
+        "Doublet Quest",
+        "Short Sword Quest",
+        "Pick Quest",
+        "Captain Iglues Treasure Quest",
+        "Katana Quest"
+      ],
+      "proof": [
+        "XP real y nivel 8 en Astra",
+        "salud, equipo y vuelta segura"
+      ],
+      "state": "pending",
+      "next": "oracle"
+    },
+    {
+      "id": "oracle",
+      "objective": "Consultar al Oráculo con el nivel 8 y sin vocación; confirmar la llegada a Island of Destiny.",
+      "proof": [
+        "diálogo, ciudad y posición antes/después"
+      ],
+      "state": "pending",
+      "next": "destiny"
+    },
+    {
+      "id": "destiny",
+      "objective": "Consultar entrenadores, escoger vocación y elegir un destino habilitado con Captain Kurt.",
+      "proof": [
+        "vocación y ciudad de destino",
+        "embarque real y ciudad natal tras reconectar"
+      ],
+      "state": "pending",
+      "next": "first_city"
+    },
+    {
+      "id": "first_city",
+      "objective": "Verificar templo, depósito, suministros y primera misión apta para nivel y cuenta.",
+      "proof": [
+        "ruta segura de ida y vuelta",
+        "primer objetivo local reproducible"
+      ],
+      "state": "pending"
+    }
+  ],
+  "city_selection": {
+    "selection": "Comparar solo destinos disponibles de verdad; decidir por ruta segura, suministros, coste y primera misión verificada. Si falta evidencia, no inventar; registrar motivos y alternativas.",
+    "preferred_candidate": "Thais, solo como referencia inicial; no forzarla.",
+    "candidates": [
+      {
+        "city": "Thais",
+        "test": "templo → depósito → suministros; Battle Axe como candidata"
+      },
+      {
+        "city": "Carlin",
+        "test": "templo → depósito → suministros; Fanfare como candidata"
+      },
+      {
+        "city": "Venore",
+        "test": "ruta de abastecimiento y caza de bajo riesgo; Blood Herb solo tras comprobar requisitos"
+      },
+      {
+        "city": "Ab'Dendriel",
+        "test": "opción presente en el lab; validar circuito básico antes de activarla"
+      }
+    ]
+  },
+  "rules": [
+    "No tocar el servidor original.",
+    "Una entrada del MCP no valida compatibilidad 8.60 ni activa misiones.",
+    "No usar atajos GM ni sobrescribir estados de quest.",
+    "Verde solo con evidencia en vivo; gris si falta correr; rojo si se observó un fallo reproducible. Un bloqueo del bot o del entorno se etiqueta aparte.",
+    "No abrir el cofre pendiente con el scout que conserva el abrigo. Primera prueba integral con personaje limpio."
+  ],
+  "history_sources": [
+    "https://www.tibia.com/news/?id=767&subtopic=newsarchive",
+    "https://www.tibia.com/news/?id=785&subtopic=newsarchive",
+    "https://www.tibia.com/news/?id=1756&subtopic=newsarchive"
+  ]
+}

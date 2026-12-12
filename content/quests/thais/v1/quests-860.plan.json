@@ -1,0 +1,37 @@
+{
+  "version": "8.60",
+  "mode": "PLAN_ONLY",
+  "city": "Thais",
+  "quest_candidates": [
+    {
+      "id": "battle_axe",
+      "name": "Battle Axe Quest",
+      "reference": "https://tibia.fandom.com/wiki/Battle_Axe_Quest",
+      "recommendation_level": 8,
+      "status": "NEEDS_LAB_LOCATION",
+      "gate": "Confirmar entrada, salida y cofre del datapack antes de abrir.",
+      "proof": [
+        "posicion al bajar",
+        "observacion del cofre",
+        "exactamente una recompensa",
+        "regreso en vivo a punto seguro"
+      ]
+    },
+    {
+      "id": "dead_archer",
+      "name": "Dead Archer Quest",
+      "reference": "https://tibia.fandom.com/wiki/Dead_Archer_Quest",
+      "recommendation_level": 15,
+      "status": "REFERENCE_ONLY",
+      "gate": "Confirmar compatibilidad 8.60, equipo y una salida segura."
+    },
+    {
+      "id": "ghoul_room",
+      "name": "Ghoul Room Quest",
+      "reference": "https://tibia.fandom.com/wiki/Ghoul_Room_Quest",
+      "recommendation_level": 20,
+      "status": "REFERENCE_ONLY",
+      "gate": "Confirmar compatibilidad 8.60, salud, equipo y ruta de evacuacion."
+    }
+  ]
+}

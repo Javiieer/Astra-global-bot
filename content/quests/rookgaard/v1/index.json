@@ -4,6 +4,74 @@
   "status": "propuesto",
   "area": "rookgaard",
   "client_version": "8.60",
-  "quests": [],
-  "notas": "Catálogo versionado de Rookgaard. Vacío por diseño hasta validar la línea de base en docs/BASELINE.md."
+  "client_version_ceiling": "8.60",
+  "quests": [
+    {
+      "id": "the_beginning_v1",
+      "name": "The Beginning",
+      "version": 1,
+      "npc_id": "santiago",
+      "npc_name": "Santiago",
+      "start_position": {
+        "x": 32032,
+        "y": 32273,
+        "z": 6
+      },
+      "description": "Piloto de The Beginning: iniciar el diario con Santiago y aceptar su primer encargo en el laboratorio.",
+      "client_version": "8.60",
+      "client_version_ceiling": "8.60",
+      "max_steps": 50,
+      "max_retries_per_action": 3,
+      "action_timeout_ms": 5000,
+      "completion_criteria": [
+        "first_journal_advance_0_to_1",
+        "first_assignment_confirmed_1_to_2"
+      ],
+      "failure_criteria": [
+        "max_steps_exceeded",
+        "no_walkable_path_to_target",
+        "adapter_unreachable",
+        "ambiguous_or_timeout_result"
+      ],
+      "provenance": "local_catalog",
+      "verified_against_datapack": true,
+      "verified_against_wiki": false,
+      "wiki_url": "https://tibia.fandom.com/wiki/The_Beginning_Quest",
+      "wiki_version_uncertain": true,
+      "notes": "La posición es el spawn XML de Santiago, no el punto de aparición del jugador ni su ubicación actual. La wiki es contexto histórico, no prueba del diálogo 8.60. Un modal o un mensaje enviado no acreditan progreso.",
+      "lab_contract": {
+        "world_sha256": "e28aca8065b44d8910c9fb20790d2ef5b54590c1ab2cd1985a576967a3dbfc4a",
+        "spawn_xml_sha256": "58835f3d747beeecadeedbd667257cba5c7166f9e9547e69fa0a35cc8b735893",
+        "npc_lua_sha256": "fa0623a530b766965938487c4da1154d6407a40c0addde647de887ad96921a64",
+        "npc_source": "data/npc/crystalserver/quests/santiago.lua",
+        "spawn_source": "data/world/OTMap-spawn.xml",
+        "quest_kv": "quests/the-beginning/santiago",
+        "guards": [
+          "fresh_character",
+          "tutorial_chest_50080_not_claimed"
+        ],
+        "milestones": {
+          "first_journal_advance_0_to_1": {
+            "before": 0,
+            "after": 1,
+            "dialogue_hint": "Saludo inicial; Santiago pide ayuda."
+          },
+          "first_assignment_confirmed_1_to_2": {
+            "before": 1,
+            "after": 2,
+            "dialogue_hint": "Primera aceptación: indica dónde está el cofre, sin avanzar el diario. Segunda confirmación: registra el encargo."
+          }
+        },
+        "runtime_verification": "NOT_RUN"
+      }
+    }
+  ],
+  "luna_objectives": [],
+  "notas": "Catálogo versionado de Rookgaard. Primera misión: The Beginning con Santiago. Regla de oro: 8.60 es el techo; una referencia anterior solo sirve si es compatible con 8.60. La wiki se usa como hipótesis, no como guion ni evidencia del juego.",
+  "import_rules": {
+    "client_version_ceiling": "8.60",
+    "allow_pre_860_only_if_compatible": true,
+    "provenance_required": true,
+    "version_required": true
+  }
 }

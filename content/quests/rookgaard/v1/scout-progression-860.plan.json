@@ -1,0 +1,1015 @@
+{
+  "id": "rookgaard-scout-progression-860",
+  "protocol": "8.60",
+  "automation": "not_enabled_by_this_file",
+  "input_sha256": {
+    "OTMap-ClientID.otbm": "e28aca8065b44d8910c9fb20790d2ef5b54590c1ab2cd1985a576967a3dbfc4a",
+    "items.otb": "fbba97522dc39cc927a765c4d7ea916df29c9f3cf49a652e1402956904f0c45e",
+    "items.xml": "5f91390201f3c4c8548e99bd4ea7a8cc6e4cf8e31d92d97ccb941417f6a9bac7",
+    "OTMap-spawn.xml": "58835f3d747beeecadeedbd667257cba5c7166f9e9547e69fa0a35cc8b735893"
+  },
+  "sources": {
+    "wiki_mcp": [
+      {
+        "id": 1215,
+        "name": "The Oracle",
+        "url": "https://tibia.fandom.com/wiki/The_Oracle",
+        "wiki_position": [
+          32104,
+          32190,
+          6
+        ]
+      },
+      {
+        "id": 1683,
+        "name": "Seymour",
+        "url": "https://tibia.fandom.com/wiki/Seymour",
+        "wiki_position": [
+          32104,
+          32190,
+          7
+        ],
+        "lab_spawn": [
+          32103,
+          32195,
+          7
+        ],
+        "lab_dialogue_position": [
+          32103,
+          32196,
+          7
+        ]
+      },
+      {
+        "id": 1727,
+        "name": "Wooden Shield",
+        "url": "https://tibia.fandom.com/wiki/Wooden_Shield"
+      },
+      {
+        "id": 3213,
+        "name": "Studded Shield Quest",
+        "url": "https://tibia.fandom.com/wiki/Studded_Shield_Quest",
+        "historical_review": "candidate only"
+      }
+    ],
+    "cipsoft": [
+      {
+        "url": "https://www.tibia.com/news/?id=785&subtopic=newsarchive",
+        "fact": "Island of Destiny after Rookgaard"
+      },
+      {
+        "url": "https://www.tibia.com/news/?id=1112&subtopic=newsarchive",
+        "fact": "departure at levels 8 or 9"
+      },
+      {
+        "url": "https://www.tibia.com/news/?id=1387&subtopic=newsarchive",
+        "fact": "8.60 cutoff, 2010-06-30"
+      },
+      {
+        "url": "https://www.tibia.com/news/?id=1756&subtopic=newsarchive",
+        "fact": "new Rookgaard questline is post-cutoff"
+      }
+    ]
+  },
+  "route": {
+    "scope": "pinned_lab_surface",
+    "source": "OTBM + exact compiled scout safety envelope",
+    "status": "CANDIDATE_STATIC_ONLY",
+    "start": [
+      32097,
+      32186,
+      7
+    ],
+    "destination": [
+      32097,
+      32220,
+      7
+    ],
+    "steps": [
+      {
+        "from": [
+          32097,
+          32186,
+          7
+        ],
+        "enter": [
+          32096,
+          32186,
+          7
+        ],
+        "expected": [
+          32096,
+          32186,
+          7
+        ]
+      },
+      {
+        "from": [
+          32096,
+          32186,
+          7
+        ],
+        "enter": [
+          32095,
+          32186,
+          7
+        ],
+        "expected": [
+          32095,
+          32186,
+          7
+        ]
+      },
+      {
+        "from": [
+          32095,
+          32186,
+          7
+        ],
+        "enter": [
+          32095,
+          32185,
+          7
+        ],
+        "expected": [
+          32095,
+          32185,
+          7
+        ]
+      },
+      {
+        "from": [
+          32095,
+          32185,
+          7
+        ],
+        "enter": [
+          32094,
+          32185,
+          7
+        ],
+        "expected": [
+          32094,
+          32185,
+          7
+        ]
+      },
+      {
+        "from": [
+          32094,
+          32185,
+          7
+        ],
+        "enter": [
+          32093,
+          32185,
+          7
+        ],
+        "expected": [
+          32093,
+          32185,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32185,
+          7
+        ],
+        "enter": [
+          32093,
+          32186,
+          7
+        ],
+        "expected": [
+          32093,
+          32186,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32186,
+          7
+        ],
+        "enter": [
+          32093,
+          32187,
+          7
+        ],
+        "expected": [
+          32093,
+          32187,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32187,
+          7
+        ],
+        "enter": [
+          32093,
+          32188,
+          7
+        ],
+        "expected": [
+          32093,
+          32188,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32188,
+          7
+        ],
+        "enter": [
+          32093,
+          32189,
+          7
+        ],
+        "expected": [
+          32093,
+          32189,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32189,
+          7
+        ],
+        "enter": [
+          32093,
+          32190,
+          7
+        ],
+        "expected": [
+          32093,
+          32190,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32190,
+          7
+        ],
+        "enter": [
+          32093,
+          32191,
+          7
+        ],
+        "expected": [
+          32093,
+          32191,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32191,
+          7
+        ],
+        "enter": [
+          32093,
+          32192,
+          7
+        ],
+        "expected": [
+          32093,
+          32192,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32192,
+          7
+        ],
+        "enter": [
+          32093,
+          32193,
+          7
+        ],
+        "expected": [
+          32093,
+          32193,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32193,
+          7
+        ],
+        "enter": [
+          32093,
+          32194,
+          7
+        ],
+        "expected": [
+          32093,
+          32194,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32194,
+          7
+        ],
+        "enter": [
+          32093,
+          32195,
+          7
+        ],
+        "expected": [
+          32093,
+          32195,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32195,
+          7
+        ],
+        "enter": [
+          32093,
+          32196,
+          7
+        ],
+        "expected": [
+          32093,
+          32196,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32196,
+          7
+        ],
+        "enter": [
+          32093,
+          32197,
+          7
+        ],
+        "expected": [
+          32093,
+          32197,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32197,
+          7
+        ],
+        "enter": [
+          32093,
+          32198,
+          7
+        ],
+        "expected": [
+          32093,
+          32198,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32198,
+          7
+        ],
+        "enter": [
+          32093,
+          32199,
+          7
+        ],
+        "expected": [
+          32093,
+          32199,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32199,
+          7
+        ],
+        "enter": [
+          32093,
+          32200,
+          7
+        ],
+        "expected": [
+          32093,
+          32200,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32200,
+          7
+        ],
+        "enter": [
+          32093,
+          32201,
+          7
+        ],
+        "expected": [
+          32093,
+          32201,
+          7
+        ]
+      },
+      {
+        "from": [
+          32093,
+          32201,
+          7
+        ],
+        "enter": [
+          32094,
+          32201,
+          7
+        ],
+        "expected": [
+          32094,
+          32201,
+          7
+        ]
+      },
+      {
+        "from": [
+          32094,
+          32201,
+          7
+        ],
+        "enter": [
+          32095,
+          32201,
+          7
+        ],
+        "expected": [
+          32095,
+          32201,
+          7
+        ]
+      },
+      {
+        "from": [
+          32095,
+          32201,
+          7
+        ],
+        "enter": [
+          32096,
+          32201,
+          7
+        ],
+        "expected": [
+          32096,
+          32201,
+          7
+        ]
+      },
+      {
+        "from": [
+          32096,
+          32201,
+          7
+        ],
+        "enter": [
+          32097,
+          32201,
+          7
+        ],
+        "expected": [
+          32097,
+          32201,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32201,
+          7
+        ],
+        "enter": [
+          32097,
+          32202,
+          7
+        ],
+        "expected": [
+          32097,
+          32202,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32202,
+          7
+        ],
+        "enter": [
+          32097,
+          32203,
+          7
+        ],
+        "expected": [
+          32097,
+          32203,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32203,
+          7
+        ],
+        "enter": [
+          32097,
+          32204,
+          7
+        ],
+        "expected": [
+          32097,
+          32204,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32204,
+          7
+        ],
+        "enter": [
+          32097,
+          32205,
+          7
+        ],
+        "expected": [
+          32097,
+          32205,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32205,
+          7
+        ],
+        "enter": [
+          32097,
+          32206,
+          7
+        ],
+        "expected": [
+          32097,
+          32206,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32206,
+          7
+        ],
+        "enter": [
+          32097,
+          32207,
+          7
+        ],
+        "expected": [
+          32097,
+          32207,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32207,
+          7
+        ],
+        "enter": [
+          32097,
+          32208,
+          7
+        ],
+        "expected": [
+          32097,
+          32208,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32208,
+          7
+        ],
+        "enter": [
+          32097,
+          32209,
+          7
+        ],
+        "expected": [
+          32097,
+          32209,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32209,
+          7
+        ],
+        "enter": [
+          32097,
+          32210,
+          7
+        ],
+        "expected": [
+          32097,
+          32210,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32210,
+          7
+        ],
+        "enter": [
+          32097,
+          32211,
+          7
+        ],
+        "expected": [
+          32097,
+          32211,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32211,
+          7
+        ],
+        "enter": [
+          32097,
+          32212,
+          7
+        ],
+        "expected": [
+          32097,
+          32212,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32212,
+          7
+        ],
+        "enter": [
+          32097,
+          32213,
+          7
+        ],
+        "expected": [
+          32097,
+          32213,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32213,
+          7
+        ],
+        "enter": [
+          32097,
+          32214,
+          7
+        ],
+        "expected": [
+          32097,
+          32214,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32214,
+          7
+        ],
+        "enter": [
+          32097,
+          32215,
+          7
+        ],
+        "expected": [
+          32097,
+          32215,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32215,
+          7
+        ],
+        "enter": [
+          32097,
+          32216,
+          7
+        ],
+        "expected": [
+          32097,
+          32216,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32216,
+          7
+        ],
+        "enter": [
+          32097,
+          32217,
+          7
+        ],
+        "expected": [
+          32097,
+          32217,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32217,
+          7
+        ],
+        "enter": [
+          32097,
+          32218,
+          7
+        ],
+        "expected": [
+          32097,
+          32218,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32218,
+          7
+        ],
+        "enter": [
+          32097,
+          32219,
+          7
+        ],
+        "expected": [
+          32097,
+          32219,
+          7
+        ]
+      },
+      {
+        "from": [
+          32097,
+          32219,
+          7
+        ],
+        "enter": [
+          32097,
+          32220,
+          7
+        ],
+        "expected": [
+          32097,
+          32220,
+          7
+        ]
+      }
+    ],
+    "alternate_avoiding_live_blocked_tile": null,
+    "blocked_tile_candidate": [
+      32096,
+      32186,
+      7
+    ],
+    "tiles": [
+      {
+        "position": [
+          32097,
+          32186,
+          7
+        ],
+        "class": "ground",
+        "ids": [
+          4515
+        ],
+        "names": [
+          "grass"
+        ],
+        "in_surface_envelope": true
+      },
+      {
+        "position": [
+          32096,
+          32186,
+          7
+        ],
+        "class": "ground",
+        "ids": [
+          4519,
+          6216
+        ],
+        "names": [
+          "grass",
+          "grass"
+        ],
+        "in_surface_envelope": true
+      },
+      {
+        "position": [
+          32098,
+          32186,
+          7
+        ],
+        "class": "ground",
+        "ids": [
+          4515,
+          6217
+        ],
+        "names": [
+          "grass",
+          "grass"
+        ],
+        "in_surface_envelope": true
+      },
+      {
+        "position": [
+          32097,
+          32185,
+          7
+        ],
+        "class": "solid",
+        "ids": [
+          454,
+          1295
+        ],
+        "names": [
+          "wooden floor",
+          "stone wall"
+        ],
+        "in_surface_envelope": false
+      },
+      {
+        "position": [
+          32097,
+          32187,
+          7
+        ],
+        "class": "solid",
+        "ids": [
+          4515,
+          1295,
+          2910
+        ],
+        "names": [
+          "grass",
+          "stone wall",
+          "lit wall lamp"
+        ],
+        "in_surface_envelope": false
+      },
+      {
+        "position": [
+          32093,
+          32185,
+          7
+        ],
+        "class": "ground",
+        "ids": [
+          870,
+          4538,
+          311,
+          1856
+        ],
+        "names": [
+          "cobbled pavement",
+          "grass",
+          "grass",
+          "stone"
+        ],
+        "in_surface_envelope": true
+      }
+    ],
+    "nexamap_mcp": "not_called; editor approval timed out"
+  },
+  "progression": [
+    {
+      "id": "temple_return",
+      "status": "verified_live",
+      "proof": [
+        "Astra arrival at 32097,32220,7",
+        "three berries retained"
+      ],
+      "run": "5b3082fcffc44d5c955c0ae76b95087f",
+      "steps_observed": 45,
+      "arrival_hp": 155,
+      "arrival_xp": 175,
+      "berries": 3
+    },
+    {
+      "id": "seymour_one_rat",
+      "status": "offer_verified_only",
+      "proof": [
+        "single fresh rat and correct item identity",
+        "Seymour consumes one",
+        "gold +2",
+        "repeat without corpse pays zero"
+      ],
+      "guard": "No return to discarded cave route",
+      "lab_corpse_ids": {
+        "initial": 5964,
+        "accepted": 3994,
+        "too_old": 3995
+      }
+    },
+    {
+      "id": "wooden_shield",
+      "status": "shop_candidate",
+      "proof": [
+        "Dixi shows price in trade",
+        "enough GP earned normally",
+        "exact gold delta",
+        "shield equipped"
+      ],
+      "lab_catalog_gold": 15
+    },
+    {
+      "id": "level8",
+      "status": "pending",
+      "target_xp": 4200,
+      "proof": [
+        "actual XP gains and safe returns",
+        "normal healing and gear"
+      ]
+    },
+    {
+      "id": "oracle",
+      "status": "pending",
+      "proof": [
+        "reject lv7",
+        "at lv8 confirm Island of Destiny, not Thais",
+        "confirm vocation through ordinary dialogue",
+        "confirm saved arrival"
+      ]
+    }
+  ]
+}

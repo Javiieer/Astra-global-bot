@@ -1,5 +1,8 @@
-# content/quests/
+# Catálogo de Global 8.60
 
-Catálogo versionado de Rookgaard.
-
-**Estado:** esqueleto. `content/quests/rookgaard/v1/index.json` contiene el esqueleto del catálogo v1 (vacío, pendiente de validar la línea de base).
+- Cada región tiene un directorio <region>/v1/index.json, con contratos de misión revisados contra el datapack. Santiago es el primer piloto, no la misión completa.
+- discovery/lab-global-860.json guarda referencias a quests y archivos del datapack. La auditoría usa el XML de quest log y referencias Lua literales; no resuelve scripts dinámicos, storages legacy ni todos los NPC/minijuegos. Las coincidencias por título de TibiaWiki MCP son pistas; no confirman la compatibilidad 8.60. No se promueven entradas solo por existir en la Wiki.
+- Revisión: contratar objetivo, NPC, requisitos y evidencia; correr en el lab con un personaje limpio; entregar a Luna/Sol/Astra un caso reproducible (fuente, paso, esperado vs observado, versión). Cambiar lo mínimo, repetir y marcar verde solo después de confirmar.
+- GET /api/bot/quests es de lectura. Sin evidencia, gris. Un bloqueo/falla registrada muestra el primer paso y su razón. Los intentos TEST nunca cambian el estado real. El piloto verde no equivale a una misión completa.
+- El futuro observador confiable del lab debe escribir atómicamente data/quest-evidence/<id>.json (fuera de Git) con quest_id, source=LAB_QUEST_KV y steps ordenados, cada uno con milestone, before y after (contrato bot/quest_evidence.py). No aceptar ese archivo desde HTTP ni rellenarlo con datos de prueba. Aún no existe productor de lecturas reales ni se automatiza ninguna acción.
+- Regeneración: python -m bot.quest_inventory --lab-data "<tfs-run/data>". --wiki-stdin acepta una matriz JSON con title y articleId para vincular referencias del MCP. El lab no consulta la Wiki al abrir el panel.

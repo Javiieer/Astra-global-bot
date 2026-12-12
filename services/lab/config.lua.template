@@ -1,0 +1,541 @@
+-- =============================================================================
+-- config.lua.template — Plantilla para TFS 1.8 (protocolo 8.60), laboratorio aislado
+--
+-- GENERADA A PARTIR DE: runtime-local/tfs-lab/config.lua.dist (revisión 6ffdc34)
+-- NO se copia de config.lua original ni de configuración de producción.
+-- Copiar a config.lua y ajustar valores por entorno antes de usar.
+-- Este archivo NO debe subirirse a Git (añadir config.lua al .gitignore local).
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- Red y puerto (loopback únicamente, puertos de ports.json del repo)
+-- -----------------------------------------------------------------------------
+ip = "127.0.0.1"
+bindOnlyGlobalAddress = true
+loginProtocolPort = 7171
+gameProtocolPort = 7172
+statusProtocolPort = 7171
+adminPort = 7170
+adminLocalhostOnly = true
+adminRequireLogin = true
+adminPassword = "CAMBIAR_EN_ENTORNO_LOCAL"  -- placeholder: cambiar por contraseña local
+
+-- -----------------------------------------------------------------------------
+-- Mapa (mapName SIN .otbm al final)
+-- -----------------------------------------------------------------------------
+mapName = "OTMap-ClientID"          -- corresponde a OTMap-ClientID.otbm
+mapCacheMode = "auto"               -- "auto" o "off"
+mapCacheDirectory = "data/cache/maps"
+mapAuthor = "Skyyzyy"
+
+-- Mapas XML que acompañan al OTMap-ClientID.otbm (ver services/lab/OTBM_XML_PAIRING.md):
+--   OTMap-house.xml   (casas del mapa ClientID)
+--   OTMap-spawn.xml   (spawns del mapa ClientID)
+-- Nota: la QA previa para un hash de OTBM distinto NO es válida para este hash.
+
+-- -----------------------------------------------------------------------------
+-- Posición de aparición de nuevo personaje (ROOKGAARD)
+--
+-- IMPORTANTE: config.lua.dist trae newPlayerSpawnPosX/Y/Z = 0, 0, 0.
+-- NO dar por válido (0,0,0) como punto de aparición en Rookgaard sin verificar
+-- contra el templo o la posición del personaje QA en el mapa OTMap-ClientID.otbm.
+-- Estos valores son placeholders del .dist y DEBEN revisarse antes del primer arranque.
+-- -----------------------------------------------------------------------------
+newPlayerSpawnPosX = 0   -- TODO: verificar contra templo de Rookgaard en OTMap-ClientID.otbm
+newPlayerSpawnPosY = 0   -- TODO: verificar contra templo de Rookgaard en OTMap-ClientID.otbm
+newPlayerSpawnPosZ = 0   -- TODO: verificar contra templo de Rookgaard en OTMap-ClientID.otbm
+newPlayerTownId = 1
+newPlayerLevel = 8
+newPlayerMagicLevel = 0
+newPlayerHealth = 185
+newPlayerMana = 90
+newPlayerCap = 470
+
+-- -----------------------------------------------------------------------------
+-- Base de datos de laboratorio (MariaDB local, exclusiva del lab, puerto 3307)
+-- -----------------------------------------------------------------------------
+mysqlHost = "127.0.0.1"
+mysqlPort = 3307
+mysqlUser = "lab_user"
+mysqlPassword = "CAMBIAR_EN_ENTORNO_LOCAL"  -- placeholder: cambiar por contraseña local
+mysqlDatabase = "astra_lab"
+mysqlSock = ""
+
+-- -----------------------------------------------------------------------------
+-- Servidor y mundo
+-- -----------------------------------------------------------------------------
+worldType = "pvp"
+protectionLevel = 1
+killsToRedSkull = 3
+killsToBlackSkull = 6
+pzLocked = 60000
+protectionTime = 10
+
+-- -----------------------------------------------------------------------------
+-- Cuentas
+-- -----------------------------------------------------------------------------
+accountManager = true
+namelockManager = true
+newPlayerChooseVoc = true
+generateAccountNumber = false
+
+-- -----------------------------------------------------------------------------
+-- Combate
+-- -----------------------------------------------------------------------------
+hotkeyAimbotEnabled = true
+removeChargesFromRunes = true
+removeChargesFromPotions = true
+removeWeaponAmmunition = true
+removeWeaponCharges = true
+allowAutoAttackWithoutExhaustion = true
+stairJumpExhaustion = 2000
+experienceByKillingPlayers = false
+
+-- -----------------------------------------------------------------------------
+-- AstraClient / protocolo 8.60
+-- -----------------------------------------------------------------------------
+meleeWeaponSwingMarksEnabled = true
+npcSystem = "tfs"
+rookgaardOnly = false
+
+-- -----------------------------------------------------------------------------
+-- Rateos (ajustar por entorno de laboratorio)
+-- -----------------------------------------------------------------------------
+rateExp = 1
+rateSkill = 1
+rateMagic = 1
+rateLoot = 2
+rateSpawn = 1
+
+-- -----------------------------------------------------------------------------
+-- Límites y otros
+-- -----------------------------------------------------------------------------
+maxPlayers = 500
+motd = "Welcome to The Forgotten Server! (laboratorio aislado)"
+onePlayerOnlinePerAccount = true
+allowClones = false
+allowWalkthrough = true
+serverName = "Forgotten Lab"
+statusTimeout = 5000
+replaceKickOnLogin = true
+maxPacketsPerSecond = 25
+
+-- -----------------------------------------------------------------------------
+-- Brute force protection
+-- -----------------------------------------------------------------------------
+bruteForceAccountFailures = 5
+bruteForceIpFailures = 20
+bruteForceBlockSeconds = 300
+
+-- -----------------------------------------------------------------------------
+-- Connection Limits Config
+-- -----------------------------------------------------------------------------
+maxConnections = 2000
+maxConnectionsPerIP = 10
+networkThreads = 2
+connectionRateLimitAllowed = 10
+connectionRateLimitMS = 500
+
+-- -----------------------------------------------------------------------------
+-- Reactor Limits Config
+-- -----------------------------------------------------------------------------
+reactorMaxTasksPerCycle = 2000
+reactorTimeBudgetMS = 50
+reactorMaxInboxSize = 400000
+performanceMetricsEnabled = false
+
+-- -----------------------------------------------------------------------------
+-- Deaths
+-- -----------------------------------------------------------------------------
+deathLosePercent = -1
+
+-- -----------------------------------------------------------------------------
+-- Houses
+-- -----------------------------------------------------------------------------
+houseLevel = 150
+housePriceEachSQM = 1000
+houseRentPeriod = "never"
+houseOwnedByAccount = false
+houseDoorShowPrice = true
+onlyInvitedCanMoveHouseItems = true
+
+-- -----------------------------------------------------------------------------
+-- Item Usage
+-- -----------------------------------------------------------------------------
+timeBetweenActions = 200
+timeBetweenExActions = 1000
+separateRingNecklaceExhaustion = true
+timeBetweenNecklace = 500
+timeBetweenRing = 500
+exhaustPotionMiliSeconds = 1500
+exhaustItemAtUsePotion = true
+
+-- -----------------------------------------------------------------------------
+-- Optional custom systems
+-- -----------------------------------------------------------------------------
+forgeSystemEnabled = false
+imbuementSystemEnabled = false
+monkVocationEnabled = false
+familiarSystemEnabled = false
+wheelSystemEnabled = false
+bestiarySystemEnabled = false
+echoRaidSystemEnabled = false
+echoRaidPortalSpawnNumerator = 100
+echoRaidPortalSpawnDenominator = 200000
+marketSystemEnabled = false
+preySystemEnabled = false
+battlePassSystemEnabled = false
+battlePassRewardMaxStep = 50
+battlePassShopUnlockStep = 50
+weaponProficiencySystemEnabled = false
+weaponProficiencyExperienceGainMultiplier = 0.01
+augmentSystemEnabled = false
+monsterLevelEnabled = false
+monsterFactionSystem = false
+monsterFactionRequirePlayerNearby = true
+monsterFactionPreferPlayers = true
+enableColorizedLootValue = false
+enableItemTierDisplay = false
+enableItemUpgradeClassification = false
+enableQuickLoot = true
+quickLootAllowOrdinaryBosses = true
+quickLootMaxCorpses = 30
+
+-- -----------------------------------------------------------------------------
+-- /reload command (god only)
+-- -----------------------------------------------------------------------------
+reloadCommandEnabled = true
+
+-- -----------------------------------------------------------------------------
+-- Game Store
+-- -----------------------------------------------------------------------------
+gameStore = true
+storeXpBoostPercent = 50
+storeXpBoostDefaultDuration = 3600
+
+-- -----------------------------------------------------------------------------
+-- Character Bazaar
+-- -----------------------------------------------------------------------------
+characterBazaarEnabled = false
+characterBazaarMinLevel = 50
+characterBazaarMinPrice = 100
+characterBazaarAuctionFee = 50
+characterBazaarCommissionPercent = 10
+characterBazaarMinDurationHours = 24
+characterBazaarMaxDurationDays = 7
+
+-- -----------------------------------------------------------------------------
+-- Task Hunt / Task Board
+-- -----------------------------------------------------------------------------
+taskHuntingSystemEnabled = false
+taskBoardActionCooldownMs = 150
+bountyTasksEnabled = false
+weeklyTasksEnabled = false
+
+-- -----------------------------------------------------------------------------
+-- Soulpit / Soulseals
+-- -----------------------------------------------------------------------------
+soulpitSystemEnabled = false
+soulsealsSystemEnabled = false
+
+-- -----------------------------------------------------------------------------
+-- Static item augment defaults
+-- -----------------------------------------------------------------------------
+augmentIncreasedDamagePercent = 5
+augmentPowerfulImpactPercent = 7
+augmentStrongImpactPercent = 10
+
+-- -----------------------------------------------------------------------------
+-- Mount in PZ
+-- -----------------------------------------------------------------------------
+allowMountInPz = false
+
+-- -----------------------------------------------------------------------------
+-- Token Protection Exceptions
+-- -----------------------------------------------------------------------------
+tokenProtectionExceptions = { 3043, 3035, 3031, 32724, 3492, 3577, 3578, 3579, 3580, 3581, 3582, 3583, 3584, 3585, 3586, 3587, 3588, 3589, 3590, 3591, 3592, 3593, 3594, 3595, 3596, 3597, 3598, 3599, 3600, 3601, 3602, 3603, 3604, 3605, 3606, 3607, 3697, 3698, 3699, 3700, 3723, 3724, 3725, 3726, 3727, 3728, 3641, 3642, 3643, 3644, 3645, 3646, 3647, 3648, 3649, 3650, 3651, 3652, 3653, 3654, 3655, 3656, 3657, 3658 }
+
+-- -----------------------------------------------------------------------------
+-- Teleport Block Configuration
+-- -----------------------------------------------------------------------------
+blockedTeleportIds = { 1949, 10840, 10842, 11553, 11554 }
+
+-- -----------------------------------------------------------------------------
+-- Reward boss system
+-- -----------------------------------------------------------------------------
+rewardChestExpireDays = 7
+rewardBaseRate = 1
+rewardRateDamageDone = 1
+rewardRateDamageTaken = 0.5
+rewardRateHealingDone = 0.3
+
+-- -----------------------------------------------------------------------------
+-- Scheduler Task Intervals
+-- -----------------------------------------------------------------------------
+MOVE_CREATURE_INTERVAL = 250
+RANGE_MOVE_CREATURE_INTERVAL = 250
+RANGE_MOVE_ITEM_INTERVAL = 250
+RANGE_USE_ITEM_INTERVAL = 250
+RANGE_USE_ITEM_EX_INTERVAL = 250
+RANGE_USE_WITH_CREATURE_INTERVAL = 250
+RANGE_ROTATE_ITEM_INTERVAL = 250
+
+-- -----------------------------------------------------------------------------
+-- Market
+-- -----------------------------------------------------------------------------
+marketOfferDuration = 30 * 24 * 60 * 60
+premiumToCreateMarketOffer = true
+checkExpiredMarketOffersEachMinutes = 60
+maxMarketOffersAtATimePerPlayer = 100
+
+-- -----------------------------------------------------------------------------
+-- Misc.
+-- -----------------------------------------------------------------------------
+allowChangeOutfit = true
+freePremium = false
+kickIdlePlayerAfterMinutes = 15
+maxMessageBuffer = 4
+emoteSpells = false
+classicEquipmentSlots = true
+classicAttackSpeed = false
+showScriptsLogInConsole = false
+showOnlineStatusInCharlist = false
+yellMinimumLevel = 2
+yellAlwaysAllowPremium = false
+minimumLevelToSendPrivate = 1
+premiumToSendPrivate = false
+forceMonsterTypesOnLoad = true
+cleanProtectionZones = false
+bedOfflineTraining = true
+showPlayerLogInConsole = true
+healthGainColour = 95
+manaGainColour = 158
+manaLossColour = 5
+
+offlineTrainingThreshold = 600
+checkDuplicateStorageKeys = false
+npcsUsingBankMoney = true
+
+-- -----------------------------------------------------------------------------
+-- Summons settings
+-- -----------------------------------------------------------------------------
+removeSummonsOnPz = false
+teleportSummon = false
+familiarEnterPz = true
+familiarTeleportRange = 15
+
+-- -----------------------------------------------------------------------------
+-- Protection Zone and No-PvP pushing restrictions
+-- -----------------------------------------------------------------------------
+pushCreatureZone = true
+
+-- -----------------------------------------------------------------------------
+-- VIP and Depot limits
+-- -----------------------------------------------------------------------------
+vipFreeLimit = 20
+vipPremiumLimit = 100
+depotFreeLimit = 2000
+depotPremiumLimit = 10000
+
+-- -----------------------------------------------------------------------------
+-- Max player allowed on a dummy
+-- -----------------------------------------------------------------------------
+maxAllowedOnADummy = 5
+rateExerciseTrainingSpeed = 1.0
+
+-- -----------------------------------------------------------------------------
+-- Guild War Configuration
+-- -----------------------------------------------------------------------------
+guildWarMinFragLimit = 10
+guildWarMaxFragLimit = 1000
+guildWarAnnounceKills = true
+
+-- -----------------------------------------------------------------------------
+-- World Light
+-- -----------------------------------------------------------------------------
+defaultWorldLight = true
+
+-- -----------------------------------------------------------------------------
+-- Server Save
+-- -----------------------------------------------------------------------------
+serverSaveNotifyMessage = true
+serverSaveNotifyDuration = 5
+serverSaveCleanMap = false
+serverSaveClose = false
+serverSaveShutdown = true
+
+-- -----------------------------------------------------------------------------
+-- Experience stages
+-- -----------------------------------------------------------------------------
+experienceStages = {}
+skillStages = {}
+magicLevelStages = {}
+powerlaw = false
+
+-- -----------------------------------------------------------------------------
+-- Player speed
+-- -----------------------------------------------------------------------------
+playerSpeedPerLevel = 2
+playerMinSpeed = 120
+playerMaxSpeed = 900
+maxGodSpeed = 5000
+
+-- -----------------------------------------------------------------------------
+-- Spawn Start Effect & Timer
+-- -----------------------------------------------------------------------------
+spawnStartEffectEnabled = true
+timeStartEffect = 4200
+timeBetweenTeleportEffects = 1400
+
+-- -----------------------------------------------------------------------------
+-- Offline Training
+-- -----------------------------------------------------------------------------
+offlineTrainingEfficiency = 0.5
+offlineTrainingMageML = 1.0
+offlineTrainingPaladinDist = 0.5
+offlineTrainingPaladinML = 0.25
+offlineTrainingPaladinShield = 0.25
+offlineTrainingKnightMelee = 0.5
+offlineTrainingKnightShield = 0.5
+offlineTrainingMonkMelee = 0.5
+offlineTrainingMonkShield = 0.5
+
+-- -----------------------------------------------------------------------------
+-- Monster Despawn Config
+-- -----------------------------------------------------------------------------
+deSpawnRange = 2
+deSpawnRadius = 50
+removeOnDespawn = true
+walkToSpawnRadius = 15
+
+-- -----------------------------------------------------------------------------
+-- Stamina Configs
+-- -----------------------------------------------------------------------------
+staminaSystem = true
+timeToRegenMinuteStamina = 3 * 60
+timeToRegenMinutePremiumStamina = 10 * 60
+
+-- -----------------------------------------------------------------------------
+-- Stamina in PZ
+-- -----------------------------------------------------------------------------
+staminaPz = true
+staminaOrangeDelay = 1
+staminaGreenDelay = 5
+staminaPzGain = 1
+
+-- -----------------------------------------------------------------------------
+-- Stamina in Trainers
+-- -----------------------------------------------------------------------------
+staminaTrainer = true
+staminaTrainerNames = "Trainer;Training Dummy"
+staminaTrainerDelay = 5
+staminaTrainerGain = 1
+
+-- -----------------------------------------------------------------------------
+-- Startup
+-- -----------------------------------------------------------------------------
+defaultPriority = "high"
+startupDatabaseOptimization = false
+
+-- -----------------------------------------------------------------------------
+-- Logging
+-- -----------------------------------------------------------------------------
+logToFile = false
+logLevel = "info"
+startupProgressBar = true
+startupDetailedLogs = false
+consoleColors = true
+
+-- -----------------------------------------------------------------------------
+-- Status Server Information
+-- -----------------------------------------------------------------------------
+ownerName = ""
+ownerEmail = ""
+url = "https://otland.net/"
+location = "Sweden"
+
+-- -----------------------------------------------------------------------------
+-- Server Statistics
+-- -----------------------------------------------------------------------------
+statsEnabled = false
+statsDumpInterval = 30
+statsSlowLogTime = 0
+slowTaskWarning = false
+statsVerySlowLogTime = 0
+
+-- -----------------------------------------------------------------------------
+-- Admin Protocol
+-- -----------------------------------------------------------------------------
+adminEncryption = ""
+adminEncryptionData = ""
+adminLogs = true
+adminConnectionsLimit = 1
+
+-- -----------------------------------------------------------------------------
+-- Chain System
+-- -----------------------------------------------------------------------------
+toggleChainSystem = true
+combatChainDelay = 50
+combatChainTargets = 5
+combatChainSkillFormulaAxe = 0.9
+combatChainSkillFormulaClub = 0.7
+combatChainSkillFormulaSword = 1.1
+combatChainSkillFormulaFist = 1.0
+combatChainSkillFormulaDistance = 0.9
+combatChainSkillFormulaWandsAndRods = 1.0
+
+-- -----------------------------------------------------------------------------
+-- Cleave System
+-- -----------------------------------------------------------------------------
+
+-- -----------------------------------------------------------------------------
+-- Stress test (solo para pruebas de estrés, no usar en laboratorio normal)
+-- -----------------------------------------------------------------------------
+stressTest = false
+stressTestCount = 10000
+stressTestThreads = 8
+stressTestSend = true
+stressTestSendCount = 10000
+stressTestSchedule = true
+stressTestScheduleCount = 10000
+stressTestStaggered = true
+stressTestStaggeredCount = 10000
+stressTestMixed = true
+stressTestMixedCount = 10000
+stressTestCancel = true
+stressTestCancelCount = 10000
+stressTestConcurrentPush = true
+stressTestConcurrentPushCount = 10000
+stressTestConcurrentPushThreads = 8
+stressTestConcurrentSchedule = true
+stressTestConcurrentScheduleCount = 10000
+stressTestConcurrentScheduleThreads = 8
+stressTestHeapOrder = true
+stressTestHeapOrderCount = 5000
+stressTestUniqueIds = true
+stressTestUniqueIdsCount = 10000
+stressTestUniqueIdsThreads = 8
+stressTestMoveOnly = true
+stressTestMoveOnlyCount = 1000
+stressTestExpiration = true
+stressTestExpirationCount = 10000
+stressTestBurst = true
+stressTestBurstCount = 10000
+stressTestReentrancy = true
+stressTestReentrancyCount = 1000
+stressTestShutdownPending = true
+stressTestShutdownPendingCount = 10000
+stressTestCancelExternal = true
+stressTestCancelExternalCount = 10000
+stressTestConcurrentScheduleThreads = 8
+stressTestException = true
+stressTestExceptionCount = 10000
+stressTestBenchmark = true
+stressTestInspection = true
+stressTestInspectionCount = 100
+stressTestMixedDelays = true
+stressTestMixedDelaysCount = 10000
+stressTestLeak = true
+stressTestLeakCount = 10000
+stressTestShutdownSend = true
+stressTestShutdownSendCount = 10000

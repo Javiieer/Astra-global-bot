@@ -1,0 +1,10 @@
+Module
+  name: astra_lab_control
+  description: One-step movement and stop receipts for TestQA 8.60 lab
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1201
+  dependencies: [ corelib, client_entergame, game_walking ]
+  scripts: [ lab_port, control ]
+  @onLoad: init()
+  @onUnload: terminate()
