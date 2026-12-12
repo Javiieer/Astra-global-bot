@@ -1,0 +1,25 @@
+{
+  "goal": {
+    "id": "go_to_npc_v1",
+    "version": 1,
+    "type": "go_to_npc",
+    "client_version": "8.60",
+    "description": "Llegar a un NPC e interactuar con él. El motor elige el trayecto desde el estado actual; el JSON solo declara el objetivo y el resultado observable esperado.",
+    "target_npc_id": "npc_1",
+    "target_npc_name": "Druida de Rookgaard",
+    "observable_result": "interaction_confirmed",
+    "max_steps": 50,
+    "max_retries_per_action": 3,
+    "action_timeout_ms": 5000,
+    "completion_criteria": [
+      "character_position_equals_npc_position_or_adjacent",
+      "interaction_confirmed_by_adapter"
+    ],
+    "failure_criteria": [
+      "max_steps_exceeded",
+      "no_walkable_path_to_target",
+      "adapter_unreachable",
+      "ambiguous_or_timeout_result"
+    ]
+  }
+}

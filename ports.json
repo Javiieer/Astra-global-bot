@@ -7,7 +7,12 @@
     "astra_client": 7172,
     "myaac_optional": 8080,
     "panel_react_ts": 5173,
-    "mcp_historical_860": 8090
+    "bot_api": 8091,
+    "mcp_historical_860": 8090,
+    "lab_supervisor": 8092,
+    "astra_scene": 8093,
+    "astra_rtc": 8097,
+    "tfs_game": 7172
   },
   "constraints": {
     "isolated_loopback_only": true,

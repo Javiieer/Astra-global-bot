@@ -37,3 +37,21 @@ exports/tfs/*.zip
 backups/
 *.dump
 *.sql
+
+# Base de datos local del bot (nunca en Git)
+data/
+
+# Esquema SQL sí se versiona (excepción a *.sql anterior)
+!db/schema.sql
+
+# Sprites del cliente exportados para el panel local
+/panel/public/astra-preview/
+
+# Runtime o configuración local generada dentro de una copia del repo
+/runtime-local/
+/services/lab/config.lua
+*.obj
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.password.local

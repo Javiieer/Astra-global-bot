@@ -1,0 +1,10 @@
+Module
+  name: astra_lab_position
+  description: Read-only TestQA position for the local 8.60 laboratory
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1200
+  dependencies: [ corelib, client_entergame ]
+  scripts: [ lab_port, position ]
+  @onLoad: init()
+  @onUnload: terminate()

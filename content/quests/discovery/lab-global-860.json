@@ -1,0 +1,215 @@
+{
+  "target": "8.60",
+  "schema_version": 1,
+  "candidates": [
+    {
+      "name": "against-the-spider-cult",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/edron_tibia_tales.lua"
+      ],
+      "wiki_reference_ids": [
+        20036
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "annihilator",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "lib/core/doors.lua",
+        "scripts/actions/quests/Annihilator_Quest_System/anihiChest.lua",
+        "scripts/quests/alkurius/annihilator_rewards.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "banshees-demonrage",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/banshees_demonrage.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "banshees-sacrifice",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/actions/others/fluids.lua",
+        "scripts/quests/alkurius/banshees_sacrifice.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "blood-herb",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "npc/crystalserver/quests/wyda.lua"
+      ],
+      "wiki_reference_ids": [
+        2730
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "elemental-shrines",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/movements/others/alkurius_classic_portals.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "elemental-spheres",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/edron_elemental_spheres.lua"
+      ],
+      "wiki_reference_ids": [
+        25542
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "island-of-destiny",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/destiny_equipment.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "ornamented-shield",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/ornamented_shield_passage.lua"
+      ],
+      "wiki_reference_ids": [
+        3778
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "parchment-room",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/parchment_reward.lua"
+      ],
+      "wiki_reference_ids": [
+        3794
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "queen-of-the-banshees",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "lib/core/doors.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "rest-in-hallowed-ground",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "scripts/quests/alkurius/edron_tibia_tales.lua"
+      ],
+      "wiki_reference_ids": [
+        20033
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "the-beginning",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "lib/rookgaard_tutorial_hints.lua",
+        "npc/crystalserver/quests/santiago.lua",
+        "npc/crystalserver/quests/zirella.lua",
+        "npc/crystalserver/shops/mixed/carlos.lua",
+        "scripts/creaturescripts/others/rookgaard_tutorial_trail.lua",
+        "scripts/quests/alkurius/rookgaard_tutorial_bridge.lua",
+        "scripts/quests/alkurius/tutorial_chests.lua",
+        "scripts/quests/alkurius/tutorial_firewood.lua"
+      ],
+      "wiki_reference_ids": [
+        25540
+      ],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "white-raven-monastery",
+      "source": "TFS_LUA_KV",
+      "files": [
+        "lib/core/doors.lua",
+        "npc/crystalserver/quests/costello.lua",
+        "npc/crystalserver/quests/dalbrect.lua",
+        "scripts/quests/alkurius/white_raven_monastery.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    },
+    {
+      "name": "Tibia Tales",
+      "source": "TFS_LUA_REGISTRATION",
+      "files": [
+        "lib/core/tibia_tales.lua"
+      ],
+      "wiki_reference_ids": [],
+      "status": "NEEDS_860_REVIEW"
+    }
+  ],
+  "excluded_examples": [
+    "Example Quest I"
+  ],
+  "quest_script_files": [
+    "scripts/quests/alkurius/annihilator_lever.lua",
+    "scripts/quests/alkurius/annihilator_rewards.lua",
+    "scripts/quests/alkurius/banshees_demonrage.lua",
+    "scripts/quests/alkurius/banshees_final_room.lua",
+    "scripts/quests/alkurius/banshees_hidden.lua",
+    "scripts/quests/alkurius/banshees_logic.lua",
+    "scripts/quests/alkurius/banshees_plague.lua",
+    "scripts/quests/alkurius/banshees_sacrifice.lua",
+    "scripts/quests/alkurius/banshees_true_path.lua",
+    "scripts/quests/alkurius/classic_passages.lua",
+    "scripts/quests/alkurius/classic_rewards.lua",
+    "scripts/quests/alkurius/demon_helmet_access.lua",
+    "scripts/quests/alkurius/desert_dungeon.lua",
+    "scripts/quests/alkurius/destiny_equipment.lua",
+    "scripts/quests/alkurius/edron_elemental_spheres.lua",
+    "scripts/quests/alkurius/edron_levers.lua",
+    "scripts/quests/alkurius/edron_rewards.lua",
+    "scripts/quests/alkurius/edron_sea_of_light.lua",
+    "scripts/quests/alkurius/edron_tibia_tales.lua",
+    "scripts/quests/alkurius/edron_troll_sabotage.lua",
+    "scripts/quests/alkurius/exterminator_flask.lua",
+    "scripts/quests/alkurius/green_claw_swamp.lua",
+    "scripts/quests/alkurius/isle_of_the_mists.lua",
+    "scripts/quests/alkurius/maze_of_lost_souls.lua",
+    "scripts/quests/alkurius/ornamented_shield_passage.lua",
+    "scripts/quests/alkurius/outlaw_circuit.lua",
+    "scripts/quests/alkurius/outlaw_oven.lua",
+    "scripts/quests/alkurius/parchment_reward.lua",
+    "scripts/quests/alkurius/rookgaard_sewer_bridge.lua",
+    "scripts/quests/alkurius/rookgaard_tutorial_bridge.lua",
+    "scripts/quests/alkurius/tower_defence.lua",
+    "scripts/quests/alkurius/tutorial_chests.lua",
+    "scripts/quests/alkurius/tutorial_firewood.lua",
+    "scripts/quests/alkurius/white_raven_monastery.lua",
+    "scripts/quests/soulpit/exalted_core.lua",
+    "scripts/quests/soulpit/ondroploot_soul_core.lua",
+    "scripts/quests/soulpit/soul_prism.lua",
+    "scripts/quests/soulpit/soulpit_creatureevents.lua",
+    "scripts/quests/soulpit/soulpit_fight.lua"
+  ],
+  "wiki_candidates_scanned": 372,
+  "coverage": "XML registry and literal Lua symbols, not a complete inventory of live quest behavior.",
+  "wiki_snapshot": "2026-12-08T18:36:55.595591+00:00"
+}

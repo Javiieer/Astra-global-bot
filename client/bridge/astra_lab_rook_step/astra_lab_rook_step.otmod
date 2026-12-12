@@ -1,0 +1,10 @@
+Module
+  name: astra_lab_rook_step
+  description: One opt-in TestQA step in local Rookgaard 8.60
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1201
+  dependencies: [ corelib, client_entergame, game_walking ]
+  scripts: [ lab_token, rook_step ]
+  @onLoad: init()
+  @onUnload: terminate()
