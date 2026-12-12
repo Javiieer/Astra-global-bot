@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "target_client": "8.60",
+  "quest_id": "blood_brothers",
+  "plan_id": "blood_brothers_crystal_npc",
+  "mode": "REFERENCE_ONLY",
+  "live_execution_enabled": false,
+  "status": "PENDING_ASTRA",
+  "source_evidence": {
+    "historical_guide": "https://tibia-wiki.com/8.60/en/quests/Blood_Brothers_Quest",
+    "mateuz_source_commit": "bb6cac0",
+    "map_spawn_file": "forgottenserver-downgrade-1.8-8.60-main/data/world/OTMap-spawn.xml",
+    "map_fingerprint_required_before_route": true
+  },
+  "map_checkpoints": [
+    {
+      "npc": "Julius",
+      "position": { "x": 32830, "y": 31276, "z": 7 }
+    },
+    {
+      "npc": "A Wandering Soul",
+      "position": { "x": 32910, "y": 31489, "z": 7 }
+    },
+    {
+      "npc": "Harlow Vengoth",
+      "position": { "x": 32856, "y": 31549, "z": 7 }
+    }
+  ],
+  "mateuz_items": {
+    "uncharged_blood_crystal_client_id": 8453,
+    "charged_blood_crystal_client_id": 8225,
+    "charged_duration_seconds": 86400,
+    "decay_to_client_id": 8453
+  },
+  "quest_state": {
+    "key": "Storage.Quest.U8_4.BloodBrothers.Mission05",
+    "charge_allowed_values": [2, 3],
+    "note": "Values are statically read from the Mateuz Julius flow; verify player KV in Astra before treating them as runtime evidence."
+  },
+  "steps": [
+    {
+      "id": "julius_accept_uncharged_crystal",
+      "npc": "Julius",
+      "requires": ["mission05=1", "inventory contains client id 8453"],
+      "action": "talk mission then yes",
+      "expected": ["Julius recognizes the uncharged crystal", "mission05 advances to 2"]
+    },
+    {
+      "id": "soul_charges_crystal",
+      "npc": "A Wandering Soul",
+      "requires": ["mission05 is 2 or 3", "inventory contains client id 8453"],
+      "action": "say blood crystal",
+      "expected": ["exactly one item changes from 8453 to 8225", "decay begins", "quest storage does not change"]
+    },
+    {
+      "id": "soul_rejects_invalid_charge",
+      "npc": "A Wandering Soul",
+      "requires": ["no uncharged crystal or mission05 outside 2 and 3"],
+      "action": "say blood crystal",
+      "expected": ["no item is created or consumed", "quest storage does not change"]
+    },
+    {
+      "id": "julius_requires_charged_crystal",
+      "npc": "Julius",
+      "requires": ["mission05=2", "inventory lacks client id 8225"],
+      "action": "answer yes to charged-crystal question",
+      "expected": ["Julius rejects continuation", "mission05 remains 2"]
+    },
+    {
+      "id": "julius_accepts_charged_crystal",
+      "npc": "Julius",
+      "requires": ["mission05=2", "inventory contains client id 8225"],
+      "action": "answer yes to charged-crystal question",
+      "expected": ["Julius accepts and describes four-player access", "crystal remains available", "mission progression follows the documented dialogue"]
+    }
+  ],
+  "evidence_required": [
+    "fresh non-admin test character",
+    "matching OTBM, spawn XML and Mateuz items.otb fingerprints",
+    "before-and-after inventory and mission storage for every step",
+    "observed crystal decay after the 24-hour duration or a controlled timer fixture",
+    "separate four-character cooperative access run before quest completion"
+  ],
+  "safety_gates": [
+    "Do not execute until the QA world fingerprint is attached to the plan.",
+    "Do not infer a map wall from missing TSV tiles or a timeout.",
+    "Do not mark this quest complete from static inspection or this plan.",
+    "Do not use administrator storage/item commands to satisfy requirements."
+  ]
+}
