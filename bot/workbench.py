@@ -26,6 +26,7 @@ LOOP = "127.0.0.1"
 TFS_HASH = "7d4911334a86e293cd9eebddfb7a38d7888668ada48c51d24dc6b11d242568ec"
 MAP_HASH = "e28aca8065b44d8910c9fb20790d2ef5b54590c1ab2cd1985a576967a3dbfc4a"
 PANEL_URL = "http://127.0.0.1:5173/"
+MIN_FREE_RAM_MIB = 500
 PORTS = {"mariadb": 3307, "tfs": 7171, "tfs_game": 7172, "bot_api": 8091, "panel_react_ts": 5173}
 PS = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 QUERY = r"""
@@ -185,8 +186,8 @@ def _ensure_stack(read, spawn, emit):
     unavailable = [spec[0] for spec in specs if classify_ports(state, spec) == "CONFLICTO"]
     if unavailable:
         raise RuntimeError("Puerto ocupado o instancia no reconocida: " + ", ".join(unavailable))
-    if any(classify_ports(state, spec) == "APAGADO" for spec in specs) and state["free"] < 1800:
-        raise RuntimeError(f"RAM libre: {state['free']} MiB. Se necesitan 1,800 MiB para iniciar servicios faltantes.")
+    if any(classify_ports(state, spec) == "APAGADO" for spec in specs) and state["free"] < MIN_FREE_RAM_MIB:
+        raise RuntimeError(f"RAM libre: {state['free']} MiB. Se necesitan {MIN_FREE_RAM_MIB} MiB para iniciar servicios faltantes.")
     logs = RUNTIME / "workbench-logs"
     for spec in specs:
         name, _, exe, cwd, args = spec
@@ -197,7 +198,7 @@ def _ensure_stack(read, spawn, emit):
             continue
         if current != "APAGADO":
             raise RuntimeError(f"{name}: no se inicia con el puerto en conflicto.")
-        if state["free"] < 1536:
+        if state["free"] < MIN_FREE_RAM_MIB:
             raise RuntimeError(f"Memoria insuficiente para iniciar {name}; los servicios existentes siguen activos.")
         logs.mkdir(exist_ok=True)
         log = logs / f"{name.lower()}.log"

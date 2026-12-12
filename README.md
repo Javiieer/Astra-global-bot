@@ -28,3 +28,5 @@ Base operativa local de QA para Global 8.60. El bot ya confirma movimiento y ha 
 ## Arranque y pruebas
 
 Sigue el [manual operativo](docs/GLOBAL_BOT_LAB_WORKBENCH.md). La primera comprobación no lanza el juego. Los cambios se quedan locales hasta que Javier los revise en GitHub Desktop.
+
+El banco de trabajo y el lanzador local del laboratorio permiten iniciar servicios con un mínimo de **500 MiB de RAM física disponible**. Los recorridos ligeros compatibles con Astra también usan ese umbral y se detienen si la memoria libre cae por debajo; los recorridos normales de Santiago conservan sus requisitos más altos.
