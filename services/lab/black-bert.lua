@@ -15,6 +15,7 @@ local function merchant(i,task,coins)
     step("verify funds",function()
       assert(itemCount(3043)==coins and itemCount(8453)==0,"wrong fixture")
     end,function() return true end,1)
+    restockCheckpoint(coins*10000)
     greet("Black Bert","hi there")
     step("observe shop",function() connect(g_game,events) end,function() return true end,1)
     if i==1 then

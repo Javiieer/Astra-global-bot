@@ -1,11 +1,15 @@
-param([switch]$RunPilot,[switch]$UseReducedHeadroom,[switch]$ResumeAtVerifiedCheckpoint,[switch]$ResumeWithDetours,[switch]$ResumeAfterPartialDetour,
+param([ValidateSet('combat-knife','student-book')][string]$FieldQuest,[switch]$EmptySupplies,
+      [switch]$RunPilot,[switch]$UseReducedHeadroom,[switch]$ResumeAtVerifiedCheckpoint,[switch]$ResumeWithDetours,[switch]$ResumeAfterPartialDetour,
       [ValidatePattern('^\d{5},\d{5},[5-9]$')][string]$FromPosition,[switch]$LightProfile,[switch]$CheckChest,[switch]$ResumeJournalOne,[switch]$VerifyChestPersistence,[switch]$ResumeWeapon,[switch]$ResumeCellar,[switch]$ResumeHunt,[switch]$RecoverDiary,[switch]$RestartDiaryGreeting,[switch]$VisibleClient,[switch]$AcceptRecoveredCommission,[switch]$ObserveScout,[switch]$ScoutZirella,[switch]$FreshCampaign,[switch]$FreshSantiagoStart,[switch]$FreshAtCheckpoint,[switch]$FreshAfterChest,[switch]$FreshToBridge,[switch]$FullTutorialToBridge,[switch]$BlackBert,[switch]$BloodCrystal,[switch]$NewScout,[ValidatePattern('^[a-f0-9]{32}$')][string]$ResumePile,[switch]$BridgeAfterCart,[switch]$FreshVillage,[switch]$VillageRatResume,[switch]$VillageFromTemple,[switch]$CaveRotation,[switch]$VillageRegeneration,[switch]$LabLowRam500,[switch]$VillageRescue,[switch]$VillageCipfried,[switch]$VillageMarket,[switch]$AcademyMission,[switch]$BerrySupplies,[switch]$SuppliesReturn,[switch]$ContinuousScout,[switch]$ReconnectContinuousScout,[ValidatePattern('^[A-Za-z][A-Za-z0-9 ]{1,24}$')][string]$ScoutCharacter)
 $ErrorActionPreference='Stop'
 if ($BlackBert -and $BloodCrystal) {throw 'Select one crystal suite'}
 $BloodCrystal=$BloodCrystal -or $BlackBert
-if ($BloodCrystal) {
+if ($FieldQuest -and $BloodCrystal) {throw 'Select only one assignment'}
+$batchMode=$BloodCrystal -or [bool]$FieldQuest
+if ($EmptySupplies -and !$FieldQuest) {throw 'Empty supplies require a field quest'}
+if ($batchMode) {
   foreach ($argName in $PSBoundParameters.Keys) {
-    if ($argName -notin 'BlackBert','BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated crystal suite only'}
+    if ($argName -notin 'FieldQuest','EmptySupplies','BlackBert','BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated batch only'}
   }
   $LightProfile=$LabLowRam500=$true
 }
@@ -46,7 +50,7 @@ if ($AcademyMission -and !$VillageMarket) {throw 'Academy mission needs surface 
 if ($VillageMarket -and (!$VillageFromTemple -or $CaveRotation -or $VillageRegeneration -or $VillageRescue -or $VillageCipfried)) {throw 'Market requires a separate temple mode'}
 if ($VillageCipfried -and (!$VillageFromTemple -or $CaveRotation -or $VillageRegeneration -or $VillageRescue)) {throw 'Cipfried requires temple recovery mode'}
 if ($VillageRescue -and (!$VillageFromTemple -or $CaveRotation -or $VillageRegeneration)) {throw 'Rescue requires dedicated village mode without hunting'}
-if (!$BloodCrystal -and $LabLowRam500 -and (!$LightProfile -or !($FreshVillage -and $VillageFromTemple -or $FreshCampaign -and ($FreshToBridge -or $FullTutorialToBridge -or !$FreshVillage) -or $ResumeWeapon))) { throw '500 MiB profile requires an approved light tutorial or temple scenario' }
+if (!$batchMode -and $LabLowRam500 -and (!$LightProfile -or !($FreshVillage -and $VillageFromTemple -or $FreshCampaign -and ($FreshToBridge -or $FullTutorialToBridge -or !$FreshVillage) -or $ResumeWeapon))) { throw '500 MiB profile requires an approved light tutorial or temple scenario' }
 if ($VillageRegeneration -and (!$VillageFromTemple -or $CaveRotation)) { throw 'Regeneration is a separate temple checkpoint mode' }
 if ($CaveRotation -and !$VillageFromTemple) { throw 'Cave rotation requires the temple checkpoint' }
 if ($VillageFromTemple -and (!$FreshVillage -or $VillageRatResume)) { throw 'Wrong temple checkpoint mode' }
@@ -89,7 +93,7 @@ $parent=Join-Path $lab 'santiago-runner-860'
 if (!(Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
 if ((Get-Item -LiteralPath $parent).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unexpected runner directory link' }
 if (@($ResumeWithDetours,$ResumeAtVerifiedCheckpoint,$ResumeAfterPartialDetour,[bool]$FromPosition | Where-Object {$_}).Count -gt 1) { throw 'Select one checkpoint' }
-if ($BloodCrystal) {
+if ($batchMode) {
   $world=Join-Path $lab 'mariadb-lab\tfs-run\data'
 RequireHash (Join-Path $world 'world\OTMap-ClientID.otbm') 'E28ACA8065B44D8910C9FB20790D2EF5B54590C1AB2CD1985A576967A3DBFC4A'
 RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD667257CBA5C7166F9E9547E69FA0A35CC8B735893'
@@ -97,12 +101,30 @@ RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD6
   try {
     $modeArgs=@()
     if ($BlackBert) {$modeArgs+='--merchant'}
-    $fixture=& python -B -m bot.blood_crystal $world @modeArgs | ConvertFrom-Json
-    if ($LASTEXITCODE -or !$fixture.mission) {throw 'Missing QA fixtures'}
+    if ($FieldQuest) {
+      $fixture=& python -B -m bot.field_quest $world $FieldQuest | ConvertFrom-Json
+      if ($LASTEXITCODE -or $fixture.slug -cne $FieldQuest -or !$fixture.reward) {throw 'Missing field objective'}
+    } else {
+      $fixture=& python -B -m bot.blood_crystal $world @modeArgs | ConvertFrom-Json
+      if ($LASTEXITCODE -or !$fixture.mission) {throw 'Missing QA fixtures'}
+    }
   } finally {Pop-Location}
   $scoutName='Lab Soul '+[guid]::NewGuid().ToString('N').Substring(0,10)
   $lua=@('local labBatch="'+$scoutName+'"')
-  $routePath=if ($BlackBert) {'Black Bert'} else {'Blood Brothers Mission05'}
+  if ($BlackBert -or $FieldQuest) {
+    $lua+=$fixture.navigation
+    $lua+=[IO.File]::ReadAllText((Join-Path $repo 'client/bridge/astra_lab_tester/navigation.lua'))
+    $vendors=if ($BlackBert) {'Xodet','Frodo'} else {'Lily','Norma'}
+    foreach ($shop in $vendors) {
+      $xyz=[int[]]$fixture.positions.$shop
+      $lua+='local lab'+$shop+'=point('+($xyz -join ',')+')'
+    }
+    $lua+=[IO.File]::ReadAllText((Join-Path $repo 'client/bridge/astra_lab_tester/restock.lua'))
+  }
+  if ($FieldQuest) {
+    $lua+='local labQuest={start=point('+($fixture.start -join ',')+'),target=point('+($fixture.target -join ',')+'),slug="'+$FieldQuest+'",item='+$fixture.reward+',label="'+$fixture.label+'"}'
+  }
+  $routePath=if ($FieldQuest) {$FieldQuest} elseif ($BlackBert) {'Black Bert'} else {'Blood Brothers Mission05'}
 } elseif ($FromPosition) {
   $xyz=@($FromPosition.Split(',') | ForEach-Object {[int]$_})
   $beachStart=!$ResumePile -and $FreshCampaign -and !$FreshToBridge -and !$FreshVillage -and !$FreshAtCheckpoint -and !$FreshSantiagoStart
@@ -121,7 +143,7 @@ RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD6
   $startExpected=if ($ResumeAfterPartialDetour) {'32087,32231,7'} elseif ($ResumeWithDetours) {'32089,32222,7'} else {'32097,32220,7'}
   $routePath=Join-Path $repo ('data\'+$routeName)
 }
-if (!$BloodCrystal) {
+if (!$batchMode) {
 $p=Get-Content -LiteralPath $routePath -Raw | ConvertFrom-Json
 if ($p.source -cne 'OTBM_STATIC' -or $p.protocol -ne '8.60' -or $p.route_status -cne 'CANDIDATE' -or $p.route.Count -notin (0..200) -or ($p.start -join ',') -ne $startExpected) { throw 'Invalid Santiago route' }
 $world=Join-Path $lab 'mariadb-lab\tfs-run\data'
@@ -272,8 +294,8 @@ if ($VisibleClient) {
   [IO.File]::WriteAllText($entryRunner,$entryText)
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'santiago-mateuz-guard.ps1') -Destination (Join-Path $stage 'mateuz.ps1')
-if ($BloodCrystal) {
-  $pilot=if ($BlackBert) {'black-bert.lua'} else {'blood-crystal.lua'}
+if ($batchMode) {
+  $pilot=if ($FieldQuest) {'field-quest.lua'} elseif ($BlackBert) {'black-bert.lua'} else {'blood-crystal.lua'}
   Copy-Item (Join-Path $PSScriptRoot $pilot) (Join-Path $stage 'santiago-pilot.lua')
 } elseif ($FreshToBridge -or $FullTutorialToBridge) {
   $beginningPath=Join-Path $original 'the-beginning.lua'
@@ -454,7 +476,7 @@ if ($FreshToBridge -and !$FullTutorialToBridge) {
   ))
   $rt=$rt.Replace($healthGuard,$foodTick)
 }
-if ($FullTutorialToBridge -or $BloodCrystal) {
+if ($FullTutorialToBridge -or $batchMode) {
   $moduleDir=Join-Path $repo 'client\bridge\astra_lab_tester'
   # A queued autoWalk can carry the scout out of speech range after greeting.
   $approach='  end,function() return reached and at(reached) end,30,true)'
@@ -475,7 +497,7 @@ if ($FullTutorialToBridge -or $BloodCrystal) {
   $rt=$rt.Replace($tick,$tick+[Environment]::NewLine+'        local halt=beforeStep(qaPlayer,current); if halt then return complete("FAIL",halt,current and current.label) end')
   $rt=$rt.Replace('local completedIndex=qaIndex','if reason=="operator_stop" or reason=="health_floor" or reason=="unexpected_session" then return finishRun(reason) end; local completedIndex=qaIndex')
   $rt=$rt.Replace('local qaTelemetry = false','local qaTelemetry = true')
-  if ($BloodCrystal) {
+  if ($batchMode) {
     $rt=$rt.Replace('math.abs(position.y-current.y))<=2 then','math.abs(position.y-current.y))<=1 then')
     $selector='  if selected and selected~="" then'
     if (!$rt.Contains($selector)) {throw 'Unexpected case selector'}
@@ -566,7 +588,7 @@ try {
       & python -B -m bot.scout_continuous_journal $statusFile --stopped
       return
     }
-    if ($FullTutorialToBridge -or $BloodCrystal) {
+    if ($FullTutorialToBridge -or $batchMode) {
       $target=Join-Path $client 'mods\astra_lab_tester'
       if (Test-Path -LiteralPath $target) { throw 'QA tester module already installed. Check ownership before launching.' }
       New-Item -ItemType Directory -Path $target -ErrorAction Stop | Out-Null
@@ -574,20 +596,35 @@ try {
         $installed+=Copy-Item -LiteralPath (Join-Path $moduleDir $file) -Destination $target -PassThru
       }
     }
-    if ($NewScout -or $BloodCrystal) {
+    if ($NewScout -or $batchMode) {
       $verified=Get-MateuzServer
       $cfg=[IO.File]::ReadAllText($verified.Config)
       $key=[regex]::Match($cfg,'(?m)^mysqlPass\s*=\s*"([^"]*)"')
       if (!$key.Success) {throw 'Missing local lab configuration'}
       $db=Join-Path $lab 'mariadb-lab\extracted\mariadb-11.4.14-winx64\bin\mariadb.exe'
       $sql="INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName',id,1,1,0,0,150,150,0,0,22,31976,32277,7,400 FROM accounts WHERE name='astra-santiago-qa'; SELECT ROW_COUNT();"
-      if ($BloodCrystal) {
+      if ($FieldQuest) {
+        $x,$y,$z=[int[]]$fixture.start
+        $stock=if ($EmptySupplies) {''} else {"(@p,101,102,7876,10,''),(@p,101,103,3600,3,''),"}
+        $sql="START TRANSACTION; INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName 1',id,1,8,4200,0,185,185,0,0,22,$x,$y,$z,470 FROM accounts WHERE name='astra-santiago-qa'; SET @p=LAST_INSERT_ID(); INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,3,101,2853,1,''),${stock}(@p,101,104,3031,80,''),(@p,6,105,3270,1,''),(@p,4,106,3562,1,''); COMMIT; SELECT 1;"
+      } elseif ($BloodCrystal) {
         . (Join-Path $PSScriptRoot 'crystal-fixture.ps1')
         $sql=New-CrystalSql $fixture $scoutName -Merchant:$BlackBert
       }
       $previousPassword=$env:MYSQL_PWD
       try {
         $env:MYSQL_PWD=$key.Groups[1].Value
+        # A disconnected scout can stay online in combat. Do not kick it or create more scouts.
+        $onlineQuery="SELECT COUNT(*) FROM players_online o JOIN players p ON o.player_id=p.id JOIN accounts a ON p.account_id=a.id WHERE a.name='astra-santiago-qa';"
+        $until=[DateTime]::UtcNow.AddSeconds(105)
+        do {
+          $online=& $db --no-defaults --batch --skip-column-names --protocol tcp --host 127.0.0.1 --port 3307 --user lab_user astra_lab --execute $onlineQuery
+          if ($LASTEXITCODE -or "$online" -notmatch '^\d+$') {throw 'Cannot verify lab session'}
+          if ([int]$online -eq 0) {break}
+          if ([DateTime]::UtcNow -ge $until) {throw 'Lab account still online. No scout created.'}
+          Start-Sleep -Seconds 5
+        } while (!(Test-Path -LiteralPath $stopFile))
+        if (Test-Path -LiteralPath $stopFile) {throw 'RAM guard stopped during login wait'}
         $created=& $db --no-defaults --batch --skip-column-names --protocol tcp --host 127.0.0.1 --port 3307 --user lab_user astra_lab --execute $sql
         if ($LASTEXITCODE -ne 0 -or "$created" -ne '1') {throw 'QA scout creation failed'}
       } finally { $env:MYSQL_PWD=$previousPassword }
@@ -596,7 +633,16 @@ try {
     if (Test-Path -LiteralPath $stopFile) { throw "RAM guard stopped before launch" }
     $result = & (Join-Path $stage 'run.ps1') -ClientCopy $client -Suite $suite -Routes $routes -Account 'astra-santiago-qa' -PasswordFile $cred -Case $caseName -Wait -TimeoutSeconds $timeout -ReportDirectory (Join-Path $stage 'reports')
     $result | Write-Output
-    if ($BloodCrystal) {
+    if ($FieldQuest) {
+      $id=[int]$fixture.reward
+      $query="SELECT CONCAT_WS(':',p.posx,p.posy,p.posz,COUNT(i.sid)) FROM players p LEFT JOIN player_items i ON i.player_id=p.id AND i.itemtype=$id WHERE p.name='$scoutName 1' AND p.group_id=1 GROUP BY p.id,p.posx,p.posy,p.posz;"
+      try {
+        $env:MYSQL_PWD=$key.Groups[1].Value
+        $saved=& $db --no-defaults --batch --skip-column-names --protocol tcp --host 127.0.0.1 --port 3307 --user lab_user astra_lab --execute $query
+        if ($LASTEXITCODE -or $saved -ne (($fixture.start -join ':')+':1')) {throw 'No matching saved position and reward'}
+        $saved | Set-Content (Join-Path $stage 'saved.tsv')
+      } finally { $env:MYSQL_PWD=$previousPassword }
+    } elseif ($BloodCrystal) {
       try {
         $env:MYSQL_PWD=$key.Groups[1].Value
         $query=Get-CrystalQuery $fixture $scoutName -Merchant:$BlackBert
@@ -608,7 +654,7 @@ try {
     }
   } finally {
 
-  if (($FullTutorialToBridge -or $BloodCrystal) -and $installed.Count) {
+  if (($FullTutorialToBridge -or $batchMode) -and $installed.Count) {
     foreach ($file in $installed) { Remove-Item -LiteralPath $file.FullName }
     [IO.Directory]::Delete($target,$false)
   }
@@ -628,7 +674,7 @@ try {
       if ($LASTEXITCODE -ne 0) { Write-Warning 'Village evidence was not admitted to training memory' }
     } finally { Pop-Location }
   }
-  if (!$BloodCrystal -and $report.Count -eq 1 -and !$VerifyChestPersistence -and !$RecoverDiary -and !$RestartDiaryGreeting -and !$FreshCampaign) {
+  if (!$batchMode -and $report.Count -eq 1 -and !$VerifyChestPersistence -and !$RecoverDiary -and !$RestartDiaryGreeting -and !$FreshCampaign) {
     Push-Location $repo
     try {
       if ($ResumeWeapon) { & python -B -m bot.santiago_checkpoints --weapon $report[0].FullName }

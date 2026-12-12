@@ -4,6 +4,33 @@ Base operativa local de QA para Global 8.60. El guion inicial completó la ruta 
 
 [Manual de trabajo y registro de incidencias](docs/GLOBAL_BOT_LAB_WORKBENCH.md)
 
+## Encargar una quest en Astra
+
+Abre **Encargar quest.cmd**, escribe el nombre y pulsa Enter. Se usa el laboratorio local, un cliente por turno y el límite de 500 MiB libres. El selector reconoce nombres con o sin «Quest», sin distinguir mayúsculas. Un título desconocido muestra coincidencias y referencias antes de salir. Para consultar la ruta sin conectar usa `--plan`.
+
+```powershell
+python -B -m bot.quest_by_name "Student Book Quest" --visible
+python -B -m bot.quest_by_name "Student Book" --empty --visible
+python -B -m bot.quest_by_name "Black Bert" --plan
+```
+
+| Nombre | Alcance |
+| --- | --- |
+| The Beginning | Playa, Santiago, Zirella, Carlos y puente. También acepta Tutorial. |
+| Student Book, Combat Knife | Un scout nuevo por encargo desde el templo de Rookgaard, búsqueda de la caja, cobro, rechazo del segundo intento y regreso. |
+| Black Bert | Tres casos de comercio. El primero agota las provisiones y debe reponerlas en Thais antes de regresar con Bert. |
+| Blood Brothers | Seis casos de la misión 05 del cristal. El resto de la cadena queda fuera de este encargo. |
+
+El bot genera los recorridos de los cofres con la posición de la recompensa de Mateuz y el terreno del OTBM. El inventario de la wiki solo sirve de referencia. El sistema no ejecuta títulos aproximados ni activa planes de descubrimiento.
+
+En Thais se preserva el presupuesto de la quest. Antes de hablar con Bert, si la mochila está abierta y falta una categoría, el scout añade las compras necesarias y la vuelta al origen. Frodo vende carne y Xodet vende pociones. Se verifica el precio de la ventana de comercio, el cambio de dinero y el inventario. Un cobro incierto interrumpe la prueba. En zonas sin ruta comercial registrada no se improvisan viajes.
+
+En los dos encargos de cofres se revisa la mochila al salir del templo y al regresar. Si falta pan o curación, se consulta a Norma o Lily. Usa `--empty` para iniciar con 80 gp y sin consumibles. El scout de Rookgaard carece de maná y solo compra pan y pociones pequeñas de vida. La compra espera a que termine el combate. Si una rata ocupa el paso, el scout puede despejarlo sin perseguirla. Las demás criaturas se evitan o se reportan al agotar los intentos.
+
+Los eventos `NAV` de las rutas de campo guardan posición, destino, casilla, objetos y criaturas visibles. El bot replanifica desde la posición observada y descarta el bloqueo temporal al acabar el tramo. Los eventos `RESTOCK` conservan cada compra. La evidencia queda en `runtime-local/santiago-runner-860/<carpeta>/reports` del laboratorio. Consulta también `saved.tsv` para la persistencia.
+
+[Resultados de encargos y reposición en Astra](docs/QA_ENCARGOS_860.md)
+
 ## Pruebas autónomas de NPC
 
 [Blood Brothers en Astra](docs/QA_BLOOD_CRYSTAL.md) verifica diálogos, inventario y progreso guardado de Mission05. Usa un cliente a la vez con el perfil ligero de 500 MiB libres. Cada ejecución crea seis personajes nuevos de laboratorio.

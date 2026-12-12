@@ -1,0 +1,15 @@
+qaJobs={{name=labBatch.." 1",task=labQuest.slug,run=function()
+  openBag()
+  step("check departure",function()
+    assert(at(labQuest.start) and itemCount(labQuest.item)==0,"unexpected start")
+  end,function() return true end,1)
+  restockCheckpoint(0,true)
+  fieldTravel("reach reward",labQuest.target,nil,1,true)
+  reward(labQuest.target,2473,labQuest.item,labQuest.label)
+  fieldTravel("return to temple",labQuest.start,nil,0,true)
+  restockCheckpoint(0,true)
+  step("check reward at temple",function() end,function()
+    return at(labQuest.start) and itemCount(labQuest.item)==1
+      and not qaPlayer:hasCondition(PlayerStates.Swords)
+  end,360)
+end}}

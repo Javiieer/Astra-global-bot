@@ -8,11 +8,14 @@ function New-CrystalSql($fixture,$batch,[switch]$Merchant) {
     $phase=if ($i -in 1,4) {1} else {2}
     $id=if ($i -eq 6) {8225} else {8453}
     # Only the first merchant scout starts injured and low on mana, away from combat.
-    $hp,$mp=if ($Merchant -and $i -eq 1) {2365,245} else {3065,1010}
+    $hp,$mp,$healthStock,$manaStock,$fishStock=if ($Merchant -and $i -eq 1) {2365,245,1,1,1} else {3065,1010,30,10,2}
     $sql+="INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap,skill_sword,skill_shielding) VALUES ('$batch $i',@a,1,200,129389800,4,$hp,3065,$mp,1010,22,$x,$y,$z,800,115,110); SET @p=LAST_INSERT_ID();"
     $sql+="INSERT INTO player_storage(player_id,``key``,``value``) VALUES (@p,$([int]$fixture.quest),1),(@p,$([int]$fixture.mission),$phase);"
-    $sql+="INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,3,101,2853,1,''),(@p,6,105,3288,1,''),(@p,5,106,3420,1,''),(@p,4,107,3366,1,''),(@p,9,103,3049,1,''),(@p,101,104,7643,30,'');"
-    $sql+="INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,101,108,268,10,''),(@p,101,109,3578,2,'');"
+    $sql+="INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,3,101,2853,1,''),(@p,6,105,3288,1,''),(@p,5,106,3420,1,''),(@p,4,107,3366,1,''),(@p,9,103,3049,1,''),(@p,101,104,7643,$healthStock,'');"
+    $sql+="INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,101,108,268,$manaStock,''),(@p,101,109,3578,$fishStock,'');"
+    if ($Merchant -and $i -eq 1) {
+      $sql+="INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,101,110,3035,10,'');"
+    }
     if ($Merchant) {
       $rank=if ($i -eq 1) {8} else {9}
       $coins=if ($i -eq 3) {6} else {5}

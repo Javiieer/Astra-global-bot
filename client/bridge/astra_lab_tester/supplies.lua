@@ -70,8 +70,12 @@ local function newSupplyTick(knight)
     elseif lowMana and use("mana",268) then
       return true
     end
-    if knight and now>=nextMeal and (hp<maxHp or mp<maxMp) and itemCount(3578)>0 then
-      return use("food",3578)
+    if not knight and not lesson and hp<maxHp and now>=nextMeal and itemCount(3600)>0 then
+      return use("food",3600)
+    end
+    if knight and now>=nextMeal and (hp<maxHp or mp<maxMp) then
+      if itemCount(3578)>0 then return use("food",3578) end
+      if itemCount(3577)>0 then return use("food",3577) end
     end
     return false
   end

@@ -52,7 +52,7 @@ def evaluate(report, steps, saved, scenarios=CASES):
 def summarize(stage, merchant=False):
     paths = list((stage / "reports").glob("*.json"))
     report, steps = {}, []
-    supplies = []
+    extra = {"SUPPLY": [], "NAV": [], "RESTOCK": []}
     if len(paths) == 1:
         report = json.loads(paths[0].read_text("utf-8-sig"))
         log = paths[0].with_suffix(".log")
@@ -63,12 +63,22 @@ def summarize(stage, merchant=False):
                     if marker not in line:
                         continue
                     kind, _, payload = line.split(marker, 1)[1].partition(" ")
-                    if kind in ("STEP", "SUPPLY"):
-                        (steps if kind == "STEP" else supplies).append(json.loads(payload))
+                    if kind == "STEP":
+                        steps.append(json.loads(payload))
+                    elif kind in extra:
+                        extra[kind].append(json.loads(payload))
     saved = stage / "saved.tsv"
     result = evaluate(report, steps, saved.read_text("utf-8-sig").splitlines() if saved.exists() else [],
                       MERCHANT if merchant else CASES)
-    result["supplies"] = supplies
+    result.update(supplies=extra["SUPPLY"], navigation=extra["NAV"], restock=extra["RESTOCK"])
+    if merchant and any(e["label"] == "check supplies before dialogue" for e in steps):
+        purchased = {e["item"] for e in extra["RESTOCK"] if e["status"] == "CONFIRMED"
+                     and e["cash_before"] - e["cash_after"] == e["cost"] and e["case"] == 1
+                     and e["cash_after"] >= 50000 and e["after"] > e["before"] == 0}
+        returned = any(e["case"] == 1 and e["label"] == "return to quest after purchases"
+                       and e["status"] == "PASS" for e in steps)
+        if purchased != {3577, 7643, 268} or not returned:
+            result.update(status="UNVERIFIED", reason=result["reason"] or "restock_incomplete")
     if (stage / "ram-stop.json").exists():
         result.update(status="UNVERIFIED", reason="ram_stop")
     trace = stage / "ram-samples.csv"
