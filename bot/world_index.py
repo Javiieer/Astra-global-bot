@@ -17,7 +17,9 @@ import json
 import os
 import sqlite3
 import struct
-import zlib
+import tempfile
+from . import world_snapshot as snapshot
+from .terrain_lab import read_items, read_region, classify
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -65,8 +67,10 @@ class WorldTile:
     floor: int
     ground_id: Optional[int] = None
     ground_name: Optional[str] = None
+    ground_source: str = 'otbm'
     object_id: Optional[int] = None
     object_name: Optional[str] = None
+    object_source: str = 'otbm'
     client_id: Optional[int] = None
     server_id: Optional[int] = None
     attributes: dict = field(default_factory=dict)
@@ -144,7 +148,10 @@ class OTBMReader:
         self.file_size: int = 0
         self.header: Optional[MapHeader] = None
         self._raw_data: Optional[bytes] = None
-        self._pos = 0
+        self.cache = None
+        root = self.otbm_path.parent
+        self.otb = (root.parent if root.name == "world" else root) / "items/items.otb"
+        self.physics = None
 
     def compute_sha256(self) -> str:
         """Calcula SHA-256 del archivo OTBM."""
@@ -171,8 +178,8 @@ class OTBMReader:
             return self.header
 
         with open(self.otbm_path, "rb") as f:
-            self._raw_data = f.read()
-        self.file_size = len(self._raw_data)
+            self._raw_data = f.read(2000)
+        self.file_size = self.otbm_path.stat().st_size
         self.sha256 = self.compute_sha256()
 
         header = MapHeader()
@@ -206,24 +213,36 @@ class OTBMReader:
 
     def read_tiles_in_sector(
         self, sector_x: int, sector_y: int, z: int, item_catalog: dict[int, str]
-    ) -> tuple[list[WorldTile], int]:
-        """
-        Lee las casillas de un sector (16x16) en un piso dado.
-        Retorna (tiles, errores).
-        """
-        tiles: list[WorldTile] = []
-        errors: list[str] = []
-
-        # TODO: Implementar lectura real de nodos de tile del OTBM
-        # El formato OTBM es complejo y requiere parseo de nodos comprimidos.
-        # Por ahora, registrar que el sector no se pudo procesar completamente
-        # y devolver lista vacía con error registrado.
-        errors.append(
-            f"Sector ({sector_x},{sector_y},z{z}): OTBM node parsing no implementado; "
-            f"requiere lector de nodo binario verificado"
-        )
-
-        return tiles, errors
+    ) -> tuple[list[WorldTile], list[str]]:
+        """Read a single sector, optionally from an already verified snapshot."""
+        if self.physics is None:
+            self.physics = read_items(self.otb, self.otb.with_suffix(".xml"))
+        if self.cache is not None:
+            records = snapshot.sector(self.cache, sector_x, sector_y, z)
+        else:
+            x, y = sector_x * 16, sector_y * 16
+            records = {}
+            for pos, tile in read_region(self.otbm_path, (x,y,x+15,y+15), {z}).items():
+                classify(tile, self.physics)
+                records[pos] = dict(ids=tile.ids, terrain=tile.terrain, flags=tile.flags,
+                                    house=True if tile.house else None, incomplete=tile.unresolved)
+        tiles = []
+        for pos, record in records.items():
+            terrain, ids = record["terrain"], record["ids"]
+            ground = next((i for i in ids if i in self.physics and self.physics[i].ground), None)
+            obj = next((i for i in ids if i != ground), None)
+            conditional = (record["house"] is not None or bool(record.get("attributes"))
+                           or terrain in {"door", "floor_change", "teleport", "hazard", "restricted"})
+            def name(i):
+                return self.physics[i].name if i in self.physics else item_catalog.get(i)
+            tiles.append(WorldTile(
+                *pos, floor=z, ground_id=ground, ground_name=name(ground),
+                object_id=obj, object_name=name(obj), attributes=record,
+                is_ground_present=ground is not None, is_blocked=terrain=="solid",
+                is_conditional=conditional, is_walkable_candidate=terrain=="ground" and not conditional,
+                unresolved=terrain=="unknown",
+                entry_hash=hashlib.sha256(json.dumps([pos,record],sort_keys=True).encode()).hexdigest()))
+        return tiles, []
 
 
 class WorldIndexer:
@@ -253,7 +272,8 @@ class WorldIndexer:
         self.stats = IndexStats()
 
         self._conn: Optional[sqlite3.Connection] = None
-        self._reader: Optional[OTBMReader] = None
+        self._reader = OTBMReader(self.otbm_path)
+        self._reader.otb = self.items_otb_path
 
     def open_db(self) -> None:
         """Abre la base de datos SQLite y aplica el esquema."""
@@ -426,6 +446,7 @@ class WorldIndexer:
             ("house_xml", str(self.house_xml_path)),
             ("item_ids_tsv", str(self.item_ids_tsv_path)),
             ("items_otb", str(self.items_otb_path)),
+            ("items_xml", str(self.items_otb_path.with_suffix(".xml"))),
         ]
 
         for source_name, source_path in files_to_hash:
@@ -535,7 +556,7 @@ class WorldIndexer:
             (z, sector_x, sector_y, tiles_indexed, tiles_total,
              ground_tiles, object_tiles, blocked_tiles,
              conditional_tiles, unresolved_tiles)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 z, sector_x, sector_y, tiles_indexed, tiles_total,
@@ -640,8 +661,8 @@ class WorldIndexer:
 
     def index_all_sectors(
         self, z_range: tuple[int, int] = (0, 15),
-        x_range: tuple[int, int] = (0, 63),  # 0..63 sectores (0..1023 en X)
-        y_range: tuple[int, int] = (0, 63),  # 0..63 sectores (0..1023 en Y)
+        x_range: tuple[int, int] = (0, 4095),
+        y_range: tuple[int, int] = (0, 4095),
         tile_batch_size: int = 1000,
     ) -> IndexStats:
         """Indexa todos los sectores en el rango dado."""
@@ -662,19 +683,25 @@ class WorldIndexer:
         total_stats.houses_indexed = self.stats.houses_indexed
         total_stats.errors = list(self.stats.errors)
 
-        for z in range(z_range[0], z_range[1] + 1):
-            for sx in range(x_range[0], x_range[1] + 1):
-                for sy in range(y_range[0], y_range[1] + 1):
-                    sector_stats = self.index_sector(sx, sy, z, tile_batch_size)
-                    total_stats.tiles_indexed += sector_stats.tiles_indexed
-                    total_stats.tiles_total += sector_stats.tiles_total
-                    total_stats.ground_tiles += sector_stats.ground_tiles
-                    total_stats.object_tiles += sector_stats.object_tiles
-                    total_stats.blocked_tiles += sector_stats.blocked_tiles
-                    total_stats.conditional_tiles += sector_stats.conditional_tiles
-                    total_stats.unresolved_tiles += sector_stats.unresolved_tiles
-                    total_stats.sectors_processed += sector_stats.sectors_processed
-                    total_stats.errors.extend(sector_stats.errors)
+        # Legacy row export. Enumerate only occupied sectors, without rescanning the map.
+        paths = (self.otbm_path, self.items_otb_path, self.items_otb_path.with_suffix(".xml"),
+                 self.spawn_xml_path, self.house_xml_path)
+        with tempfile.TemporaryDirectory() as folder:
+            cache = sqlite3.connect(Path(folder)/"sectors.sqlite")
+            try:
+                snapshot.populate(cache, paths, snapshot.hashes(paths))
+                self._reader.cache = cache
+                query = ("SELECT z,sx,sy FROM sectors WHERE z BETWEEN ? AND ? "
+                         "AND sx BETWEEN ? AND ? AND sy BETWEEN ? AND ?")
+                for z, sx, sy in cache.execute(query, (*z_range, *x_range, *y_range)):
+                    stats = self.index_sector(sx, sy, z, tile_batch_size)
+                    for key in ("tiles_indexed","tiles_total","ground_tiles","object_tiles",
+                                "blocked_tiles","conditional_tiles","unresolved_tiles","sectors_processed"):
+                        setattr(total_stats, key, getattr(total_stats,key) + getattr(stats,key))
+                    total_stats.errors.extend(stats.errors)
+            finally:
+                self._reader.cache = None
+                cache.close()
 
         # Almacenar metadatos finales
         self.store_meta("otbm_path", str(self.otbm_path))
@@ -698,7 +725,6 @@ def create_indexer(
     db_path: str | Path,
 ) -> WorldIndexer:
     """Crea un indexador del mundo."""
-    reader = OTBMReader(otbm_path)
     return WorldIndexer(
         otbm_path=otbm_path,
         spawn_xml_path=spawn_xml_path,

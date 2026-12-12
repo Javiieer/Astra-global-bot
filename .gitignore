@@ -55,3 +55,6 @@ data/
 *.sqlite-wal
 *.sqlite-shm
 *.password.local
+*.dpapi
+.env.*
+!.env.example

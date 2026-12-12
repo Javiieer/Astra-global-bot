@@ -4,6 +4,14 @@ Base operativa local de QA para Global 8.60. El guion inicial completó la ruta 
 
 [Manual de trabajo y registro de incidencias](docs/GLOBAL_BOT_LAB_WORKBENCH.md)
 
+## Panel y conexión de NVIDIA
+
+En la PC del laboratorio abre [Centro de pruebas](http://127.0.0.1:5173/), entra en **NVIDIA**, pega la clave de [NVIDIA Build](https://build.nvidia.com/) y elige **Comprobar y guardar**. El backend envía una petición breve a Nemotron 3 Super. Solo reemplaza la clave si el modelo responde con texto. La operación puede consumir cuota. El estado verificado indica la última respuesta correcta en ese proceso. Tras reiniciar, pulsa **Comprobar** para validar de nuevo.
+
+La clave queda cifrada con DPAPI en `%LOCALAPPDATA%\AstraGlobalBot\nvidia.dpapi`, vinculada al usuario de Windows. No se necesita archivo .env, variable VITE ni clave en el código. **Eliminar** borra la copia local. La revocación se gestiona en NVIDIA. La conexión queda disponible para el motor Python mediante `bot.nvidia.complete`. El panel todavía no ejecuta misiones a partir de texto libre.
+
+El resumen consulta memoria, posición e historial sin cargar la escena ni transmitir video. **Historial** presenta los últimos 50 informes del laboratorio. El acceso privado por /panel/ sigue siendo de consulta. Para arrancar localmente usa `python -B -m bot.server` desde la raíz y `npm run dev` desde panel en otra terminal. Si el backend anterior sigue abierto, Vite habilita las dos rutas nuevas con un proceso temporal local hasta cerrar el panel. Al reiniciar ambos servicios con el código nuevo, el backend las atiende directamente.
+
 ## Encargar una quest en Astra
 
 Abre **Encargar quest.cmd**, escribe el nombre y pulsa Enter. Se usa el laboratorio local, un cliente por turno y el límite de 500 MiB libres. El selector reconoce nombres con o sin «Quest», sin distinguir mayúsculas. Un título desconocido muestra coincidencias y referencias antes de salir. Para consultar la ruta sin conectar usa `--plan`.

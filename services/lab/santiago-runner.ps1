@@ -591,7 +591,7 @@ try {
     if ($ContinuousScout) {
       $live = & (Join-Path $stage 'run.ps1') -ClientCopy $client -Suite $suite -Routes $routes -Account 'astra-santiago-qa' -PasswordFile $cred -Case $caseName
       $statusFile=Join-Path $parent 'continuous-session.json'
-      $session=[ordered]@{run=$live.Run;pid=$live.ProcessId;stage=$stage;log=$live.Log;map='E28ACA8065B44D8910C9FB20790D2EF5B54590C1AB2CD1985A576967A3DBFC4A';stop_ram_mib=$stopAt}
+      $session=[ordered]@{run=$live.Run;scout=$scoutName;pid=$live.ProcessId;stage=$stage;log=$live.Log;map='E28ACA8065B44D8910C9FB20790D2EF5B54590C1AB2CD1985A576967A3DBFC4A';stop_ram_mib=$stopAt}
       $session | ConvertTo-Json | Set-Content -LiteralPath $statusFile -Encoding utf8
       do {
         & python -B -m bot.scout_continuous_journal $statusFile

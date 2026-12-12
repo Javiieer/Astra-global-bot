@@ -38,6 +38,11 @@ def main():
         conn.executemany("INSERT OR IGNORE INTO observations VALUES (?,?,?,?)",
                          ((run,i,p["event"],json.dumps(p)) for i,p in enumerate(pts)))
         counts=dict(conn.execute("SELECT kind,count(*) FROM observations WHERE run=? GROUP BY kind",(run,)))
+    if args.stopped and s.get("map"):
+        from contextlib import closing
+        from bot.world_memory import open_memory, import_session
+        with closing(open_memory()) as memory:
+            import_session(memory,args.session)
     doc=Path("docs/BITACORA_GLOBAL_860.md")
     user=doc.read_text(encoding="utf-8")
     if user.count(START)!=1 or user.count(END)!=1: raise SystemExit("Journal markers changed")

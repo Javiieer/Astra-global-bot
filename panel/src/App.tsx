@@ -1,220 +1,86 @@
-import { AstraScene } from './AstraScene'
-import { QuestCatalog } from './QuestCatalog'
-import { useCallback, useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
+import {QuestCatalog} from './QuestCatalog'
+import {Nvidia} from './Nvidia'
+import type {SupervisorStatus} from './launcher'
 import './field-console.css'
-import './astra-viewer.css'
-import { type SupervisorStatus } from './launcher'
 
-const prefix = import.meta.env.BASE_URL === '/panel/' ? '/panel' : ''
-const API_BASE = prefix + '/api'
-const SUPERVISOR_BASE = prefix + '/supervisor'
-
-interface LabServiceRow {
-  name: string
-  port: number
-  listening: boolean
-  label: string
-}
-
-interface TelemetryView {
-  x: number | null
-  y: number | null
-  z: number | null        // z es el piso
-  floor: number | null
-  stale: boolean
-  updated_at: number | null
-  status: 'sin_datos' | 'activa' | 'desactualizada'
-}
-
-export default function App() {
-  const [telemetry, setTelemetry] = useState<TelemetryView>({
-    x: null,
-    y: null,
-    z: null,
-    floor: null,
-    stale: true,
-    updated_at: null,
-    status: 'sin_datos',
-  })
-
-  // Estado del laboratorio (supervisor Python -> servicios del lab)
-  const [labStatus, setLabStatus] = useState<SupervisorStatus | null>(null)
-  const [labMessage, setLabMessage] = useState<string | null>(null)
-
-  const serviceRows = useCallback((): LabServiceRow[] => {
-    if (!labStatus) return []
-    const labels: Record<string, string> = {
-      mariadb: 'MariaDB (3307)',
-      tfs_login: 'TFS login (7171)',
-      tfs_game: 'TFS game (7172)',
-      bot_api: 'Bot API (8091)',
-      panel: 'Panel (5173)',
-      lab_supervisor: 'Supervisor (8092)',
-    }
-    return Object.entries(labStatus.services).map(([name, s]) => ({
-      name,
-      port: s.port,
-      listening: s.listening,
-      label: labels[name] ?? name,
-    }))
-  }, [labStatus])
-
-  const fetchLabStatus = useCallback(async () => {
-    try {
-      const controller = new AbortController()
-      const timeout = setTimeout(() => controller.abort(), 3000)
-      const res = await fetch(`${SUPERVISOR_BASE}/status`, { signal: controller.signal })
-      clearTimeout(timeout)
-      if (!res.ok) {
-        setLabStatus(null)
-        setLabMessage(`Supervisor HTTP ${res.status}`)
-        return
+const prefix=import.meta.env.BASE_URL==='/panel/'?'/panel':''
+const local=!prefix && ['127.0.0.1','localhost'].includes(location.hostname) && location.port==='5173'
+type Position={character:string;x:number;y:number;z:number;stale:boolean;updated_at:number}
+type Report={run:string;task:string;status:string;when:number;step:string;count:number;position:string}
+type Summary={memory:{total:number;free:number}|null;reports:Report[]}
+const tasks:Record<string,string>={'door-probe':'Puerta de Xodet','student-book':'Student Book','combat-knife':'Combat Knife','black-bert':'Black Bert','santiago-pilot.lua':'Piloto de Astra'}
+const labels:Record<string,string>={mariadb:'MariaDB',tfs_login:'Acceso TFS',tfs_game:'Mundo TFS',bot_api:'Motor del bot',panel:'Panel React',lab_supervisor:'Supervisor'}
+const date=(s:number)=>new Date(s*1000).toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})
+function useFeed<T>(url:string,delay:number){
+  const [data,set]=useState<T|null>(null)
+  useEffect(()=>{
+    let timer:number,closed=false
+    async function refresh(){
+      if(!document.hidden){
+        try{
+          const res=await fetch(prefix+url,{cache:'no-store',signal:AbortSignal.timeout(4200)})
+          if(!res.ok)throw Error()
+          const value=await res.json()
+          if(!closed)set(value)
+        }catch{if(!closed)set(null)}
       }
-      const data = await res.json()
-      setLabStatus(data)
-      setLabMessage(null)
-    } catch {
-      setLabStatus(null)
-      setLabMessage('Supervisor no disponible (loopback 8092)')
+      if(!closed)timer=window.setTimeout(refresh,delay)
     }
-  }, [])
-
-  useEffect(() => {
-    let stopped = false
-    let lastReply = -Infinity
-    let timer: ReturnType<typeof setTimeout> | undefined
-    let request: AbortController | undefined
-
-    async function pollTelemetry() {
-      request = new AbortController()
-      const timeout = setTimeout(() => request?.abort(), 2500)
-      try {
-        const res = await fetch(`${API_BASE}/bot/position`, {
-          signal: request.signal,
-          cache: 'no-store',
-        })
-        if (!res.ok) throw new Error('Telemetry request failed')
-        const { position: pos } = await res.json()
-        if (stopped) return
-        lastReply = performance.now()
-        if (!pos) {
-          setTelemetry(prev => ({ ...prev, status: prev.updated_at === null ? 'sin_datos' : 'desactualizada', stale: true }))
-          return
-        }
-        const isStale = pos.stale === true
-        setTelemetry({
-          x: pos.x ?? null,
-          y: pos.y ?? null,
-          z: pos.z ?? null,
-          floor: pos.floor ?? null,
-          stale: isStale,
-          updated_at: pos.updated_at ?? null,
-          status: isStale ? 'desactualizada' : 'activa',
-        })
-      } catch {
-        // A missed mobile request does not mean Astra has logged out.
-        if (!stopped && performance.now() - lastReply >= 5000) {
-          setTelemetry(prev => ({ ...prev, status: prev.updated_at === null ? 'sin_datos' : 'desactualizada', stale: true }))
-        }
-      } finally {
-        clearTimeout(timeout)
-        if (!stopped) timer = setTimeout(pollTelemetry, 1000)
-      }
-    }
-    void pollTelemetry()
-    return () => {
-      stopped = true
-      clearTimeout(timer)
-      request?.abort()
-    }
-  }, [])
-
-  useEffect(() => {
-    void fetchLabStatus()
-    const labTimer = setInterval(fetchLabStatus, 5000)
-    return () => clearInterval(labTimer)
-  }, [fetchLabStatus])
-
-  const connected = telemetry.status === 'activa'
-  const time = telemetry.updated_at === null ? '—' : new Date(telemetry.updated_at * 1000).toLocaleTimeString('es-MX')
-
-  return (
-    <main className="field-console">
-      <header className="console-header">
-        <div className="console-brand">
-          <div className="crest" aria-hidden="true">A</div>
-          <div><span className="eyebrow">LABORATORIO LOCAL · PROTOCOLO 8.60</span><h1>Astra Global Bot</h1></div>
-        </div>
-        <div className="header-flags">
-          <span className="badge">TestQA · Solo lectura</span>
-        </div>
-      </header>
-      <div className="console-layout">
-        <AstraScene connected={connected} />
-        <aside className="console-side" aria-label="Telemetría y servicios">
-                    <section className="console-card side-card telemetry-card" aria-labelledby="telemetry-title">
-            <span className="eyebrow">POSICIÓN REAL DE ASTRA</span>
-            <h2 id="telemetry-title">Telemetría del cliente</h2>
-            <span className={`badge telemetry-${telemetry.status}`}>
-              {telemetry.status === 'activa' ? 'Conectado' : telemetry.status === 'desactualizada' ? 'Desactualizada' : 'Sin datos'}
-            </span>
-            <div className="telemetry-position">{telemetry.x === null || telemetry.y === null || telemetry.z === null
-              ? '— / — / —' : `${telemetry.x} / ${telemetry.y} / ${telemetry.z}`}</div>
-            <div className="muted">X / Y / Z · Último pulso: {time}</div>
-            <p className="telemetry-note">Conectado indica que Astra envió un pulso reciente desde el laboratorio.</p>
-          </section>
-
-          <QuestCatalog />
-          <section className="console-card side-card lab-control-card" aria-labelledby="lab-control-title">
-            <span className="eyebrow">CONTROL DEL LABORATORIO</span>
-            <h2 id="lab-control-title">Servicios del lab</h2>
-            {labStatus ? (
-              <>
-                <div className="lab-ram">
-                  <span className="detail-label">RAM libre</span>
-                  <span className={`ram-${labStatus.ram_ok ? 'ok' : 'low'}`}>
-                    {labStatus.ram_free_mb} MB {labStatus.ram_ok ? '✓' : '✗ (mínimo 1024 MB)'}
-                  </span>
-                </div>
-                <div className="lab-services">
-                  {serviceRows().map((row) => (
-                    <div key={row.name} className="lab-service-row">
-                      <span className="lab-service-name">{row.label}</span>
-                      <span className={`lab-service-dot ${row.listening ? 'up' : 'down'}`} aria-hidden="true">•</span>
-                      <span className="lab-service-status">{row.listening ? 'Listo' : 'Caído'}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="lab-actions">
-                  <span className="lab-action-disabled">
-                    Modo de observación · Solo lectura
-                  </span>
-                  <p className="lab-note">
-                    Este panel no permite iniciar ni detener servicios. Use
-                    lab_server.py directamente para administrar el laboratorio.
-                  </p>
-                </div>
-                {labMessage && <p className="lab-note">{labMessage}</p>}
-                <p className="lab-note">
-                  Para ver la escena en directo se requiere una sesión
-                  del personaje QA verificada en AstraClient.
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="lab-services">
-                  <span className="lab-service-status">Supervisor no disponible</span>
-                </div>
-                <p className="lab-note">
-                  Inicie el supervisor Python (lab_server.py) en el puerto 8092
-                  para administrar servicios. Este panel solo consulta estado.
-                </p>
-              </>
-            )}
-          </section>
-        </aside>
-      </div>
-      <footer className="console-footer"><span>Astra 8.60 · Laboratorio local</span><span>Vista de solo lectura</span></footer>
-    </main>
-  )
+    void refresh()
+    return ()=>{closed=true;clearTimeout(timer)}
+  },[url,delay])
+  return data
+}
+function History({reports,full}:{reports?:Report[];full:boolean}){
+  const [filter,select]=useState('')
+  const rows=reports?.filter(r=>!filter||r.status===filter).slice(0,full?50:5)
+  return <section className="card history">
+    <div className="line"><h2>{full?'Historial de pruebas':'Pruebas recientes'}</h2>
+    <select aria-label="Filtrar resultados" value={filter} onChange={e=>select(e.target.value)}><option value="">Todos</option><option value="PASS">Correctas</option><option value="FAIL">Fallidas</option></select></div>
+    {!reports?<p>Los informes locales no están disponibles.</p>:!rows?.length?<p>Sin informes para esta selección.</p>:rows.map(r=>
+      <details key={r.run}><summary><span className={'signal '+(r.status==='PASS'?'ok':r.status==='FAIL'?'bad':'')}>●</span>
+      <b>{tasks[r.task]||r.task}</b><time>{date(r.when)}</time><span className={'chip '+(r.status==='PASS'?'ok':r.status==='FAIL'?'bad':'')}>{r.status==='PASS'?'Correcta':r.status==='FAIL'?'Fallida':r.status}</span></summary>
+      <p>{r.count} casos · Primer caso {r.step||'sin paso registrado'} {r.position&&' · '+r.position}</p><code>{r.run}</code></details>)}
+    <small>Últimos 50 informes locales. Un fallo de prueba puede deberse al entorno o al scout.</small>
+  </section>
+}
+export default function App(){
+  const [tab,open]=useState('Resumen')
+  const info=useFeed<Summary>('/api/bot/overview',15000)
+  const lab=useFeed<SupervisorStatus>('/supervisor/status',30000)
+  const pos=useFeed<{position?:Position}>('/api/bot/position',6500)?.position
+  const free=info?.memory?.free??lab?.ram_free_mb
+  const reports=info?.reports
+  const online=pos&&!pos.stale
+  const tabs=['Resumen','Misiones','Historial',...(local?['NVIDIA']:[])]
+  const summary=tab==='Resumen'
+  return <><header><div className="wrap top">
+    <div className="brand"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M22 1 42 40 22 30 2 40Zm0 13-8 17 8-5 8 5Z" fillRule="evenodd"/><circle cx="22" cy="22" r="2" fill="currentColor"/></svg>Astra <span>Global Bot</span></div>
+    <nav>{tabs.map(t=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>open(t)}>{t}</button>)}</nav>
+    <span className="meta">{local?'QA LOCAL':'CONSULTA'} · 8.60</span>
+  </div></header>
+  <main className="wrap">
+    <div className="title"><div><span className="kicker">Mateuz TFS 1.8 &nbsp; / &nbsp; Global 8.60</span><h1>{summary?'Centro de pruebas':tab==='NVIDIA'?'Conexión de IA':tab}</h1></div>
+    <span className={'chip '+(info?'ok':'')}>● &nbsp;{info?'Motor disponible':'Sin enlace al motor'}</span></div>
+    <div className={summary?'grid':'single'}>
+      {summary&&<section className="card scout">
+        <svg className="map" viewBox="0 0 360 230" aria-hidden="true">
+          {Array.from({length:22},(_,i)=><path key={i} transform={'translate('+i*9+' '+i*2+')'} d="M-40 240 Q-12 140 98 151 C216 158 95 39 197 30 S270 1 306 -70"/>)}
+          <g transform="translate(236 110) rotate(22)"><circle r="70"/><circle r="55"/><circle r="63" strokeDasharray="1 5"/><path d="M-90 0H90M0-90V90M-34-34 34 34M-34 34 34-34"/><path fill="#48d9bc" d="M0-58 13 0 0-8-13 0Z"/><path fill="#163936" d="M0 58 13 0 0 8-13 0Z"/></g>
+        </svg>
+        <span className="kicker">Explorador</span><h2>{pos?.character||'Sin scout conectado'}</h2>
+        <p>{pos?(online?'Posición recibida':'Última posición guardada')+' · '+date(pos.updated_at):'Esperando telemetría de Astra'}</p>
+        <div className="coords">{(['x','y','z'] as const).map(k=><span key={k}>{k.toUpperCase()} <b>{pos?.[k]??'—'}</b></span>)}</div>
+      </section>}
+      {local&&<div className="provider" hidden={!summary&&tab!=='NVIDIA'}><Nvidia/></div>}
+      {summary&&<section className="card ram"><div className="line"><h2>Memoria libre</h2><strong className={free!=null&&free<500?'bad':''}>{free==null?'—':free.toLocaleString('es-MX')+' MiB'}</strong></div>
+        {info?.memory&&<progress aria-label="Memoria disponible" value={info.memory.free} max={info.memory.total}/>}
+        <small>Perfil ligero · Corte a 500 MiB libres</small></section>}
+      {(summary||tab==='Historial')&&<History reports={reports} full={!summary}/>}
+      {summary&&<section className="card services"><h2>Servicios del laboratorio</h2>
+        {lab?.services?Object.entries(lab.services).map(([key,s])=><div className="line service" key={key}><span>{labels[key]||key} <code>{s.port}</code></span><span className={s.listening?'ok':''}>{s.listening?'En línea':'Inactivo'}</span></div>):<p>Supervisor sin conexión. No hay datos de los puertos del laboratorio.</p>}</section>}
+      {tab==='Misiones'&&<QuestCatalog/>}
+    </div>
+  </main></>
 }

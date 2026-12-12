@@ -1,10 +1,12 @@
 """Allowlisted, loopback-only gateway for the private React dashboard."""
 import http.client
+import json
 import re
 import sys
 from pathlib import Path
 
 from bot.quest_mobile import Handler as ReadOnlyHandler, Server
+from bot.dashboard import overview
 
 PORT = 8094
 MAX_BYTES = 2 * 1024 * 1024
@@ -40,6 +42,9 @@ class Gateway(ReadOnlyHandler):
     def do_GET(self):
         route = self.path.removeprefix("/panel/") if self.path.startswith("/panel/") else self.path.lstrip("/")
         route = "/" + route
+        if route == "/api/bot/overview":
+            self.reply(200, json.dumps(overview()).encode("utf-8"), "application/json")
+            return
         if route in READS:
             port, path = READS[route]
             conn = http.client.HTTPConnection("127.0.0.1", port, timeout=1.5)

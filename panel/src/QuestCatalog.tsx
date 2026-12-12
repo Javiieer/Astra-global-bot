@@ -24,7 +24,7 @@ export function QuestCatalog() {
     let current: AbortController | null = null
     let mounted = true
     async function refresh() {
-      if (current || !mounted) return
+      if (current || !mounted || document.hidden) return
       const request = new AbortController()
       current = request
       const timeout = setTimeout(() => request.abort(), 4000)
@@ -43,7 +43,7 @@ export function QuestCatalog() {
       }
     }
     void refresh()
-    const interval = setInterval(refresh, 5000)
+    const interval = setInterval(refresh, 30000)
     return () => { mounted = false; clearInterval(interval); current?.abort() }
   }, [])
   const [wikiFilter, setWikiFilter] = useState('')

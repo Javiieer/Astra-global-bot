@@ -23,7 +23,10 @@ for slug in REWARDS:
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    if "--offline" in sys.argv[1:]:
+        from bot.quest_planner import main as offline
+        return offline([arg for arg in sys.argv[1:] if arg != "--offline"])
+    parser = argparse.ArgumentParser(epilog="Use --offline --help for the local planner (never launches Astra).")
     parser.add_argument("name", nargs="?")
     parser.add_argument("--plan", action="store_true", help="Generar y comprobar el plan sin entrar")
     parser.add_argument("--visible", action="store_true")

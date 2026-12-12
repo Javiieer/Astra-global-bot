@@ -22,7 +22,7 @@ import sys
 import threading
 import time
 import uuid
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from typing import Any, Optional
 from urllib.parse import parse_qs
 
@@ -34,6 +34,7 @@ if REPO_ROOT not in sys.path:
 from bot.astra_interface import ActionMode, SimulatedAdapter
 from bot.engine import BotEngine
 from bot.quest_catalog import public_catalog
+from bot import nvidia, dashboard
 
 
 HOST = "127.0.0.1"
@@ -477,6 +478,7 @@ class BotHandler(BaseHTTPRequestHandler):
         body = json.dumps(data).encode("utf-8")
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -491,7 +493,11 @@ class BotHandler(BaseHTTPRequestHandler):
     # ----- GET -----
 
     def do_GET(self) -> None:  # noqa: N802
-        if self.path == "/api/bot/state":
+        if self.path == "/api/bot/nvidia":
+            self._send_json(200, nvidia.status())
+        elif self.path == "/api/bot/overview":
+            self._send_json(200, dashboard.overview())
+        elif self.path == "/api/bot/state":
             self._send_json(200, backend.get_state())
         elif self.path == "/api/bot/position":
             self._send_json(200, backend.get_position())
@@ -514,6 +520,19 @@ class BotHandler(BaseHTTPRequestHandler):
     # ----- POST -----
 
     def do_POST(self) -> None:  # noqa: N802
+        if self.path == "/api/bot/nvidia":
+            if (self.client_address[0] != HOST or
+                    self.headers.get("Origin") not in {"http://127.0.0.1:5173", "http://localhost:5173"} or
+                    self.headers.get("X-Astra-Local") != "1" or
+                    self.headers.get_content_type() != "application/json"):
+                return self._send_json(403, {"error": "local"})
+            try:
+                if not 0 < int(self.headers.get("Content-Length", 0)) <= 8192:
+                    raise ValueError
+                body = self._read_body()
+            except (ValueError, RecursionError):
+                return self._send_json(400, {"error": "format"})
+            return self._send_json(*nvidia.configure(body))
         if self.path == "/api/bot/quests":
             self._send_json(405, {"error": "read_only"})
             return
@@ -562,7 +581,7 @@ class BotHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    server = HTTPServer((HOST, PORT), BotHandler)
+    server = ThreadingHTTPServer((HOST, PORT), BotHandler)
     print(f"[astra-bot-backend] escuchando en http://{HOST}:{PORT} (loopback, SIMULATED + LIVE QA acotado)")
     try:
         server.serve_forever()
