@@ -1,6 +1,6 @@
 # Global Bot Lab
 
-Base operativa local de QA para Global 8.60. El bot ya confirma movimiento y ha tomado un desvío sin IA; la misión de Santiago aún no está verificada de principio a fin. El servidor público y Sentinel no se modifican.
+Base operativa local de QA para Global 8.60. El guion inicial completó la ruta de playa a Rookgaard en Astra. La variante modular se verificó en dos tramos con el mismo scout. El servidor público y Sentinel no se modifican.
 
 [Manual de trabajo y registro de incidencias](docs/GLOBAL_BOT_LAB_WORKBENCH.md)
 
@@ -27,6 +27,19 @@ Base operativa local de QA para Global 8.60. El bot ya confirma movimiento y ha 
 
 ## Arranque y pruebas
 
-Sigue el [manual operativo](docs/GLOBAL_BOT_LAB_WORKBENCH.md). La primera comprobación no lanza el juego. Los cambios se quedan locales hasta que Javier los revise en GitHub Desktop.
+Sigue el [manual operativo](docs/GLOBAL_BOT_LAB_WORKBENCH.md). La primera comprobación no lanza el juego.
+
+La evidencia completa del tutorial, las huellas verificadas de Astra, el comando reproducible y los resultados están en [QA de The Beginning en Astra](docs/QA_ROOKGAARD_FULL_TUTORIAL_2026-12-12.md).
 
 El banco de trabajo y el lanzador local del laboratorio permiten iniciar servicios con un mínimo de **500 MiB de RAM física disponible**. Los recorridos ligeros compatibles con Astra también usan ese umbral y se detienen si la memoria libre cae por debajo; los recorridos normales de Santiago conservan sus requisitos más altos.
+
+
+## Scout autónomo en Astra para equipos de 8 GB
+
+Con MariaDB y Mateuz del laboratorio encendidos, abre **Tutorial QA.cmd** en la raíz del proyecto. Crea un personaje nuevo por ejecución y conserva los anteriores. Usa una instancia a 800 × 480 y 10 FPS, sin necesitar el panel, Ollama ni un segundo cliente. El mínimo de 500 MiB es la memoria física libre del sistema.
+
+El módulo temporal **astra_lab_tester** inicia la rutina de playa. El lanzador reutiliza los archivos de Tester-Bot-TFS-1.8, comprueba las huellas, activa el perfil ligero en la copia de Astra QA y restaura el cliente al cerrar. El acceso al juego sigue usando el enlace temporal del lanzador con client_entergame. Durante la partida, Ctrl+Shift+F12 solicita la parada del scout. El control de salud interrumpe la rutina por debajo de 100 HP.
+
+Busca **tutorial-summary.json** en la carpeta de ejecución indicada en la consola. Incluye controles pendientes por NPC, el último paso y, ante un fallo, la evidencia disponible del terreno y del intento. UNVERIFIED requiere revisión. Los datos brutos se guardan junto al resumen en reports. Si falla antes del lanzamiento, consulta el mensaje de la comprobación previa.
+
+Este modo cubre The Beginning. LiveAdapter para TestQA y los recorridos de entrenamiento en la villa siguen siendo independientes.

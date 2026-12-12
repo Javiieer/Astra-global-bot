@@ -9,20 +9,32 @@ def main():
     d=Path(sys.argv[1])/"data"
     routes=json.loads(Path(sys.argv[2]).read_text(encoding="utf-8-sig"))["routes"]
     items=read_items(d/"items/items.otb",d/"items/items.xml")
-    tiles=read_region(d/"world/OTMap-ClientID.otbm",(32022,32239,32104,32299),[5,6,7,8,9])
+    phase=sys.argv[3] if len(sys.argv)==4 else "start"
+    full=phase=="full"
+    after_cart=phase=="after-cart"
+    if phase not in {"full","start","after-cart"}:
+        raise SystemExit("Unknown tutorial phase")
+    tiles=read_region(d/"world/OTMap-ClientID.otbm",
+                      (31967,32239,32117,32299) if full else (32022,32239,32104,32299),
+                      [5,6,7,8,9])
     for tile in tiles.values():
         classify(tile,items)
     output=["local beginningRoutes = {"]
-    after_cart=len(sys.argv)==4 and sys.argv[3]=="after-cart"
     partial=None
-    for key,spec in list(routes.items())[3:]:
+    selected=list(routes.items()) if full else list(routes.items())[3:]
+    for index,(key,spec) in enumerate(selected):
         a,b=tuple(spec["start"]),tuple(spec["end"])
         if key=="cockroachCellar": a,b=(32034,32273,6),(32034,32278,8)
         if key=="toCockroachTrapdoor": a=(32034,32278,8)
         if key=="fromCockroachTrapdoor": b=(32038,32273,8)
         if key=="cellarToSantiago": a,b=(32038,32274,7),(32034,32273,6)
         if key=="santiagoToZirella": a=(32034,32273,6)
-        avoid={(32031,32271,6),(32032,32274,6),(32033,32273,6),(32059,32270,7),(32082,32267,7)}
+        avoid=set()
+        if index >= (3 if full else 0):
+            avoid={(32031,32271,6),(32032,32274,6),(32033,32273,6),(32059,32270,7),(32082,32267,7)}
+        if key in {"coatChest", "coatToSantiago"}:
+            # Astra hit the south-west archway tile from this angle; approach via its east side.
+            avoid.add((32034,32275,6))
         if key=="cartToZirella":
             if after_cart: a=(32060,32271,7)
             avoid.add((32060,32270,7))

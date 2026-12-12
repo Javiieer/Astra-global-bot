@@ -1,0 +1,10 @@
+Module
+  name: astra_lab_tester
+  description: Local Mateuz 8.60 QA scout
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1205
+  dependencies: [ corelib, client_entergame, game_interface ]
+  scripts: [ tester ]
+  @onLoad: init()
+  @onUnload: terminate()
