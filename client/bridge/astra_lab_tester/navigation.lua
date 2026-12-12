@@ -37,6 +37,7 @@ end
 local function fieldTravel(label,target,npc,radius,clearRats)
   local path,goal,avoid,tries,replans,waiting,opened=nil,nil,{},0,0,0,{}
   local combatTicks=0
+  local doorPhases={}
   local function log(mode,here,via)
     local objects,creatures={},{}
     local observed=via and g_map.getTile(fieldPos(via))
@@ -125,6 +126,50 @@ local function fieldTravel(label,target,npc,radius,clearRats)
       end
     end
     if tries>=5 then
+      -- Mateuz registers both members of each door family in doors.lua.
+      -- If movement into a visible door is rejected, exercise that server
+      -- action and confirm the sprite transition before retrying the route.
+      if tile and labDoorToggle then
+        local doorId
+        for _,item in ipairs(tile:getItems()) do
+          if labDoorToggle[item:getId()] then doorId=item:getId(); break end
+        end
+        if doorId then
+          local state=doorPhases[edge.via]
+          if not state then
+            doorPhases[edge.via]={phase="first",expected=labDoorToggle[doorId],
+              reopen=labDoorOpen[doorId] == true}
+            emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
+              item=doorId,action="use_door_action",expected=labDoorToggle[doorId]})
+            g_game.use(mapItem(via,doorId))
+            tries=0
+            return false
+          elseif state.phase=="first" and doorId==state.expected and state.reopen then
+            state.phase="second"
+            state.expected=labDoorToggle[doorId]
+            emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
+              item=doorId,action="reopen_door",expected=labDoorToggle[doorId]})
+            g_game.use(mapItem(via,doorId))
+            tries=0
+            return false
+          elseif state.phase=="first" and doorId==state.expected then
+            state.phase="confirmed"
+            emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
+              item=doorId,status="OPEN_ACTION_CONFIRMED"})
+            tries=0
+            return false
+          elseif state.phase=="second" and doorId==state.expected then
+            state.phase="confirmed"
+            emit("DOOR",{case=qaIndex,character=qaPlayer:getName(),position=coords(via),
+              item=doorId,status="OPEN_ACTION_CONFIRMED"})
+            tries=0
+            return false
+          elseif state.phase=="first" or state.phase=="second" then
+            tries=4
+            return false
+          end
+        end
+      end
       replans=replans+1
       log(tile and "no_progress" or "not_visible",here,edge.via)
       assert(replans<=18,"detour budget exhausted at "..coords(here))

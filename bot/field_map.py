@@ -12,10 +12,21 @@ def key(pos):
 
 def graph(data, tiles, *, shops=False):
     doors = {}
+    closed_ids = set()
+    open_ids = set()
     if shops:
         source = (data / "lib/core/doors.lua").read_text(encoding="utf-8")
-        doors = {int(a): int(b) for a, b in re.findall(
-            r"lockedDoor\s*=\s*\d+,\s*closedDoor\s*=\s*(\d+),\s*openDoor\s*=\s*(\d+)", source)}
+        doors = [(int(a), int(b)) for a, b in re.findall(
+            r"lockedDoor\s*=\s*\d+,\s*closedDoor\s*=\s*(\d+),\s*openDoor\s*=\s*(\d+)", source)]
+        closed_ids = {closed for closed, _ in doors}
+        open_ids = {opened for _, opened in doors}
+    if doors:
+        pairs = []
+        opens = []
+        for closed, opened in doors:
+            pairs.append(f"[{closed}]={opened}")
+            pairs.append(f"[{opened}]={closed}")
+            opens.append(f"[{opened}]=true")
     result = []
     for pos, tile in tiles.items():
         if tile.house or tile.unresolved:
@@ -24,14 +35,18 @@ def graph(data, tiles, *, shops=False):
             value = "1"
         elif tile.terrain == "floor_change" and (landing := destination(tiles, pos)):
             value = str(key(landing))
-        elif tile.terrain == "door" and len(tile.ids) == 2 and tile.ids[-1] in doors:
+        elif tile.terrain == "door" and len(tile.ids) == 2 and tile.ids[-1] in closed_ids:
             value = str(-tile.ids[-1])
-        elif tile.terrain == "door" and len(tile.ids) == 2 and tile.ids[-1] in doors.values():
+        elif tile.terrain == "door" and len(tile.ids) == 2 and tile.ids[-1] in open_ids:
             value = "1"
         else:
             continue
         result.append(f"[{key(pos)}]={value}")
-    return "local labGround={" + ",".join(result) + "}"
+    parts = ["local labGround={" + ",".join(result) + "}"]
+    if shops:
+        parts.append("local labDoorToggle={" + ",".join(pairs) + "}")
+        parts.append("local labDoorOpen={" + ",".join(opens) + "}")
+    return "\n".join(parts)
 
 
 def shop_positions(data, tiles, names=("Xodet", "Frodo")):

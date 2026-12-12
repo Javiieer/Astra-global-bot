@@ -33,4 +33,10 @@ El bot rodeó una rata en (32377,32208,7). Astra mostraba la puerta 1633 de (323
 
 En `dc75871adffb4a7dba3c3e6fc0810194` el servidor rechazó otro ingreso de la misma cuenta tras desconectar al scout en combate. El lanzador ahora consulta la cuenta de laboratorio y espera hasta 105 segundos antes de crear otro personaje. No fuerza desconexiones. Una ruta desconocida, un rechazo del servidor o un tiempo agotado no demuestran un error del mapa.
 
+## Puerta frente a Xodet
+
+En el OTBM de QA, (32396,32225,7) contiene los objetos 409 y 1632. Mateuz identifica 1632 como puerta cerrada y 1633 como su versión abierta. `data/lib/core/doors.lua` registra la familia `1628/1629/1630` y `1631/1632/1633`. `data/scripts/actions/others/doors.lua` asigna la acción a ambas variantes. Usar 1632 la abre. Usar 1633 la cierra.
+
+El fallo observado ocurrió cuando el cliente mostraba 1633 como transitable, pero la caminata fue rechazada. El explorador ahora obtiene las parejas cerrada/abierta directamente de `doors.lua`. Tras cinco intentos sin avance, detecta el sprite de puerta en la casilla y acciona el objeto. Si estaba abierta, la cierra y vuelve a abrirla. Registra cada transición y confirma el ID antes de reintentar el paso. La ruta debe volver a validarse junto a esa puerta en Astra. La última ejecución de comercio se detuvo antes de llegar al piso 7 porque el grafo de QA no encontró ruta desde el inicio en piso 6; no cuenta como prueba de la puerta.
+
 Los encargos de tutorial y Blood Brothers usan sus guiones previos. No se revalidó la cadena completa en este lote. La reposición comercial solo se inserta en los controles de los dos cofres y de Black Bert. No se compran llaves ni se adivinan requisitos de otras misiones.
