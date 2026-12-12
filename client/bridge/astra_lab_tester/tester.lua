@@ -11,8 +11,11 @@ end
 
 local function beforeStep(player, step)
   if stopped then return 'operator_stop' end
+  local selected = os.getenv('MATEUZ_ASTRA_TEST_CASE') or ''
+  local batch = selected:match('^Lab Soul %x%x%x%x%x%x%x%x%x%x$')
+  local allowed = batch and player:getName():match('^'..batch..' [1-6]$')
   if g_game.getClientVersion() ~= 860 or g_game.getWorldName() ~= 'Alkurius Compat Test'
-      or player:getName() ~= os.getenv('MATEUZ_ASTRA_TEST_CASE') then
+      or (not allowed and player:getName() ~= selected) then
     return 'unexpected_session'
   end
   if player:getHealth() < 100 then return 'health_floor' end

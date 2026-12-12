@@ -1,6 +1,12 @@
 param([switch]$RunPilot,[switch]$UseReducedHeadroom,[switch]$ResumeAtVerifiedCheckpoint,[switch]$ResumeWithDetours,[switch]$ResumeAfterPartialDetour,
-      [ValidatePattern('^\d{5},\d{5},[5-9]$')][string]$FromPosition,[switch]$LightProfile,[switch]$CheckChest,[switch]$ResumeJournalOne,[switch]$VerifyChestPersistence,[switch]$ResumeWeapon,[switch]$ResumeCellar,[switch]$ResumeHunt,[switch]$RecoverDiary,[switch]$RestartDiaryGreeting,[switch]$VisibleClient,[switch]$AcceptRecoveredCommission,[switch]$ObserveScout,[switch]$ScoutZirella,[switch]$FreshCampaign,[switch]$FreshSantiagoStart,[switch]$FreshAtCheckpoint,[switch]$FreshAfterChest,[switch]$FreshToBridge,[switch]$FullTutorialToBridge,[switch]$NewScout,[ValidatePattern('^[a-f0-9]{32}$')][string]$ResumePile,[switch]$BridgeAfterCart,[switch]$FreshVillage,[switch]$VillageRatResume,[switch]$VillageFromTemple,[switch]$CaveRotation,[switch]$VillageRegeneration,[switch]$LabLowRam500,[switch]$VillageRescue,[switch]$VillageCipfried,[switch]$VillageMarket,[switch]$AcademyMission,[switch]$BerrySupplies,[switch]$SuppliesReturn,[switch]$ContinuousScout,[switch]$ReconnectContinuousScout,[ValidatePattern('^[A-Za-z][A-Za-z0-9 ]{1,24}$')][string]$ScoutCharacter)
+      [ValidatePattern('^\d{5},\d{5},[5-9]$')][string]$FromPosition,[switch]$LightProfile,[switch]$CheckChest,[switch]$ResumeJournalOne,[switch]$VerifyChestPersistence,[switch]$ResumeWeapon,[switch]$ResumeCellar,[switch]$ResumeHunt,[switch]$RecoverDiary,[switch]$RestartDiaryGreeting,[switch]$VisibleClient,[switch]$AcceptRecoveredCommission,[switch]$ObserveScout,[switch]$ScoutZirella,[switch]$FreshCampaign,[switch]$FreshSantiagoStart,[switch]$FreshAtCheckpoint,[switch]$FreshAfterChest,[switch]$FreshToBridge,[switch]$FullTutorialToBridge,[switch]$BloodCrystal,[switch]$NewScout,[ValidatePattern('^[a-f0-9]{32}$')][string]$ResumePile,[switch]$BridgeAfterCart,[switch]$FreshVillage,[switch]$VillageRatResume,[switch]$VillageFromTemple,[switch]$CaveRotation,[switch]$VillageRegeneration,[switch]$LabLowRam500,[switch]$VillageRescue,[switch]$VillageCipfried,[switch]$VillageMarket,[switch]$AcademyMission,[switch]$BerrySupplies,[switch]$SuppliesReturn,[switch]$ContinuousScout,[switch]$ReconnectContinuousScout,[ValidatePattern('^[A-Za-z][A-Za-z0-9 ]{1,24}$')][string]$ScoutCharacter)
 $ErrorActionPreference='Stop'
+if ($BloodCrystal) {
+  foreach ($argName in $PSBoundParameters.Keys) {
+    if ($argName -notin 'BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated crystal suite only'}
+  }
+  $LightProfile=$LabLowRam500=$true
+}
 if ($NewScout) {
   if (!$FullTutorialToBridge -or $ScoutCharacter) {throw 'NewScout requires full tutorial without a preset character'}
   $ScoutCharacter='Rook Lab '+[guid]::NewGuid().ToString('N').Substring(0,10)
@@ -38,7 +44,7 @@ if ($AcademyMission -and !$VillageMarket) {throw 'Academy mission needs surface 
 if ($VillageMarket -and (!$VillageFromTemple -or $CaveRotation -or $VillageRegeneration -or $VillageRescue -or $VillageCipfried)) {throw 'Market requires a separate temple mode'}
 if ($VillageCipfried -and (!$VillageFromTemple -or $CaveRotation -or $VillageRegeneration -or $VillageRescue)) {throw 'Cipfried requires temple recovery mode'}
 if ($VillageRescue -and (!$VillageFromTemple -or $CaveRotation -or $VillageRegeneration)) {throw 'Rescue requires dedicated village mode without hunting'}
-if ($LabLowRam500 -and (!$LightProfile -or !($FreshVillage -and $VillageFromTemple -or $FreshCampaign -and ($FreshToBridge -or $FullTutorialToBridge -or !$FreshVillage) -or $ResumeWeapon))) { throw '500 MiB profile requires an approved light tutorial or temple scenario' }
+if (!$BloodCrystal -and $LabLowRam500 -and (!$LightProfile -or !($FreshVillage -and $VillageFromTemple -or $FreshCampaign -and ($FreshToBridge -or $FullTutorialToBridge -or !$FreshVillage) -or $ResumeWeapon))) { throw '500 MiB profile requires an approved light tutorial or temple scenario' }
 if ($VillageRegeneration -and (!$VillageFromTemple -or $CaveRotation)) { throw 'Regeneration is a separate temple checkpoint mode' }
 if ($CaveRotation -and !$VillageFromTemple) { throw 'Cave rotation requires the temple checkpoint' }
 if ($VillageFromTemple -and (!$FreshVillage -or $VillageRatResume)) { throw 'Wrong temple checkpoint mode' }
@@ -81,7 +87,19 @@ $parent=Join-Path $lab 'santiago-runner-860'
 if (!(Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
 if ((Get-Item -LiteralPath $parent).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unexpected runner directory link' }
 if (@($ResumeWithDetours,$ResumeAtVerifiedCheckpoint,$ResumeAfterPartialDetour,[bool]$FromPosition | Where-Object {$_}).Count -gt 1) { throw 'Select one checkpoint' }
-if ($FromPosition) {
+if ($BloodCrystal) {
+  $world=Join-Path $lab 'mariadb-lab\tfs-run\data'
+RequireHash (Join-Path $world 'world\OTMap-ClientID.otbm') 'E28ACA8065B44D8910C9FB20790D2EF5B54590C1AB2CD1985A576967A3DBFC4A'
+RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD667257CBA5C7166F9E9547E69FA0A35CC8B735893'
+  Push-Location $repo
+  try {
+    $fixture=& python -B -m bot.blood_crystal $world | ConvertFrom-Json
+    if ($LASTEXITCODE -or !$fixture.mission) {throw 'Missing QA fixtures'}
+  } finally {Pop-Location}
+  $scoutName='Lab Soul '+[guid]::NewGuid().ToString('N').Substring(0,10)
+  $lua=@('local labBatch="'+$scoutName+'"')
+  $routePath='Blood Brothers Mission05'
+} elseif ($FromPosition) {
   $xyz=@($FromPosition.Split(',') | ForEach-Object {[int]$_})
   $beachStart=!$ResumePile -and $FreshCampaign -and !$FreshToBridge -and !$FreshVillage -and !$FreshAtCheckpoint -and !$FreshSantiagoStart
   if ($beachStart -and ($xyz[0] -lt 31967 -or $xyz[0] -gt 32043 -or $xyz[1] -lt 32260 -or $xyz[1] -gt 32286 -or $xyz[2] -notin (5..8))) { throw 'Position outside clean Rookgaard beach' }
@@ -99,6 +117,7 @@ if ($FromPosition) {
   $startExpected=if ($ResumeAfterPartialDetour) {'32087,32231,7'} elseif ($ResumeWithDetours) {'32089,32222,7'} else {'32097,32220,7'}
   $routePath=Join-Path $repo ('data\'+$routeName)
 }
+if (!$BloodCrystal) {
 $p=Get-Content -LiteralPath $routePath -Raw | ConvertFrom-Json
 if ($p.source -cne 'OTBM_STATIC' -or $p.protocol -ne '8.60' -or $p.route_status -cne 'CANDIDATE' -or $p.route.Count -notin (0..200) -or ($p.start -join ',') -ne $startExpected) { throw 'Invalid Santiago route' }
 $world=Join-Path $lab 'mariadb-lab\tfs-run\data'
@@ -212,6 +231,7 @@ if ($ResumeWithDetours -or $ResumeAfterPartialDetour -or $FromPosition) {
   }
 }
 $lua += '}'
+}
 $stage=Join-Path $parent ([guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item -LiteralPath (Join-Path $original 'run.ps1') -Destination $stage
@@ -248,7 +268,9 @@ if ($VisibleClient) {
   [IO.File]::WriteAllText($entryRunner,$entryText)
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'santiago-mateuz-guard.ps1') -Destination (Join-Path $stage 'mateuz.ps1')
-if ($FreshToBridge -or $FullTutorialToBridge) {
+if ($BloodCrystal) {
+  Copy-Item (Join-Path $PSScriptRoot 'blood-crystal.lua') (Join-Path $stage 'santiago-pilot.lua')
+} elseif ($FreshToBridge -or $FullTutorialToBridge) {
   $beginningPath=Join-Path $original 'the-beginning.lua'
   $beginningRoutes=Join-Path $original 'the-beginning-routes.json'
   RequireHash $beginningPath '3EF1CC46A4F5DED0F74A1543B8BDA9C7A526DBFF4AD726D1F952D761BC7B2BB5'
@@ -427,7 +449,7 @@ if ($FreshToBridge -or $FullTutorialToBridge) {
   ))
   $rt=$rt.Replace($healthGuard,$foodTick)
 }
-if ($FullTutorialToBridge) {
+if ($FullTutorialToBridge -or $BloodCrystal) {
   $moduleDir=Join-Path $repo 'client\bridge\astra_lab_tester'
   # A queued autoWalk can carry the scout out of speech range after greeting.
   $approach='  end,function() return reached and at(reached) end,30,true)'
@@ -446,7 +468,17 @@ if ($FullTutorialToBridge) {
   $tick='        local current=qaSteps[ix]'
   if ([regex]::Matches($rt,[regex]::Escape($tick)).Count -ne 1) {throw 'Unknown scout tick'}
   $rt=$rt.Replace($tick,$tick+[Environment]::NewLine+'        local halt=beforeStep(qaPlayer,current); if halt then return complete("FAIL",halt,current and current.label) end')
+  $rt=$rt.Replace('local completedIndex=qaIndex','if reason=="operator_stop" or reason=="health_floor" or reason=="unexpected_session" then return finishRun(reason) end; local completedIndex=qaIndex')
   $rt=$rt.Replace('local qaTelemetry = false','local qaTelemetry = true')
+  if ($BloodCrystal) {
+    $rt=$rt.Replace('local qaHealBelow = 130','local qaHealBelow = 2650').Replace('local qaHealItem = 7876','local qaHealItem = 7643')
+    $rt=$rt.Replace('math.abs(position.y-current.y))<=2 then','math.abs(position.y-current.y))<=1 then')
+    $selector='  if selected and selected~="" then'
+    if (!$rt.Contains($selector)) {throw 'Unexpected case selector'}
+    $rt=$rt.Replace($selector,'  if selected~=labBatch or encoded and encoded~="" then return finishRun("wrong_batch") end; if selected and selected~="" then')
+    # Only the six generated names may enter this run.
+    $rt=$rt.Replace('if job.name==selected then','if job.name:match("^"..labBatch.." [1-6]$") then')
+  }
   $rt='G.astraLabStart=function(beforeStep)'+[Environment]::NewLine+$rt+[Environment]::NewLine+'end'
 }
 $routes=Join-Path $stage 'routes.lua'
@@ -466,7 +498,7 @@ $stopAt = if ($LabLowRam500) { 500 } else { 1024 }
 if ($ram -lt $minStartup) { $blockers += "RAM $ram MiB; requiere $minStartup MiB antes de lanzar Astra" }
 $cred=Join-Path $parent 'rook-tutorial-scout.password.local'
 if (!(Test-Path -LiteralPath $cred -PathType Leaf)) { $blockers += 'Falta el perfil local QA limpio Rook Tutorial Scout' }
-[pscustomobject]@{staging=$stage;steps=$(if ($FullTutorialToBridge) { @($bridgeLua -match '^    [{]"walk"').Count } else { $edges.Count });detours=@($p.detours.PSObject.Properties | Where-Object {$_}).Count;route=$routePath;syntax='PASS';light_profile=[bool]$LightProfile;free_ram_mib=$ram;stop_ram_mib=$stopAt;ready=($blockers.Count -eq 0);blockers=$blockers;live='NOT_RUN'} | ConvertTo-Json
+[pscustomobject]@{staging=$stage;cases=$(if ($BloodCrystal) {6} else {1});steps=$(if ($FullTutorialToBridge) { @($bridgeLua -match '^    [{]"walk"').Count } else { $edges.Count });detours=@($p.detours.PSObject.Properties | Where-Object {$_}).Count;route=$routePath;syntax='PASS';light_profile=[bool]$LightProfile;free_ram_mib=$ram;stop_ram_mib=$stopAt;ready=($blockers.Count -eq 0);blockers=$blockers;live='NOT_RUN'} | ConvertTo-Json
 if (!$RunPilot) { return }
 if ($blockers.Count) { throw 'Preflight blocked; nothing launched' }
 # The monitor and runner are coupled, including when launched from a new shell.
@@ -494,7 +526,7 @@ try {
     $installed=@()
     $result=$null
     $caseName = $scoutName
-    $timeout = if ($FullTutorialToBridge) { 1800 } elseif ($FreshToBridge) { 1000 } else { 420 }
+    $timeout = if ($BloodCrystal) { 1100 } elseif ($FullTutorialToBridge) { 1800 } elseif ($FreshToBridge) { 1000 } else { 420 }
     if ($ContinuousScout) {
       $live = & (Join-Path $stage 'run.ps1') -ClientCopy $client -Suite $suite -Routes $routes -Account 'astra-santiago-qa' -PasswordFile $cred -Case $caseName
       $statusFile=Join-Path $parent 'continuous-session.json'
@@ -508,7 +540,7 @@ try {
       & python -B -m bot.scout_continuous_journal $statusFile --stopped
       return
     }
-    if ($FullTutorialToBridge) {
+    if ($FullTutorialToBridge -or $BloodCrystal) {
       $target=Join-Path $client 'mods\astra_lab_tester'
       if (Test-Path -LiteralPath $target) { throw 'QA tester module already installed. Check ownership before launching.' }
       New-Item -ItemType Directory -Path $target -ErrorAction Stop | Out-Null
@@ -516,13 +548,17 @@ try {
         $installed+=Copy-Item -LiteralPath (Join-Path $moduleDir $file) -Destination $target -PassThru
       }
     }
-    if ($NewScout) {
+    if ($NewScout -or $BloodCrystal) {
       $verified=Get-MateuzServer
       $cfg=[IO.File]::ReadAllText($verified.Config)
       $key=[regex]::Match($cfg,'(?m)^mysqlPass\s*=\s*"([^"]*)"')
       if (!$key.Success) {throw 'Missing local lab configuration'}
       $db=Join-Path $lab 'mariadb-lab\extracted\mariadb-11.4.14-winx64\bin\mariadb.exe'
       $sql="INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName',id,1,1,0,0,150,150,0,0,22,31976,32277,7,400 FROM accounts WHERE name='astra-santiago-qa'; SELECT ROW_COUNT();"
+      if ($BloodCrystal) {
+        . (Join-Path $PSScriptRoot 'crystal-fixture.ps1')
+        $sql=New-CrystalSql $fixture $scoutName
+      }
       $previousPassword=$env:MYSQL_PWD
       try {
         $env:MYSQL_PWD=$key.Groups[1].Value
@@ -534,11 +570,25 @@ try {
     if (Test-Path -LiteralPath $stopFile) { throw "RAM guard stopped before launch" }
     $result = & (Join-Path $stage 'run.ps1') -ClientCopy $client -Suite $suite -Routes $routes -Account 'astra-santiago-qa' -PasswordFile $cred -Case $caseName -Wait -TimeoutSeconds $timeout -ReportDirectory (Join-Path $stage 'reports')
     $result | Write-Output
+    if ($BloodCrystal) {
+      try {
+        $env:MYSQL_PWD=$key.Groups[1].Value
+        $query=Get-CrystalQuery $fixture $scoutName
+        $saved=@(& $db --no-defaults --batch --skip-column-names --protocol tcp --host 127.0.0.1 --port 3307 --user lab_user astra_lab --execute $query)
+        $saved | Set-Content (Join-Path $stage 'saved.tsv')
+        $saved | Out-Host
+        if ($LASTEXITCODE) {throw 'Cannot verify saved crystal states'}
+      } finally {$env:MYSQL_PWD=$previousPassword}
+    }
   } finally {
 
-  if ($FullTutorialToBridge -and $installed.Count) {
+  if (($FullTutorialToBridge -or $BloodCrystal) -and $installed.Count) {
     foreach ($file in $installed) { Remove-Item -LiteralPath $file.FullName }
     [IO.Directory]::Delete($target,$false)
+  }
+  if ($BloodCrystal) {
+    & python -B (Join-Path $repo 'bot\crystal_report.py') $stage | Out-Host
+    if ($LASTEXITCODE -ne 0 -and $result.Status -eq 'PASS') {throw 'Incomplete crystal evidence'}
   }
   if ($FullTutorialToBridge) {
     & python -B (Join-Path $repo 'bot\tutorial_report.py') $stage | Out-Host
@@ -552,7 +602,7 @@ try {
       if ($LASTEXITCODE -ne 0) { Write-Warning 'Village evidence was not admitted to training memory' }
     } finally { Pop-Location }
   }
-  if ($report.Count -eq 1 -and !$VerifyChestPersistence -and !$RecoverDiary -and !$RestartDiaryGreeting -and !$FreshCampaign) {
+  if (!$BloodCrystal -and $report.Count -eq 1 -and !$VerifyChestPersistence -and !$RecoverDiary -and !$RestartDiaryGreeting -and !$FreshCampaign) {
     Push-Location $repo
     try {
       if ($ResumeWeapon) { & python -B -m bot.santiago_checkpoints --weapon $report[0].FullName }

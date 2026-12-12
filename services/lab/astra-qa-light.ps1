@@ -11,6 +11,7 @@ function Get-QALightPlan([string]$client) {
         @{ file='mods/game_podium_player/player_podium.otmod'; hash='DFA138F129E37DE0AA89CDF6D292E6BCC8D96D0F1CBA1E250A10AB25063EABC5'; priority=1001 },
         @{ file='mods/game_schedule/schedule.otmod'; hash='99F226E9BA93066C515196B0E4312B9280AC78FE62C55409B7274CB5D47C7B98'; priority=1001 },
         @{ file='mods/game_wheel/wheel.otmod'; hash='0135BC3A00230D5CB5C9B0CB9AF2E4B606A6943227277CE82633855CC663EC8A'; priority=1002 },
+        @{ file='mods/game_sidebars/sidebars.lua'; hash='A36F9B50A07776DEDA951BAB801D615DC57F3B236041E552C9DF33D2DA9CDDF9'; sidebar=$true },
         @{ file='modules/client/client.lua'; hash='788EC7CA68E5B7EFD80D7881BE04FAD3492F8ABB70BFA514F2520AAC7172A89D'; small=$true }
     )
     $encoding=[Text.UTF8Encoding]::new($false,$true)
@@ -30,6 +31,11 @@ function Get-QALightPlan([string]$client) {
             $rx='(?m)^[ \t]+autoload-priority: '+$rule.priority+'[ \t]*(?:\r?\n|\z)'
             if ([regex]::Matches($edited,$rx).Count -ne 1) { throw 'Unexpected autoload priority' }
             $edited=[regex]::Replace($edited,$rx,'')
+        }
+        if ($rule.sidebar) {
+            $hook='modules.game_analyser.onPlayerUnload()'
+            if (!$edited.Contains($hook)) {throw 'Unknown QA sidebar hook'}
+            $edited=$edited.Replace($hook,('if modules.game_analyser then '+$hook+' end'))
         }
         if ($rule.small) {
             $edited=$edited.Replace('width = 1490, height = 714','width = 640, height = 360')

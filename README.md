@@ -4,6 +4,14 @@ Base operativa local de QA para Global 8.60. El guion inicial completó la ruta 
 
 [Manual de trabajo y registro de incidencias](docs/GLOBAL_BOT_LAB_WORKBENCH.md)
 
+## Prueba autónoma de seis scouts
+
+[Blood Brothers en Astra](docs/QA_BLOOD_CRYSTAL.md) verifica diálogos, inventario y progreso guardado de Mission05. Usa un cliente a la vez con el perfil ligero de 500 MiB libres. Cada ejecución crea seis personajes nuevos de laboratorio.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./services/lab/santiago-runner.ps1 -BloodCrystal -RunPilot -VisibleClient
+```
+
 ## Estructura
 
 | Ruta | Propósito |

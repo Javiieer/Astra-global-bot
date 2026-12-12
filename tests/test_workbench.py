@@ -34,7 +34,8 @@ class WorkbenchTests(unittest.TestCase):
     def test_missing_service_is_not_started_under_ram_floor(self):
         specs = wb.components()
         state = self.state(specs[:-1])
-        state["free"] = 1799
+        self.assertEqual(wb.MIN_FREE_RAM_MIB, 500)
+        state["free"] = wb.MIN_FREE_RAM_MIB - 1
         def never_spawn(*args, **kwargs):
             self.fail("Preflight must stop before spawning")
         with patch.object(wb, "validate_inputs"), self.assertRaisesRegex(RuntimeError, "RAM libre"):
