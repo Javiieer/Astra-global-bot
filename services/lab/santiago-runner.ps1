@@ -1,15 +1,16 @@
-param([ValidateSet('combat-knife','student-book')][string]$FieldQuest,[switch]$EmptySupplies,[switch]$DoorProbe,
+param([ValidateSet('combat-knife','student-book')][string]$FieldQuest,[switch]$EmptySupplies,[switch]$DoorProbe,[switch]$DoorProbeReverse,
       [switch]$RunPilot,[switch]$UseReducedHeadroom,[switch]$ResumeAtVerifiedCheckpoint,[switch]$ResumeWithDetours,[switch]$ResumeAfterPartialDetour,
       [ValidatePattern('^\d{5},\d{5},[5-9]$')][string]$FromPosition,[switch]$LightProfile,[switch]$CheckChest,[switch]$ResumeJournalOne,[switch]$VerifyChestPersistence,[switch]$ResumeWeapon,[switch]$ResumeCellar,[switch]$ResumeHunt,[switch]$RecoverDiary,[switch]$RestartDiaryGreeting,[switch]$VisibleClient,[switch]$AcceptRecoveredCommission,[switch]$ObserveScout,[switch]$ScoutZirella,[switch]$FreshCampaign,[switch]$FreshSantiagoStart,[switch]$FreshAtCheckpoint,[switch]$FreshAfterChest,[switch]$FreshToBridge,[switch]$FullTutorialToBridge,[switch]$BlackBert,[switch]$BloodCrystal,[switch]$NewScout,[ValidatePattern('^[a-f0-9]{32}$')][string]$ResumePile,[switch]$BridgeAfterCart,[switch]$FreshVillage,[switch]$VillageRatResume,[switch]$VillageFromTemple,[switch]$CaveRotation,[switch]$VillageRegeneration,[switch]$LabLowRam500,[switch]$VillageRescue,[switch]$VillageCipfried,[switch]$VillageMarket,[switch]$AcademyMission,[switch]$BerrySupplies,[switch]$SuppliesReturn,[switch]$ContinuousScout,[switch]$ReconnectContinuousScout,[ValidatePattern('^[A-Za-z][A-Za-z0-9 ]{1,24}$')][string]$ScoutCharacter)
 $ErrorActionPreference='Stop'
 if ($BlackBert -and $BloodCrystal) {throw 'Select one crystal suite'}
 $BloodCrystal=$BloodCrystal -or $BlackBert
 if (($FieldQuest -and $BloodCrystal) -or ($DoorProbe -and ($FieldQuest -or $BloodCrystal))) {throw 'Select only one assignment'}
+if ($DoorProbeReverse -and !$DoorProbe) {throw 'Reverse direction requires DoorProbe'}
 $batchMode=$BloodCrystal -or [bool]$FieldQuest -or $DoorProbe
 if ($EmptySupplies -and !$FieldQuest) {throw 'Empty supplies require a field quest'}
 if ($batchMode) {
   foreach ($argName in $PSBoundParameters.Keys) {
-    if ($argName -notin 'FieldQuest','EmptySupplies','DoorProbe','BlackBert','BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated batch only'}
+    if ($argName -notin 'FieldQuest','EmptySupplies','DoorProbe','DoorProbeReverse','BlackBert','BloodCrystal','VisibleClient','RunPilot') {throw 'Isolated batch only'}
   }
   $LightProfile=$LabLowRam500=$true
 }
@@ -104,7 +105,10 @@ RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD6
     if ($DoorProbe) {
       $fixture=& python -B -m bot.blood_crystal $world --merchant | ConvertFrom-Json
       if ($LASTEXITCODE -or !$fixture.navigation) {throw 'Missing Mateuz door data'}
-      $fixture | Add-Member -NotePropertyName start -NotePropertyValue @(32396,32226,7)
+      $start=if ($DoorProbeReverse) {@(32396,32224,7)} else {@(32396,32226,7)}
+      $target=if ($DoorProbeReverse) {@(32396,32226,7)} else {@(32396,32224,7)}
+      $fixture | Add-Member -NotePropertyName start -NotePropertyValue $start
+      $fixture | Add-Member -NotePropertyName probeTarget -NotePropertyValue $target
     } elseif ($FieldQuest) {
       $fixture=& python -B -m bot.field_quest $world $FieldQuest | ConvertFrom-Json
       if ($LASTEXITCODE -or $fixture.slug -cne $FieldQuest -or !$fixture.reward) {throw 'Missing field objective'}
@@ -129,8 +133,9 @@ RequireHash (Join-Path $world 'world\OTMap-spawn.xml') '58835F3D747BEEECADEEDBD6
     $reward=if ($FieldQuest) {$fixture.reward} else {0}
     $slug=if ($FieldQuest) {$FieldQuest} else {'door-probe'}
     $label=if ($FieldQuest) {$fixture.label} else {'Xodet door'}
-    $target=if ($FieldQuest) {$fixture.target} else {@(32399,32222,7)}
-    $lua+='local labQuest={start=point('+($fixture.start -join ',')+'),target=point('+($target -join ',')+'),slug="'+$slug+'",item='+$reward+',label="'+$label+'"}'
+    $target=if ($FieldQuest) {$fixture.target} elseif ($DoorProbe) {$fixture.probeTarget} else {@(32399,32222,7)}
+    $reverse=if ($DoorProbeReverse) {'true'} else {'false'}
+    $lua+='local labQuest={start=point('+($fixture.start -join ',')+'),target=point('+($target -join ',')+'),reverse='+$reverse+',slug="'+$slug+'",item='+$reward+',label="'+$label+'"}'
   }
   $routePath=if ($DoorProbe) {'Mateuz door probe'} elseif ($FieldQuest) {$FieldQuest} elseif ($BlackBert) {'Black Bert'} else {'Blood Brothers Mission05'}
 } elseif ($FromPosition) {
@@ -612,7 +617,8 @@ try {
       $db=Join-Path $lab 'mariadb-lab\extracted\mariadb-11.4.14-winx64\bin\mariadb.exe'
       $sql="INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName',id,1,1,0,0,150,150,0,0,22,31976,32277,7,400 FROM accounts WHERE name='astra-santiago-qa'; SELECT ROW_COUNT();"
       if ($DoorProbe) {
-        $sql="START TRANSACTION; INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName 1',id,1,200,129389800,4,3065,3065,1010,1010,22,32396,32226,7,800 FROM accounts WHERE name='astra-santiago-qa'; SET @p=LAST_INSERT_ID(); INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,3,101,2853,1,''),(@p,101,102,3043,1,''); COMMIT; SELECT 1;"
+        $x,$y,$z=[int[]]$fixture.start
+        $sql="START TRANSACTION; INSERT INTO players(name,account_id,group_id,level,experience,vocation,health,healthmax,mana,manamax,town_id,posx,posy,posz,cap) SELECT '$scoutName 1',id,1,200,129389800,4,3065,3065,1010,1010,22,$x,$y,$z,800 FROM accounts WHERE name='astra-santiago-qa'; SET @p=LAST_INSERT_ID(); INSERT INTO player_items(player_id,pid,sid,itemtype,count,attributes) VALUES (@p,3,101,2853,1,''),(@p,101,102,3043,1,''); COMMIT; SELECT 1;"
       } elseif ($FieldQuest) {
         $x,$y,$z=[int[]]$fixture.start
         $stock=if ($EmptySupplies) {''} else {"(@p,101,102,7876,10,''),(@p,101,103,3600,3,''),"}
